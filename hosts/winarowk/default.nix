@@ -18,18 +18,18 @@
     grubDevice = "/dev/disk/by-id/ata-Apacer_AS340_480GB_AFLJ1451210075";
   };
 
-  # Два монитора: левый основной, правый маленький.
+  # Два монитора: слева маленький, справа основной.
   my.monitors = [
     {
       name = "DVI-D-1";
       mode = "1440x900@74.98";
-      position = "0x0";
+      position = "1024x0";
       workspaces = [ 1 2 3 4 5 ];
     }
     {
       name = "HDMI-A-1";
       mode = "1024x768@70.07";
-      position = "1440x355";
+      position = "0x355";
       workspaces = [ 6 7 8 9 10 ];
     }
   ];
