@@ -48,21 +48,16 @@ hl.layer_rule({
     ignore_alpha = 0.4,
 })
 
--- Для vesktop правило special:communication перекрывает workspace 4.
-hl.window_rule({
-    name = "vesktop-workspace-four",
-    match = { class = "^(vesktop)$" },
-    workspace = "4",
-})
+-- Приложения открываются в скрытых special workspace, без смены фокуса.
 hl.window_rule({
     name = "spotify-special-music",
-    match = { class = "^(spotify)$" },
-    workspace = "special:music",
+    match = { class = "^([Ss]potify)$" },
+    workspace = "special:music silent",
 })
 hl.window_rule({
     name = "vesktop-special-communication",
     match = { class = "^(vesktop)$" },
-    workspace = "special:communication",
+    workspace = "special:communication silent",
 })
 
 hl.env("XDG_SESSION_TYPE", "wayland")
@@ -74,6 +69,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("gsr-ui")
     hl.exec_cmd("AmneziaVPN")
     hl.exec_cmd("vesktop")
-    hl.exec_cmd("steam")
+    hl.exec_cmd("steam -silent")
     hl.exec_cmd("spotify")
 end)

@@ -60,7 +60,7 @@ lib.mkMerge [
           { command = "gsr-ui"; }
           { command = "AmneziaVPN"; }
           { command = "vesktop"; }
-          { command = "steam"; }
+          { command = "steam -silent"; }
           { command = "spotify"; }
         ];
       };
@@ -74,6 +74,13 @@ lib.mkMerge [
         shadow_blur_radius 8
         shadow_color #1a1a1aee
         shadow_offset 0 0
+
+        # Складываем окна в scratchpad, чтобы они не мешали при входе.
+        # Учтены и Wayland app_id, и XWayland class.
+        for_window [app_id="^([Vv]esktop)$"] move scratchpad
+        for_window [class="^([Vv]esktop)$"] move scratchpad
+        for_window [app_id="^([Ss]potify)$"] move scratchpad
+        for_window [class="^([Ss]potify)$"] move scratchpad
 
         layer_effects "swaync-control-center" { blur enable; blur_ignore_transparent enable; corner_radius 10; shadows enable; }
         layer_effects "swaync-notification-window" { blur enable; blur_ignore_transparent enable; corner_radius 10; shadows enable; }
@@ -139,8 +146,9 @@ lib.mkMerge [
             "--to-code ${mod}+t" = "exec AyuGram";
             "--to-code ${mod}+s" = "exec steam";
 
-            "--to-code ${mod}+d" = "exec vesktop";
-            "--to-code ${mod}+c" = "exec spotify";
+            # Показать/скрыть окна из scratchpad.
+            "--to-code ${mod}+d" = ''[app_id="^([Vv]esktop)$"] scratchpad show; [class="^([Vv]esktop)$"] scratchpad show'';
+            "--to-code ${mod}+c" = ''[app_id="^([Ss]potify)$"] scratchpad show; [class="^([Ss]potify)$"] scratchpad show'';
           };
       };
     }

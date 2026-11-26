@@ -44,15 +44,9 @@ hl.bind(mod .. " + W", hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + T", hl.dsp.exec_cmd("AyuGram"))
 hl.bind(mod .. " + S", hl.dsp.exec_cmd("steam"))
 
--- SUPER+D и SUPER+C запускают приложение и переключают special.
-hl.bind(mod .. " + D", function()
-    hl.dispatch(hl.dsp.exec_cmd("vesktop"))
-    hl.dispatch(hl.dsp.workspace.toggle_special("communication"))
-end)
-hl.bind(mod .. " + C", function()
-    hl.dispatch(hl.dsp.exec_cmd("spotify"))
-    hl.dispatch(hl.dsp.workspace.toggle_special("music"))
-end)
+-- SUPER+D и SUPER+C показывают или скрывают уже запущенные приложения.
+hl.bind(mod .. " + D", hl.dsp.workspace.toggle_special("communication"))
+hl.bind(mod .. " + C", hl.dsp.workspace.toggle_special("music"))
 
 -- Управление окнами мышью
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
