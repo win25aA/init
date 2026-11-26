@@ -1,4 +1,4 @@
-config_version = 16
+config_version = 20
 
 [bar.default]
 center = [ "group:g2" ]
@@ -274,7 +274,7 @@ settings_window_translucent = true
     compact = true
     default_view = "pinned"
     layout = "simple"
-    pinned = [ "org.vinegarhq.Sober", "osu!", "org.prismlauncher.PrismLauncher", "com.usebottles.bottles" ]
+    pinned = [ "osu!", "org.prismlauncher.PrismLauncher", "com.usebottles.bottles" ]
 
     [shell.panel]
     control_center_placement = "floating"
