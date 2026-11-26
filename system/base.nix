@@ -36,6 +36,7 @@ lib.mkMerge [
         useOSProber = true;
         device = if cfg.mode == "bios" then cfg.grubDevice else "nodev";
         efiSupport = cfg.mode == "uefi";
+        memtest86.enable = true;
       };
 
       boot.loader.efi.canTouchEfiVariables = lib.mkIf (cfg.mode == "uefi") true;

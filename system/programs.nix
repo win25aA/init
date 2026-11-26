@@ -86,6 +86,8 @@
     ntfs3g
     dosfstools
     mtools
+    smartmontools
+    gnome-disk-utility
     libimobiledevice
     ifuse
     android-tools

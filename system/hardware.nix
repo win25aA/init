@@ -87,6 +87,8 @@ lib.mkMerge [
   # Файловые системы; диски ПК подключаются в hosts/<имя-пк>
   {
     boot.supportedFilesystems = [ "btrfs" ];
+
+    services.smartd.enable = true;
   }
 
   # Печать (CUPS).
