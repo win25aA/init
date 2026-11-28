@@ -7,7 +7,8 @@
     ./sway.nix # SwayFX
     ./noctalia # Бар и оболочка Noctalia
     ./terminal.nix # kitty, fastfetch, btop
-    ./fish.nix # Fish, команды nrs / nback, PATH и npm
+    ./fish.nix # Fish, PATH и npm
+    ./fish-commands.nix
     ./theming.nix # GTK/Qt и курсор
     ./matugen.nix # Цвета из обоев для всех программ
   ];
