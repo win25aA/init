@@ -28,7 +28,7 @@ confirm() {
 . /etc/os-release
 [[ "${ID:-}" == nixos ]] || die 'Скрипт рассчитан на уже установленную NixOS.'
 [[ "$(uname -m)" == x86_64 ]] || die 'Этот flake сейчас рассчитан только на x86_64; настройки не созданы.'
-for cmd in git nix sudo nixos-generate-config nixos-rebuild lsblk findmnt realpath; do
+for cmd in git nix sudo nixos-generate-config nixos-rebuild lsblk findmnt realpath sha256sum; do
   command -v "$cmd" >/dev/null || die "Не найдена команда $cmd. Если нет Git: nix-shell -p git"
 done
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
@@ -72,8 +72,41 @@ read -r -p "Имя нового ПК [$current_hostname]: " host
 host=${host:-$current_hostname}
 [[ "$host" =~ ^[a-z][a-z0-9-]{0,62}$ && "$host" != *- ]] || die 'Имя: строчные латинские буквы, цифры и дефис; начать с буквы, не заканчивать дефисом.'
 hostdir="$repo/hosts/$host"
-[[ ! -e "$hostdir" && ! -L "$hostdir" ]] || die "Папка hosts/$host уже есть. Она не будет перезаписана; выбери другое имя."
+# Контрольная точка хранится только в локальной .git, не попадает в коммиты.
+# Возобновляем лишь проверенный host на том же ПК, если файлы и монтирования
+# не изменились после проверки дисков. При сомнениях останавливаемся.
+checkpoint_dir="$repo/.git/setup-new-pc"
+checkpoint="$checkpoint_dir/$host"
+checkpoint_signature() {
+  [[ -r /etc/machine-id && -s /etc/machine-id ]] || return 1
+  local f
+  for f in default.nix hardware-configuration.nix noctalia-settings.toml; do
+    [[ -f "$hostdir/$f" && ! -L "$hostdir/$f" ]] || return 1
+  done
+  {
+    cat /etc/machine-id
+    sha256sum -- "$hostdir/default.nix" "$hostdir/hardware-configuration.nix" "$hostdir/noctalia-settings.toml"
+    if [[ -r /etc/fstab ]]; then sha256sum /etc/fstab; else printf '%s\n' 'fstab-unavailable'; fi
+    for f in / /boot /boot/efi; do
+      printf 'mount %s: ' "$f"
+      findmnt -n -o SOURCE,FSTYPE,OPTIONS --mountpoint "$f" || true
+    done
+    if [[ -d /sys/firmware/efi ]]; then printf 'uefi\n'; else printf 'bios\n'; fi
+  } | sha256sum | cut -d ' ' -f 1
+}
+resume=false
+if [[ -e "$hostdir" || -L "$hostdir" ]]; then
+  [[ -d "$hostdir" && ! -L "$hostdir" ]] || die "hosts/$host не является обычной папкой; автоматически продолжить нельзя."
+  [[ -d "$checkpoint_dir" && ! -L "$checkpoint_dir" && -f "$checkpoint" && ! -L "$checkpoint" ]] || die "Для hosts/$host нет контрольной точки этого скрипта. Файлы не менялись; проверь их вручную или выбери другое имя."
+  signature=$(checkpoint_signature) || die 'Не удалось проверить сохранённые настройки и этот компьютер. Файлы не менялись.'
+  read -r saved_signature < "$checkpoint" || die 'Не удалось прочитать контрольную точку.'
+  [[ "$signature" == "$saved_signature" ]] || die "Настройки host, диски или компьютер изменились с прошлого запуска. Автоматически продолжить нельзя; проверь hosts/$host вручную или выбери другое имя."
+  say "Найдены ранее проверенные настройки hosts/$host. Они не будут перезаписаны."
+  confirm 'Продолжить с ними и заново проверить сборку?' || die 'Отменено; существующие настройки не изменены.'
+  resume=true
+fi
 
+if ! $resume; then
 # Определяем PCI-видеокарты; точную совместимость драйвера не угадываем.
 declare -A vendors=() addresses=()
 gpu_count=0
@@ -378,14 +411,37 @@ if grep -qE '^[[:space:]]*fsType[[:space:]]*=[[:space:]]*"autofs";' "$hostdir/ha
   die "Остался служебный autofs, который нельзя безопасно распознать. Проверь hosts/$host/hardware-configuration.nix вручную."
 fi
 confirm 'Продолжить сборку?' || die "Остановлено. Папка hosts/$host сохранена для проверки."
+# Сохраняем контрольную точку после проверки дисков, до сборки.
+[[ ! -L "$checkpoint_dir" ]] || die 'Папка контрольных точек является симлинком; продолжение невозможно.'
+mkdir -p -- "$checkpoint_dir"
+signature=$(checkpoint_signature) || die 'Не удалось сохранить контрольную точку. Host сохранён; система не менялась.'
+tmp_checkpoint=$(mktemp "$checkpoint_dir/.checkpoint.XXXXXX")
+printf '%s\n' "$signature" > "$tmp_checkpoint"
+mv -- "$tmp_checkpoint" "$checkpoint"
+fi
+
 # Flake в Git не видит неотслеживаемые файлы. Staging не создаёт коммит и не пушит.
 git -C "$repo" add -- "hosts/$host/default.nix" "hosts/$host/hardware-configuration.nix" "hosts/$host/noctalia-settings.toml"
+if $resume; then
+  # Берём итоговые значения из Nix, а не разбираем конфиг как текст.
+  mode=$(nix --extra-experimental-features 'nix-command flakes' eval --raw "$repo#nixosConfigurations.$host.config.my.boot.mode") || die 'Не удалось прочитать режим загрузки host.'
+  grub_device=$(nix --extra-experimental-features 'nix-command flakes' eval --raw "$repo#nixosConfigurations.$host.config.my.boot.grubDevice") || die 'Не удалось прочитать диск загрузчика host.'
+  if [[ -d /sys/firmware/efi ]]; then current_mode=uefi; else current_mode=bios; fi
+  [[ "$mode" == "$current_mode" ]] || die 'Режим загрузки host не совпадает с текущим ПК. Применение остановлено.'
+  if [[ "$mode" == bios ]]; then
+    [[ "$grub_device" =~ ^/dev/[a-zA-Z0-9_./-]+$ && -b "$grub_device" ]] || die 'Сохранённый диск GRUB недоступен.'
+    [[ "$(lsblk -dn -o TYPE -- "$grub_device" | tr -d '[:space:]')" == disk ]] || die 'Сохранённый диск GRUB не является целым диском.'
+    say "Сохранённый диск GRUB: $grub_device."
+    confirm 'Это правильный диск для загрузчика?' || die 'Диск не подтверждён; конфиг не применён.'
+  fi
+fi
 say 'Проверяю сборку; это может занять время. Система пока не переключается.'
 nix --extra-experimental-features 'nix-command flakes' build --no-link "$repo#nixosConfigurations.$host.config.system.build.toplevel" || die "Сборка не прошла. Host оставлен в hosts/$host, существующая система не переключалась."
 
 say
 if $check_only; then
   say 'Проверка завершена: сборка прошла, система не переключалась и загрузчик не менялся.'
+  say "Чтобы продолжить, снова запусти скрипт в этой копии и выбери имя $host."
   exit 0
 fi
 say 'Сборка прошла. Применение заменит текущие системные настройки настройками этого конфига.'
