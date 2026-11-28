@@ -24,10 +24,6 @@ lib.mkMerge [
 
       # Настройки, зависящие от железа (берутся из hosts/<имя-пк>).
       hardwareLua = ''
-        -- Сгенерировано из my.monitors и my.gpu. Правится в hosts/<имя-пк>.
-
-        -- Запасное правило: любой монитор без своей настройки
-        -- включается в родном разрешении и ставится автоматически.
         hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "1" })
 
       '' + lib.concatMapStrings monitorLua monitors
@@ -52,8 +48,6 @@ lib.mkMerge [
 
         configType = "lua";
 
-        # Сначала Home Manager регистрирует свои systemd/D-Bus hooks,
-        # затем extraConfig загружает настройки с автозапуском приложений.
         extraLuaFiles.hardware = {
           content = hardwareLua;
           autoLoad = false;
@@ -70,9 +64,6 @@ lib.mkMerge [
         };
 
         extraConfig = ''
-          -- Noctalia 5.x возвращает модуль: одного require недостаточно.
-          -- Тема загружается до личных настроек, как прежний sourceFirst.
-          -- Необязательная/повреждённая тема не должна отключать весь конфиг.
           local ok, err = pcall(function()
             local theme = require("noctalia")
             if type(theme) == "table" and type(theme.apply_theme) == "function" then

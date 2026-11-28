@@ -87,6 +87,9 @@ address = "vysokaya gora tatarstan"
 latitude = 55.912199999999999
 longitude = 49.312800000000003
 
+[lockscreen]
+dnd = true
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
@@ -262,7 +265,7 @@ download_dir = "/etc/nixos/wallpapers/"
 copy_to_wallpaper_dir = true
 
 [plugins]
-enabled = [ "nilsonlinux/world-radio", "noctalia/screen_recorder" ]
+enabled = [ "nilsonlinux/world-radio" ]
 
 [shell]
 avatar_path = "/etc/nixos/wallpapers/.158.jpg"

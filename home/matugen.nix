@@ -11,10 +11,6 @@ lib.mkMerge [
     xdg.configFile."matugen/config.toml".text = lib.mkBefore ''
       [config]
       image_mode = "dark"
-      # Брать самый доминантный цвет без интерактивного выбора.
-      # В matugen 4.1.0 ключ в конфиге ещё не поддержан (только CLI-флаг
-      # --source-color-index, он передаётся в хуке noctalia), но оставляем
-      # на будущее — после обновления matugen флаг станет не нужен.
       source_color_index = 0
     '';
   }

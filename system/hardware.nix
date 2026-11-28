@@ -16,7 +16,7 @@ lib.mkMerge [
         };
       }
 
-      # NVIDIA: ветка и тип модуля выбираются для каждого ПК.
+      # NVIDIA
       (lib.mkIf (gpu == "nvidia") {
         boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
         services.xserver.videoDrivers =
@@ -91,12 +91,12 @@ lib.mkMerge [
     services.smartd.enable = true;
   }
 
-  # Печать (CUPS).
+  # Печать
   {
     services.printing.enable = true;
   }
 
-  # Внешние устройства: iPhone, Android, Nintendo Switch, MediaTek.
+  # iPhone, Android, Nintendo Switch, MediaTek.
   {
     # iPhone
     services.usbmuxd.enable = true;
