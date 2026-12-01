@@ -138,6 +138,7 @@ lib.mkMerge [
 
             "--whole-window ${mod}+BTN_SIDE" = "exec playerctl previous";
             "--whole-window ${mod}+BTN_EXTRA" = "exec playerctl next";
+            "--whole-window ${mod}+button2" = "exec playerctl play-pause";
 
             "--to-code ${mod}+a" = "exec kitty";
             "--to-code ${mod}+e" = "exec thunar";

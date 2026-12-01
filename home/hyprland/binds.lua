@@ -35,6 +35,7 @@ hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(ipc .. " screenshot-fullscreen"))
 hl.bind(mod .. " + CTRL + S", hl.dsp.exec_cmd(ipc .. " screenshot-region"))
 hl.bind(mod .. " + mouse:275", hl.dsp.exec_cmd("playerctl previous"))
 hl.bind(mod .. " + mouse:276", hl.dsp.exec_cmd("playerctl next"))
+hl.bind(mod .. " + mouse:274", hl.dsp.exec_cmd("playerctl play-pause"))
 
 -- Приложения.
 hl.bind(mod .. " + A", hl.dsp.exec_cmd("kitty"))
