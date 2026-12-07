@@ -78,6 +78,7 @@
     hyfetch
     asciiquarium
     pavucontrol
+    wiremix
     gparted
     gptfdisk
     ncdu
