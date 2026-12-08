@@ -25,7 +25,7 @@ in
         output = mainOutput;
         position = "top";
         layer = "top";
-        height = 34;
+        height = 28;
         # Резервируем верхнюю кромку, чтобы окна не заходили под часы и трей.
         exclusive = true;
         modules-left = [ "clock" ];
