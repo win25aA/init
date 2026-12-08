@@ -25,14 +25,14 @@ hl.bind(mod .. " + M", hl.dsp.exec_cmd(
     "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
 ))
 
--- Noctalia.
+-- Меню и обои.
 hl.bind(mod .. " + space", hl.dsp.exec_cmd("fuzzel"))
 hl.bind(mod .. " + SHIFT + W", hl.dsp.exec_cmd("wallpapers"))
 hl.bind(mod .. " + P", hl.dsp.exec_cmd(ipc .. " panel-toggle session"))
 hl.bind(mod .. " + Z", hl.dsp.exec_cmd(ipc .. " panel-toggle control-center"))
 hl.bind(mod .. " + SHIFT + Z", hl.dsp.exec_cmd(ipc .. " panel-toggle nilsonlinux/world-radio:Panel"))
-hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(ipc .. " screenshot-fullscreen"))
-hl.bind(mod .. " + CTRL + S", hl.dsp.exec_cmd(ipc .. " screenshot-region"))
+hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("screenshot full"))
+hl.bind(mod .. " + CTRL + S", hl.dsp.exec_cmd("screenshot region"))
 hl.bind(mod .. " + mouse:275", hl.dsp.exec_cmd("playerctl previous"))
 hl.bind(mod .. " + mouse:276", hl.dsp.exec_cmd("playerctl next"))
 hl.bind(mod .. " + mouse:274", hl.dsp.exec_cmd("playerctl play-pause"))

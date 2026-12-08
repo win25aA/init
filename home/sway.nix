@@ -139,8 +139,8 @@ lib.mkMerge [
             "--to-code ${mod}+p" = "exec ${ipc} panel-toggle session";
             "--to-code ${mod}+z" = "exec ${ipc} panel-toggle control-center";
             "--to-code ${mod}+Shift+z" = "exec ${ipc} panel-toggle nilsonlinux/world-radio:Panel";
-            "--to-code ${mod}+Shift+s" = "exec ${ipc} screenshot-fullscreen";
-            "--to-code ${mod}+Ctrl+s" = "exec ${ipc} screenshot-region";
+            "--to-code ${mod}+Shift+s" = "exec screenshot full";
+            "--to-code ${mod}+Ctrl+s" = "exec screenshot region";
 
             "--whole-window ${mod}+BTN_SIDE" = "exec playerctl previous";
             "--whole-window ${mod}+BTN_EXTRA" = "exec playerctl next";

@@ -270,9 +270,7 @@ lib.mkMerge [
     '';
   }
 
-  # Waybar: шаблон, цвета и первоначальная генерация.
   {
-    # Тот же Matugen и та же палитра, что у остальных приложений.
     xdg.configFile."matugen/config.toml".text = ''
       [templates.waybar]
       input_path = "${waybarTemplatePath}"
@@ -284,8 +282,6 @@ lib.mkMerge [
       @define-color waybar_fg {{colors.on_surface.default.hex}};
     '';
 
-    # Первый запуск: текущие обои основного монитора из Noctalia.
-    # При следующих изменениях обоев существующий хук запускает общий Matugen.
     home.activation.seedWaybarColors = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       if [[ ! -v DRY_RUN && ! -s ${lib.escapeShellArg waybarColorsPath} ]]; then
         wallpaper="$(${pkgs.python3}/bin/python3 - <<'PYTHON' || true
@@ -315,10 +311,8 @@ lib.mkMerge [
     '';
   }
 
-  # Fuzzel: шаблон, цвета и первоначальная генерация.
+
   {
-    # Текущий хук Noctalia запускает Matugen при смене обоев.
-    # Fuzzel читает обновлённый файл при следующем открытии.
     xdg.configFile."matugen/config.toml".text = ''
       [templates.fuzzel]
       input_path = "${fuzzelTemplatePath}"
@@ -338,7 +332,6 @@ lib.mkMerge [
       border={{colors.outline_variant.default.hex_stripped}}ff
     '';
 
-    # Первоначальная палитра: только Fuzzel, без перезаписи других тем.
     home.activation.seedFuzzelColors = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       if [[ ! -v DRY_RUN && ! -s ${lib.escapeShellArg fuzzelColorsPath} ]]; then
         wallpaper="$(${pkgs.python3}/bin/python3 - <<'PYTHON' || true
