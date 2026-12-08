@@ -5,7 +5,7 @@ let
   # Отступы зависят от ширины DVI-D-1 (1440 логических пикселей).
   mainOutput = "DVI-D-1";
   outputWidth = 1440;
-  clockWidth = 80;
+  clockWidth = 110;
   trayWidth = 200;
   colorsPath = "${config.xdg.configHome}/waybar/colors.css";
   templatePath = "${config.xdg.configHome}/matugen/waybar-colors.css";
@@ -29,7 +29,7 @@ in
         output = mainOutput;
         position = "top";
         layer = "top";
-        height = 26;
+        height = 36;
         margin-right = outputWidth - clockWidth;
         exclusive = false;
         modules-left = [ "clock" ];
@@ -43,12 +43,12 @@ in
         output = mainOutput;
         position = "top";
         layer = "top";
-        height = 26;
+        height = 36;
         margin-left = outputWidth - trayWidth;
         exclusive = false;
         modules-right = [ "tray" ];
         tray = {
-          icon-size = 14;
+          icon-size = 16;
           spacing = 6;
         };
       }
@@ -66,16 +66,29 @@ in
         background: transparent;
         color: @waybar_fg;
       }
+      /* Диагональные срезы: сверху шире, снизу уже, без скруглений. */
       #clock {
-        background: alpha(@waybar_bg, 0.92);
         color: @waybar_fg;
-        padding: 0 10px;
-        border-radius: 0 0 10px 0;
+        font-size: 15px;
+        font-weight: 700;
+        padding: 0 32px 0 10px;
+        background-color: transparent;
+        background-image:
+          linear-gradient(135deg, alpha(@waybar_bg, 0.92) 50%, transparent 50%),
+          linear-gradient(alpha(@waybar_bg, 0.92), alpha(@waybar_bg, 0.92));
+        background-size: 32px 100%, 100% 100%;
+        background-position: right top, -32px top;
+        background-repeat: no-repeat;
       }
       #tray {
-        background: alpha(@waybar_bg, 0.92);
-        padding: 0 8px;
-        border-radius: 0 0 0 10px;
+        padding: 0 10px 0 32px;
+        background-color: transparent;
+        background-image:
+          linear-gradient(225deg, alpha(@waybar_bg, 0.92) 50%, transparent 50%),
+          linear-gradient(alpha(@waybar_bg, 0.92), alpha(@waybar_bg, 0.92));
+        background-size: 32px 100%, 100% 100%;
+        background-position: left top, 32px top;
+        background-repeat: no-repeat;
       }
       tooltip {
         background: @waybar_bg;
