@@ -1,12 +1,8 @@
-# Две маленькие панели на основном мониторе, без полосы между ними.
+# Прозрачная панель с двумя небольшими угловыми модулями.
 { config, lib, pkgs, ... }:
 
 let
-  # Отступы зависят от ширины DVI-D-1 (1440 логических пикселей).
   mainOutput = "DVI-D-1";
-  outputWidth = 1440;
-  clockWidth = 110;
-  trayWidth = 200;
   colorsPath = "${config.xdg.configHome}/waybar/colors.css";
   templatePath = "${config.xdg.configHome}/matugen/waybar-colors.css";
   # Первичная генерация не трогает другие шаблоны Matugen.
@@ -25,31 +21,22 @@ in
     systemd.enable = false; # Запуск из Hyprland и Sway.
     settings = [
       {
-        name = "clock-corner";
+        name = "corners";
         output = mainOutput;
         position = "top";
         layer = "top";
-        height = 36;
-        margin-right = outputWidth - clockWidth;
-        exclusive = false;
+        height = 32;
+        # Резервируем верхнюю кромку, чтобы окна не заходили под часы и трей.
+        exclusive = true;
         modules-left = [ "clock" ];
+        modules-right = [ "tray" ];
         clock = {
           format = "{:%H:%M}";
           tooltip-format = "{:%d.%m.%Y}";
         };
-      }
-      {
-        name = "tray-corner";
-        output = mainOutput;
-        position = "top";
-        layer = "top";
-        height = 36;
-        margin-left = outputWidth - trayWidth;
-        exclusive = false;
-        modules-right = [ "tray" ];
         tray = {
-          icon-size = 16;
-          spacing = 6;
+          icon-size = 15;
+          spacing = 5;
         };
       }
     ];
@@ -69,25 +56,25 @@ in
       /* Диагональные срезы: сверху шире, снизу уже, без скруглений. */
       #clock {
         color: @waybar_fg;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 700;
-        padding: 0 32px 0 10px;
+        padding: 0 28px 0 10px;
         background-color: transparent;
         background-image:
           linear-gradient(135deg, @waybar_bg 50%, transparent 50%),
           linear-gradient(@waybar_bg, @waybar_bg);
-        background-size: 32px 100%, 100% 100%;
-        background-position: right top, -32px top;
+        background-size: 28px 100%, 100% 100%;
+        background-position: right top, -28px top;
         background-repeat: no-repeat;
       }
       #tray {
-        padding: 0 10px 0 32px;
+        padding: 0 10px 0 28px;
         background-color: transparent;
         background-image:
           linear-gradient(225deg, @waybar_bg 50%, transparent 50%),
           linear-gradient(@waybar_bg, @waybar_bg);
-        background-size: 32px 100%, 100% 100%;
-        background-position: left top, 32px top;
+        background-size: 28px 100%, 100% 100%;
+        background-position: left top, 28px top;
         background-repeat: no-repeat;
       }
       tooltip {
