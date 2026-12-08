@@ -131,7 +131,7 @@ lib.mkMerge [
             "--to-code ${mod}+m" = "exit";
             "--to-code ${mod}+Shift+c" = "reload";
 
-            "${mod}+space" = "exec ${ipc} panel-toggle launcher";
+            "${mod}+space" = "exec fuzzel";
             "--to-code ${mod}+Shift+w" = "exec ${ipc} panel-toggle wallpaper";
             "--to-code ${mod}+p" = "exec ${ipc} panel-toggle session";
             "--to-code ${mod}+z" = "exec ${ipc} panel-toggle control-center";

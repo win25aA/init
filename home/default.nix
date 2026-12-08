@@ -7,6 +7,7 @@
     ./sway.nix # SwayFX
     ./noctalia # Оболочка Noctalia (пока без её бара)
     ./waybar.nix # Часы и трей в углах основного монитора
+    ./fuzzel.nix # Лаунчер приложений без иконок
     ./terminal.nix # kitty, fastfetch, btop
     ./fish.nix # Fish, PATH и npm
     ./fish-commands.nix
