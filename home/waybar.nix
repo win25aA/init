@@ -89,7 +89,7 @@ in
     [templates.waybar]
     input_path = "${templatePath}"
     output_path = "${colorsPath}"
-    post_hook = "${pkgs.procps}/bin/pkill -u winarowk -USR2 -x waybar || true"
+    post_hook = "${pkgs.procps}/bin/pkill -u winarowk -USR2 -x '(waybar|[.]waybar-wrapped)' || true"
   '';
   xdg.configFile."matugen/waybar-colors.css".text = ''
     @define-color waybar_bg {{colors.surface_container.default.hex}};
