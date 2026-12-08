@@ -5,7 +5,7 @@
   home.packages = [
     (pkgs.writeShellApplication {
       name = "screenshot";
-      runtimeInputs = with pkgs; [ coreutils grim jq slurp wl-clipboard ];
+      runtimeInputs = with pkgs; [ coreutils grim imagemagick jq slurp wl-clipboard ];
       text = ''
         mode="''${1:-region}"
         pictures_dir="$HOME/Pictures"
@@ -20,6 +20,9 @@
             # Дать композитору убрать слой slurp перед захватом кадра.
             sleep 0.15
             grim -g "$geometry" "$output"
+            # Рамка slurp попадает в край захваченной области; обрезаем её.
+            magick "$output" -shave 2x2 "$output.trimmed.png"
+            mv -- "$output.trimmed.png" "$output"
             ;;
           full)
             if [[ -n ''${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
