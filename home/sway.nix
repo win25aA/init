@@ -132,7 +132,7 @@ lib.mkMerge [
             "--to-code ${mod}+Shift+c" = "reload";
 
             "${mod}+space" = "exec fuzzel";
-            "--to-code ${mod}+Shift+w" = "exec ${ipc} panel-toggle wallpaper";
+            "--to-code ${mod}+Shift+w" = "exec wallpapers";
             "--to-code ${mod}+p" = "exec ${ipc} panel-toggle session";
             "--to-code ${mod}+z" = "exec ${ipc} panel-toggle control-center";
             "--to-code ${mod}+Shift+z" = "exec ${ipc} panel-toggle nilsonlinux/world-radio:Panel";

@@ -8,6 +8,7 @@
     ./noctalia # Оболочка Noctalia (пока без её бара)
     ./waybar.nix # Часы и трей в углах основного монитора
     ./fuzzel.nix # Лаунчер приложений без иконок
+    ./wallpaper.nix # Минималистичный выбор обоев
     ./terminal.nix # kitty, fastfetch, btop
     ./fish.nix # Fish, PATH и npm
     ./fish-commands.nix

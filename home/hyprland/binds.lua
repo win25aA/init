@@ -27,7 +27,7 @@ hl.bind(mod .. " + M", hl.dsp.exec_cmd(
 
 -- Noctalia.
 hl.bind(mod .. " + space", hl.dsp.exec_cmd("fuzzel"))
-hl.bind(mod .. " + SHIFT + W", hl.dsp.exec_cmd(ipc .. " panel-toggle wallpaper"))
+hl.bind(mod .. " + SHIFT + W", hl.dsp.exec_cmd("wallpapers"))
 hl.bind(mod .. " + P", hl.dsp.exec_cmd(ipc .. " panel-toggle session"))
 hl.bind(mod .. " + Z", hl.dsp.exec_cmd(ipc .. " panel-toggle control-center"))
 hl.bind(mod .. " + SHIFT + Z", hl.dsp.exec_cmd(ipc .. " panel-toggle nilsonlinux/world-radio:Panel"))
