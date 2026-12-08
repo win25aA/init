@@ -17,6 +17,8 @@
             if ! geometry="$(slurp -b '#00000099' -c '#ffffff' -s '#00000000' -w 1 -f '%x,%y %wx%h')"; then
               exit 0
             fi
+            # Дать композитору убрать слой slurp перед захватом кадра.
+            sleep 0.15
             grim -g "$geometry" "$output"
             ;;
           full)
