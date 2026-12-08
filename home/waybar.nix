@@ -74,8 +74,8 @@ in
         padding: 0 32px 0 10px;
         background-color: transparent;
         background-image:
-          linear-gradient(135deg, alpha(@waybar_bg, 0.92) 50%, transparent 50%),
-          linear-gradient(alpha(@waybar_bg, 0.92), alpha(@waybar_bg, 0.92));
+          linear-gradient(135deg, @waybar_bg 50%, transparent 50%),
+          linear-gradient(@waybar_bg, @waybar_bg);
         background-size: 32px 100%, 100% 100%;
         background-position: right top, -32px top;
         background-repeat: no-repeat;
@@ -84,8 +84,8 @@ in
         padding: 0 10px 0 32px;
         background-color: transparent;
         background-image:
-          linear-gradient(225deg, alpha(@waybar_bg, 0.92) 50%, transparent 50%),
-          linear-gradient(alpha(@waybar_bg, 0.92), alpha(@waybar_bg, 0.92));
+          linear-gradient(225deg, @waybar_bg 50%, transparent 50%),
+          linear-gradient(@waybar_bg, @waybar_bg);
         background-size: 32px 100%, 100% 100%;
         background-position: left top, 32px top;
         background-repeat: no-repeat;
