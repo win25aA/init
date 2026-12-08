@@ -68,6 +68,9 @@ lib.mkMerge [
         shadow_color #1a1a1aee
         shadow_offset 0 0
 
+        # Минималистичный выбор обоев по центру текущего монитора.
+        for_window [title="^Wallpaper Picker$"] floating enable, resize set width 760 px height 480 px, move position center
+
         # Складываем окна в scratchpad, чтобы они не мешали при входе.
         # Учтены и Wayland app_id, и XWayland class.
         for_window [app_id="^([Vv]esktop)$"] move scratchpad

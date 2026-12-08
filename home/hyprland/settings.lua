@@ -48,6 +48,15 @@ hl.layer_rule({
     ignore_alpha = 0.4,
 })
 
+-- Выбор обоев: компактное плавающее окно в центре текущего монитора.
+hl.window_rule({
+    name = "wallpaper-picker",
+    match = { initial_title = "^Wallpaper Picker$" },
+    float = true,
+    size = { 760, 480 },
+    center = true,
+})
+
 -- Приложения открываются в скрытых special workspace, без смены фокуса.
 hl.window_rule({
     name = "spotify-special-music",

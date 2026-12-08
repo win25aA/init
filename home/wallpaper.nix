@@ -13,7 +13,29 @@ let
       text = app.read_text()
       old = 'if len(self.cf.installed_backends) == 1:'
       assert text.count(old) == 1
-      app.write_text(text.replace(old, 'if len(self.cf.installed_backends) == 1 and self.cf.backend != "none":'))
+      text = text.replace(old, 'if len(self.cf.installed_backends) == 1 and self.cf.backend != "none":')
+
+      # Отдельный заголовок позволяет применить правило только к нашему пикеру.
+      old = 'super().__init__(title="Waypaper")'
+      assert text.count(old) == 1
+      text = text.replace(old, 'super().__init__(title="Wallpaper Picker" if os.environ.get("NOCTALIA_WAYPAPER_PICKER") == "1" else "Waypaper")')
+      old = 'self.set_default_size(820, 600)'
+      assert text.count(old) == 1
+      text = text.replace(old, 'self.set_default_size(760, 480) if os.environ.get("NOCTALIA_WAYPAPER_PICKER") == "1" else self.set_default_size(820, 600)')
+
+      # Закрывать после сохранения и запуска смены, как мышью, так и Enter.
+      old = '        self.cf.attribute_selected_wallpaper()\n        self.cf.save()'
+      assert text.count(old) == 2
+      text = text.replace(old, old + '\n        if os.environ.get("NOCTALIA_WAYPAPER_PICKER") == "1":\n            self.hide()\n            Gtk.main_quit()')
+
+      # Скрыть элементы zen до показа, а не ждать построения превью.
+      old = '        self.show_all()\n\n\n    def create_options_menu'
+      assert text.count(old) == 1
+      text = text.replace(old, '        self.show_all()\n        self.toggle_zen_mode()\n\n\n    def create_options_menu')
+      old = '        self.show_all()\n        Gtk.main()'
+      assert text.count(old) == 1
+      text = text.replace(old, '        self.show_all()\n        self.toggle_zen_mode()\n        Gtk.main()')
+      app.write_text(text)
 
       changer = Path("waypaper/changer.py")
       text = changer.read_text()
@@ -73,6 +95,7 @@ let
         [ -f "$config_file" ] || { echo "Не удалось создать настройки Waypaper" >&2; exit 1; }
       fi
     fi
+    export NOCTALIA_WAYPAPER_PICKER=1
     exec ${waypaper}/bin/waypaper --config-file "$config_file" --backend none
   '';
 in
