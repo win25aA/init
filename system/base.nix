@@ -1,5 +1,5 @@
 # Основа системы: Nix, пакеты, загрузка, язык, пользователь, безопасность.
-{ config, lib, pkgs, inputs, ... }:
+{ lib, pkgs, inputs, ... }:
 
 lib.mkMerge [
   # Nix
@@ -24,24 +24,20 @@ lib.mkMerge [
     ];
   }
 
-  # Загрузчик GRUB с темой. Режим (uefi/bios) и диск задаются в hosts/<имя-пк>.
-  (
-    let
-      cfg = config.my.boot;
-    in
-    {
-      boot.loader.grub = {
-        enable = true;
-        theme = ../grub-theme;
-        useOSProber = true;
-        device = if cfg.mode == "bios" then cfg.grubDevice else "nodev";
-        efiSupport = cfg.mode == "uefi";
-        memtest86.enable = true;
-      };
+  # Загрузчик
+  {
+    boot.loader.grub = {
+      enable = true;
+      theme = ../grub-theme;
+      useOSProber = true;
+      device = "/dev/disk/by-id/ata-Apacer_AS340_480GB_AFLJ1451210075";
+      efiSupport = false;
+      memtest86.enable = true;
+    };
 
-      boot.loader.efi.canTouchEfiVariables = lib.mkIf (cfg.mode == "uefi") true;
-    }
-  )
+    networking.hostName = "winarowk";
+    system.stateVersion = "26.05";
+  }
 
   # Локализация
   {

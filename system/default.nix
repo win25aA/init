@@ -3,7 +3,7 @@
 
 {
   imports = [
-    ./options.nix # «Анкета» ПК: видеокарта, загрузка, мониторы (заполняется в hosts/)
+    ./hardware-configuration.nix # Железо и корневой раздел этого ПК
     ./base.nix # Nix, загрузчик, язык, пользователь, безопасность
     ./hardware.nix # Видеокарта, звук, Bluetooth, диски, печать, телефоны
     ./network.nix # Интернет, DNS, zapret, VPN

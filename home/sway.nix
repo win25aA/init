@@ -1,5 +1,5 @@
 # SwayFX: мониторы, внешний вид, автозапуск и сочетания клавиш.
-{ lib, pkgs, osConfig, ... }:
+{ lib, pkgs, ... }:
 
 lib.mkMerge [
   # SwayFX
@@ -19,22 +19,14 @@ lib.mkMerge [
           xkb_options = "grp:alt_shift_toggle";
         };
 
-        # Мониторы и рабочие столы: из hosts/<имя-пк> (my.monitors).
-        # Если список пуст, Sway сам включает все мониторы.
-        output = lib.listToAttrs (map (m: {
-          name = m.name;
-          value = { scale = m.scale; }
-            // lib.optionalAttrs (m.mode != "preferred") {
-              # Sway требует частоту с «Hz»: 1440x900@74.98Hz
-              mode = if lib.hasInfix "@" m.mode && !(lib.hasSuffix "Hz" m.mode) then "${m.mode}Hz" else m.mode;
-            }
-            // lib.optionalAttrs (m.position != "auto") {
-              position = lib.replaceStrings [ "x" ] [ " " ] m.position;
-            };
-        }) osConfig.my.monitors);
-        workspaceOutputAssign = lib.concatMap (m:
-          map (n: { workspace = toString n; output = m.name; }) m.workspaces
-        ) osConfig.my.monitors;
+        # Мониторы этого ПК.
+        output = {
+          "DVI-D-1" = { mode = "1440x900@74.98Hz"; position = "1024 0"; scale = "1"; };
+          "HDMI-A-1" = { mode = "1024x768@70.07Hz"; position = "0 355"; scale = "1"; };
+        };
+        workspaceOutputAssign =
+          (map (n: { workspace = toString n; output = "DVI-D-1"; }) [ 1 2 3 4 5 ])
+          ++ (map (n: { workspace = toString n; output = "HDMI-A-1"; }) [ 6 7 8 9 10 ]);
 
         # Внешний вид
         gaps = {
@@ -82,8 +74,18 @@ lib.mkMerge [
         for_window [app_id="^([Ss]potify)$"] move scratchpad
         for_window [class="^([Ss]potify)$"] move scratchpad
 
-        layer_effects "swaync-control-center" { blur enable; blur_ignore_transparent enable; corner_radius 10; shadows enable; }
-        layer_effects "swaync-notification-window" { blur enable; blur_ignore_transparent enable; corner_radius 10; shadows enable; }
+        layer_effects "swaync-control-center" {
+          blur enable
+          blur_ignore_transparent enable
+          corner_radius 10
+          shadows enable
+        }
+        layer_effects "swaync-notification-window" {
+          blur enable
+          blur_ignore_transparent enable
+          corner_radius 10
+          shadows enable
+        }
       '';
     };
   }

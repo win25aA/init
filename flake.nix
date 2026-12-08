@@ -15,26 +15,17 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, spotx-nix, ... }:
+  outputs = inputs@{ nixpkgs, home-manager, ... }:
     let
-      lib = nixpkgs.lib;
-
-      # Каждая папка в hosts/ (кроме _template) — отдельный компьютер.
-      hosts = lib.attrNames (lib.filterAttrs
-        (name: type: type == "directory" && name != "_template")
-        (builtins.readDir ./hosts));
-
-      mkHost = name: lib.nixosSystem {
-        system = "x86_64-linux";
+      system = "x86_64-linux";
+    in {
+      nixosConfigurations.winarowk = nixpkgs.lib.nixosSystem {
+        inherit system;
         specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/${name}
+          ./system
           home-manager.nixosModules.home-manager
-          { networking.hostName = lib.mkDefault name; }
         ];
       };
-    in
-    {
-      nixosConfigurations = lib.genAttrs hosts mkHost;
     };
 }

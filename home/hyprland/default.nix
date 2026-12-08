@@ -1,34 +1,21 @@
-# Hyprland: подключение Lua-файлов, мониторы и NVIDIA из hosts/<имя-пк>.
+# Hyprland: подключение Lua-файлов и настройки мониторов/NVIDIA этого ПК.
 # Сами настройки: settings.lua, сочетания клавиш: binds.lua, анимации: animations.lua.
-{ config, lib, osConfig, ... }:
+{ config, lib, ... }:
 
 lib.mkMerge [
   # Hyprland
   (
     let
-      monitors = osConfig.my.monitors;
-      nvidia = osConfig.my.gpu == "nvidia" && !osConfig.my.nvidia.prime.enable;
-
-      monitorLua = m: ''
-        hl.monitor({
-            output = "${m.name}",
-            mode = "${m.mode}",
-            position = "${m.position}",
-            scale = "${m.scale}",
-        })
-      '';
-
-      workspaceLua = m: lib.concatMapStrings (ws: ''
-        hl.workspace_rule({ workspace = "${toString ws}", monitor = "${m.name}" })
-      '') m.workspaces;
-
-      # Настройки, зависящие от железа (берутся из hosts/<имя-пк>).
+      # Настройки мониторов и NVIDIA этого ПК.
       hardwareLua = ''
         hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "1" })
 
-      '' + lib.concatMapStrings monitorLua monitors
-        + lib.concatMapStrings workspaceLua monitors
-        + lib.optionalString nvidia ''
+        hl.monitor({ output = "DVI-D-1", mode = "1440x900@74.98", position = "1024x0", scale = "1" })
+        hl.monitor({ output = "HDMI-A-1", mode = "1024x768@70.07", position = "0x355", scale = "1" })
+        ${lib.concatMapStrings (ws: ''hl.workspace_rule({ workspace = "${toString ws}", monitor = "DVI-D-1" })
+        '') [ 1 2 3 4 5 ]}
+        ${lib.concatMapStrings (ws: ''hl.workspace_rule({ workspace = "${toString ws}", monitor = "HDMI-A-1" })
+        '') [ 6 7 8 9 10 ]}
 
         -- NVIDIA
         hl.env("LIBVA_DRIVER_NAME", "nvidia")

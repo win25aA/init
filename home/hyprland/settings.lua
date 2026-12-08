@@ -1,6 +1,6 @@
 -- Hyprland: оформление, автозапуск и правила окон
 
--- Мониторы и NVIDIA: hosts/<имя-пк>
+-- Мониторы и NVIDIA: home/hyprland/default.nix
 
 hl.config({
     general = {

@@ -2,63 +2,27 @@
 { config, lib, pkgs, ... }:
 
 lib.mkMerge [
-  # Видеокарта: my.gpu в hosts/<имя-пк>
-  (
-    let
-      gpu = config.my.gpu;
-    in
-    lib.mkMerge [
-      # Общие настройки
-      {
-        hardware.graphics = {
-          enable = true;
-          enable32Bit = true;
-        };
-      }
+  # NVIDIA этого ПК
+  {
+    hardware.graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
 
-      # NVIDIA
-      (lib.mkIf (gpu == "nvidia") {
-        boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
-        services.xserver.videoDrivers =
-          lib.optional config.my.nvidia.prime.enable (if config.my.nvidia.prime.integratedGpu == "intel" then "modesetting" else "amdgpu")
-          ++ [ "nvidia" ];
+    boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+    services.xserver.videoDrivers = [ "nvidia" ];
 
-        hardware.nvidia = {
-          open = config.my.nvidia.open;
-          modesetting.enable = true;
-          powerManagement.enable = false;
-          powerManagement.finegrained = false;
-          nvidiaSettings = true;
-          package = config.boot.kernelPackages.nvidiaPackages.${config.my.nvidia.driver};
-          prime = lib.mkIf config.my.nvidia.prime.enable ({
-            offload.enable = true;
-            offload.enableOffloadCmd = true;
-            nvidiaBusId = config.my.nvidia.prime.nvidiaBusId;
-          } // (if config.my.nvidia.prime.integratedGpu == "intel" then {
-            intelBusId = config.my.nvidia.prime.integratedBusId;
-          } else {
-            amdgpuBusId = config.my.nvidia.prime.integratedBusId;
-          }));
-        };
+    hardware.nvidia = {
+      open = false;
+      modesetting.enable = true;
+      powerManagement.enable = false;
+      powerManagement.finegrained = false;
+      nvidiaSettings = true;
+      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+    };
 
-        hardware.graphics.extraPackages = lib.optionals
-          (config.my.nvidia.prime.enable && config.my.nvidia.prime.integratedGpu == "intel")
-          [ pkgs.intel-media-driver ];
-        environment.systemPackages = [ pkgs.nvtopPackages.nvidia ];
-      })
-
-      # AMD
-      (lib.mkIf (gpu == "amd") {
-        environment.systemPackages = [ pkgs.nvtopPackages.amd ];
-      })
-
-      # Intel
-      (lib.mkIf (gpu == "intel") {
-        hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
-        environment.systemPackages = [ pkgs.nvtopPackages.intel ];
-      })
-    ]
-  )
+    environment.systemPackages = [ pkgs.nvtopPackages.nvidia ];
+  }
 
   # Звук
   {
@@ -84,11 +48,25 @@ lib.mkMerge [
     hardware.bluetooth.powerOnBoot = true;
   }
 
-  # Файловые системы; диски ПК подключаются в hosts/<имя-пк>
+  # Дополнительные диски этого ПК
   {
     boot.supportedFilesystems = [ "btrfs" ];
 
     services.smartd.enable = true;
+
+    fileSystems."/mnt/games" = {
+      device = "/dev/disk/by-uuid/3f80c736-41e1-4e16-a46e-716f4650aa8b";
+      fsType = "ext4";
+      options = [ "users" "nofail" "x-systemd.automount" "exec" ];
+    };
+
+    fileSystems."/mnt/harddisk" = {
+      device = "/dev/disk/by-uuid/d2e1449e-2887-467a-a02c-44369a75cfc3";
+      fsType = "btrfs";
+      options = [ "nofail" ];
+    };
+
+    zramSwap.enable = true;
   }
 
   # Печать
