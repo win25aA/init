@@ -1,6 +1,7 @@
 config_version = 20
 
 [bar.default]
+enabled = false
 center = [ "group:g2" ]
 concave_edge_corners = false
 end = [ "group:g1", "tray", "volume", "group:g3" ]
@@ -286,7 +287,12 @@ settings_window_translucent = true
 
     [shell.panel]
     control_center_placement = "floating"
-    launcher_placement = "attached"
+    launcher_placement = "floating"
+    launcher_position = "center"
+    wallpaper_placement = "floating"
+    wallpaper_position = "center"
+    session_placement = "floating"
+    session_position = "center"
     open_near_click_launcher = true
 
     [shell.screen_corners]

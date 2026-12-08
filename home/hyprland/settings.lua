@@ -63,6 +63,7 @@ hl.window_rule({
 hl.env("XDG_SESSION_TYPE", "wayland")
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
     hl.exec_cmd("noctalia")
     hl.exec_cmd("gsr-ui")
     hl.exec_cmd("AmneziaVPN")

@@ -5,7 +5,8 @@
   imports = [
     ./hyprland # Hyprland: settings.lua, binds.lua, animations.lua
     ./sway.nix # SwayFX
-    ./noctalia # Бар и оболочка Noctalia
+    ./noctalia # Оболочка Noctalia (пока без её бара)
+    ./waybar.nix # Часы и трей в углах основного монитора
     ./terminal.nix # kitty, fastfetch, btop
     ./fish.nix # Fish, PATH и npm
     ./fish-commands.nix
