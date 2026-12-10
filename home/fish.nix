@@ -9,6 +9,7 @@ lib.mkMerge [
 
       # Сокращения команд
       shellAbbrs = {
+        # Сокращения Fish: сначала Git-команды, затем варианты ls.
         # --- git ---
         gd = "git diff";
         ga = "git add .";
@@ -38,6 +39,7 @@ lib.mkMerge [
       };
 
       functions = {
+        # Добавляет цвет fastfetch из текущей палитры Kitty; без неё запускает обычный fastfetch.
         fastfetch = ''
           set -l colors ~/.config/kitty/matugen-colors.conf
           if test -r $colors
@@ -50,17 +52,20 @@ lib.mkMerge [
           command fastfetch $argv
         '';
 
+        # Приветствие новой интерактивной оболочки.
         fish_greeting = ''
           set_color normal
           hyfetch
         '';
 
+        # OSC 133 сообщает терминалам/интеграциям о начале приглашения командной строки.
         mark_prompt_start = {
           body = ''echo -en "\e]133;A\e\\"'';
           onEvent = "fish_prompt";
         };
       };
 
+      # Starship инициализируется только для интерактивных Fish-сессий.
       interactiveShellInit = ''
         starship init fish | source
       '';
@@ -75,7 +80,7 @@ lib.mkMerge [
     home.packages = [ pkgs.hyfetch ];
   }
 
-  # PATH и npm
+  # Глобальные npm-пакеты и пользовательские программы устанавливаются в домашние каталоги.
   {
     home.sessionVariables = {
       NPM_CONFIG_PREFIX = "$HOME/.npm-global";

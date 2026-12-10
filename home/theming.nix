@@ -2,7 +2,7 @@
 { config, lib, pkgs, ... }:
 
 lib.mkMerge [
-  # GTK и Qt
+  # GTK/Qt используют общую тему и палитру Matugen; qtctSettings задаёт схему для приложений Qt.
   {
     gtk = {
       enable = true;
@@ -38,7 +38,7 @@ lib.mkMerge [
     };
   }
 
-  # Курсор
+  # Одна тема курсора подключена для GTK, X11 и Sway, чтобы вид не зависел от toolkit приложения.
   {
     home.pointerCursor = {
       enable = true;

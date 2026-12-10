@@ -12,7 +12,7 @@
     ./matugen.nix # Цвета из обоев для всех программ
   ];
 
-  # Версия совместимости Home Manager. Не менять просто ради обновления пакетов.
+
   home.stateVersion = "26.11";
 
   programs.home-manager.enable = true;

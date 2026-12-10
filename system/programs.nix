@@ -2,7 +2,7 @@
 { pkgs, ... }:
 
 {
-  # Программы с отдельными настройками
+  # Программы с отдельными настройками (вместо простого добавления в systemPackages).
   programs.firefox.enable = true;
   programs.yazi.enable = true;
 
@@ -19,7 +19,7 @@
     ];
   };
 
-  # Нужен Thunar: превью, корзина, монтирование.
+  # GVFS даёт файловым менеджерам интеграцию с корзиной, съёмными томами и удалёнными ресурсами.
   services.gvfs.enable = true;
 
   programs.virt-manager.enable = true;
@@ -29,12 +29,12 @@
   };
   virtualisation.spiceUSBRedirection.enable = true;
 
-  # Пакеты
+  # Остальные приложения, утилиты и инструменты; для поиска по конфигу есть fish-функция nf.
   environment.systemPackages = with pkgs; [
     qbittorrent
     vesktop
     ayugram-desktop
-    spotify-session # pkgs/spotify-session.nix
+    spotify-session # Локальная обёртка Spotify/SpotX; см. pkgs/spotify-session.nix.
     vlc
     codex
     musikcube
@@ -66,6 +66,7 @@
     thunar
     tumbler
     ffmpegthumbnailer
+    # Обёртка включает qt6ct для PeaZip, чтобы он использовал настроенную Qt-тему.
     (symlinkJoin {
       name = "peazip-themed"; paths = [ peazip ];
       nativeBuildInputs = [ makeWrapper ];
@@ -87,6 +88,7 @@
     gparted
     gptfdisk
     ncdu
+    # Утилиты для обслуживания файловых систем и дисков.
     btrfs-progs
     exfatprogs
     ntfs3g

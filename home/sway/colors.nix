@@ -2,6 +2,8 @@
 { config, lib, pkgs, ... }:
 
 {
+  # При активации проверяет, что палитры существуют и имеют ожидаемый формат;
+  # если нет — генерирует их из текущих обоев или запасного wallpapers.jpg.
   home.activation.initSwayColors = config.lib.dag.entryAfter [ "writeBoundary" ] ''
     sway_colors=${lib.escapeShellArg "${config.xdg.configHome}/sway/matugen-colors.conf"}
     swaync_colors=${lib.escapeShellArg "${config.xdg.configHome}/swaync/matugen.css"}

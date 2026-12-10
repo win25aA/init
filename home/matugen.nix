@@ -319,7 +319,7 @@ lib.mkMerge [
     '';
   }
 
-  # Yazi: динамичная тема под те же цвета, что Sway и Wofi.
+  # Yazi: 
   {
     xdg.configFile."matugen/config.toml".text = ''
       [templates.yazi]
@@ -387,22 +387,5 @@ lib.mkMerge [
     '';
   }
 
-  # mpv
-  {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.mpv]
-      input_path = "~/.config/matugen/mpv-colors.conf"
-      output_path = "~/.config/mpv/matugen-colors.conf"
-    '';
-
-    xdg.configFile."matugen/mpv-colors.conf".text = ''
-      osd-color = "{{colors.primary.default.hex}}"
-      osd-border-color = "{{colors.surface.default.hex}}"
-    '';
-    # Подключает эти цвета в mpv
-    xdg.configFile."mpv/mpv.conf".text = ''
-      include=~~/matugen-colors.conf
-    '';
-  }
 
 ]

@@ -4,6 +4,7 @@
 {
   home.packages = [ pkgs.waybar ];
 
+  # JSON и CSS SwayNC хранятся прямо в Home Manager, без отдельных файлов-источников.
   xdg.configFile."swaync/config.json".text = builtins.toJSON {
     "ignore-gtk-theme" = true;
     cssPriority = "user";
@@ -112,6 +113,7 @@
     }
   '';
 
+  # Генерируем отдельную панель для каждого монитора; системный трей отображается только на главном.
   xdg.configFile."waybar/config".text = builtins.toJSON (map (output: {
     layer = "top";
     position = "top";

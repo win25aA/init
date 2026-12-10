@@ -2,7 +2,7 @@
 { config, lib, pkgs, ... }:
 
 lib.mkMerge [
-  # NVIDIA этого ПК
+  # NVIDIA этого ПК. Набор модулей, драйвер и переменные Sway в desktop.nix подобраны для этой видеокарты.
   {
     hardware.graphics = {
       enable = true;
@@ -18,6 +18,7 @@ lib.mkMerge [
       powerManagement.enable = false;
       powerManagement.finegrained = false;
       nvidiaSettings = true;
+      # Выбрана legacy-ветка 580; при смене ветки драйвера проверить совместимость с GPU.
       package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
     };
 
@@ -48,7 +49,7 @@ lib.mkMerge [
     hardware.bluetooth.powerOnBoot = true;
   }
 
-  # Дополнительные диски этого ПК
+  # Дополнительные диски этого ПК: UUID не зависит от того, как ядро назовёт устройство (/dev/sdX).
   {
     boot.supportedFilesystems = [ "btrfs" ];
 
@@ -57,12 +58,15 @@ lib.mkMerge [
     fileSystems."/mnt/games" = {
       device = "/dev/disk/by-uuid/3f80c736-41e1-4e16-a46e-716f4650aa8b";
       fsType = "ext4";
+      # Игры: монтировать при обращении, не блокировать загрузку при отсутствии диска;
+      # users разрешает обычному пользователю монтирование, exec — запуск файлов с раздела.
       options = [ "users" "nofail" "x-systemd.automount" "exec" ];
     };
 
     fileSystems."/mnt/harddisk" = {
       device = "/dev/disk/by-uuid/d2e1449e-2887-467a-a02c-44369a75cfc3";
       fsType = "btrfs";
+      # Диск необязателен для загрузки системы.
       options = [ "nofail" ];
     };
 
@@ -82,7 +86,7 @@ lib.mkMerge [
     # Nintendo Switch
     programs.ns-usbloader.enable = true;
 
-    # MediaTek (прошивка/сервисный режим) — доступ без root
+    # MediaTek (прошивка/сервисный режим): USB-устройства этого производителя доступны группе users.
     services.udev.extraRules = ''
       SUBSYSTEM=="usb", ATTR{idVendor}=="0e8d", MODE="0666", GROUP="users"
     '';

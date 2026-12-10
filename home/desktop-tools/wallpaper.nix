@@ -2,6 +2,7 @@
 { pkgs, ... }:
 
 let
+  # Сценарий циклически выбирает изображение из /etc/nixos/wallpapers, обновляет цвета и фон.
   wallpaperCycle = pkgs.writeShellScriptBin "sway-wallpaper-cycle" ''
     set -euo pipefail
 
@@ -17,6 +18,7 @@ let
 
     ((''${#wallpapers[@]} > 0)) || exit 1
 
+    # Путь текущих обоев хранится в состоянии пользователя; при первом запуске берётся wallpapers.jpg.
     current="$(cat "$state_file" 2>/dev/null || printf '%s' "$wallpaper_dir/wallpapers.jpg")"
     if [[ "''${1:-}" == --init ]]; then
       next="''${wallpapers[0]}"
@@ -37,9 +39,11 @@ let
       next="''${wallpapers[$next_index]}"
     fi
 
+    # Предпочтительный цветовой источник — индекс 2; если он недоступен, попробовать индекс 0.
     if ! matugen image "$next" --type scheme-content --source-color-index 2; then
       matugen image "$next" --type scheme-content --source-color-index 0
     fi
+    # Копии в /var/lib доступны SDDM до входа пользователя в графическую сессию.
     install -m 644 -- "$HOME/.cache/matugen/sddm-colors.conf" /var/lib/sddm-wallpaper/colors.conf
     install -m 644 -- "$next" /var/lib/sddm-wallpaper/wallpaper
     printf '%s\n' "$next" > "$state_file"
