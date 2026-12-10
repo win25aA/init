@@ -78,10 +78,7 @@
             echo "=== NVIDIA ==="
             nvidia-smi
         end
-        if set -q HYPRLAND_INSTANCE_SIGNATURE; and command -q hyprctl
-            echo "=== Мониторы Hyprland ==="
-            hyprctl monitors
-        else if set -q SWAYSOCK; and command -q swaymsg
+        if set -q SWAYSOCK; and command -q swaymsg
             echo "=== Мониторы Sway ==="
             swaymsg -t get_outputs
         else if set -q DISPLAY; and command -q xrandr

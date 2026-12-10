@@ -30,21 +30,12 @@ lib.mkMerge [
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     environment.systemPackages = with pkgs; [
-      noctalia-nvml
       xwayland-satellite
       brightnessctl
     ];
   }
 
-  # Hyprland
-  {
-    programs.hyprland = {
-      enable = true;
-      xwayland.enable = true;
-    };
-  }
-
-  # SwayFX: настройки в home/sway.nix
+  # SwayFX: настройки в home/sway/
   {
     programs.sway = {
       enable = true;

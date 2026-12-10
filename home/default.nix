@@ -3,10 +3,8 @@
 
 {
   imports = [
-    ./hyprland # Hyprland: settings.lua, binds.lua, animations.lua
     ./sway # SwayFX: настройки, горячие клавиши, оформление
     ./desktop-tools # Wofi, Yazi и смена обоев
-    ./noctalia # Бар и оболочка Noctalia
     ./terminal.nix # kitty, fastfetch, btop
     ./fish.nix # Fish, PATH и npm
     ./fish-commands.nix
