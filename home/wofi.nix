@@ -8,8 +8,10 @@
     width=440
     height=420
     columns=1
-    matching=fuzzy
+    matching=contains
     insensitive=true
+    sort_order=default
+    drun-ignore_metadata=true
     allow_images=false
     hide_scroll=true
     no_actions=true
