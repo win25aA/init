@@ -1,5 +1,5 @@
 # Fish: оболочка, PATH и npm.
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 lib.mkMerge [
   # Настройки fish
@@ -52,7 +52,7 @@ lib.mkMerge [
 
         fish_greeting = ''
           set_color normal
-          fastfetch
+          hyfetch
         '';
 
         mark_prompt_start = {
@@ -69,6 +69,10 @@ lib.mkMerge [
         test -f ~/.config/fish/matugen-colors.fish; and source ~/.config/fish/matugen-colors.fish
       '';
     };
+  }
+
+  {
+    home.packages = [ pkgs.hyfetch ];
   }
 
   # PATH и npm

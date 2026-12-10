@@ -83,6 +83,7 @@ lib.mkMerge [
     '';
 
     xdg.configFile."matugen/kitty.conf".text = ''
+      background            {{colors.background.default.hex}}
       foreground            {{colors.on_surface.default.hex}}
       selection_foreground  {{colors.surface.default.hex}}
       selection_background  {{colors.primary.default.hex}}
@@ -106,6 +107,20 @@ lib.mkMerge [
       color13 {{colors.primary.default.hex}}
       color14 {{colors.secondary.default.hex}}
       color15 {{colors.on_surface.default.hex}}
+    '';
+  }
+
+  {
+    xdg.configFile."matugen/config.toml".text = ''
+      [templates.sway]
+      input_path = "${config.xdg.configHome}/matugen/sway-colors.conf"
+      output_path = "~/.config/sway/matugen-colors.conf"
+    '';
+
+    xdg.configFile."matugen/sway-colors.conf".text = ''
+      client.focused {{colors.primary.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.secondary.default.hex}} {{colors.primary.default.hex}}
+      client.focused_inactive {{colors.outline.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.outline.default.hex}} {{colors.outline.default.hex}}
+      client.unfocused {{colors.outline_variant.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface_variant.default.hex}} {{colors.outline_variant.default.hex}} {{colors.outline_variant.default.hex}}
     '';
   }
 

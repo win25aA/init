@@ -34,15 +34,14 @@ lib.mkMerge [
           outer = 10;
         };
         window = {
-          border = 0;
+          border = 2;
           titlebar = false;
         };
         floating = {
           modifier = "Mod4";
-          border = 0;
+          border = 2;
           titlebar = false;
         };
-
         # Автозапуск
         startup = [
           {
@@ -58,14 +57,12 @@ lib.mkMerge [
       };
 
       extraConfig = ''
-        corner_radius 10
-        blur enable
-        blur_passes 2
-        blur_radius 3
-        shadows enable
-        shadow_blur_radius 8
-        shadow_color #1a1a1aee
-        shadow_offset 0 0
+        include ~/.config/sway/matugen-colors.conf
+        for_window [app_id="kitty"] floating enable
+        for_window [floating] border pixel 2
+        corner_radius 0
+        blur disable
+        shadows disable
 
         # Складываем окна в scratchpad, чтобы они не мешали при входе.
         # Учтены и Wayland app_id, и XWayland class.
@@ -75,16 +72,14 @@ lib.mkMerge [
         for_window [class="^([Ss]potify)$"] move scratchpad
 
         layer_effects "swaync-control-center" {
-          blur enable
-          blur_ignore_transparent enable
-          corner_radius 10
-          shadows enable
+          blur disable
+          corner_radius 0
+          shadows disable
         }
         layer_effects "swaync-notification-window" {
-          blur enable
-          blur_ignore_transparent enable
-          corner_radius 10
-          shadows enable
+          blur disable
+          corner_radius 0
+          shadows disable
         }
       '';
     };
@@ -135,8 +130,8 @@ lib.mkMerge [
             "--to-code ${mod}+p" = "exec ${ipc} panel-toggle session";
             "--to-code ${mod}+z" = "exec ${ipc} panel-toggle control-center";
             "--to-code ${mod}+Shift+z" = "exec ${ipc} panel-toggle nilsonlinux/world-radio:Panel";
-            "--to-code ${mod}+Shift+s" = "exec ${ipc} screenshot-fullscreen";
-            "--to-code ${mod}+Ctrl+s" = "exec ${ipc} screenshot-region";
+            "--to-code ${mod}+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot save output "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
+            "--to-code ${mod}+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot save area "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
 
             "--whole-window ${mod}+BTN_SIDE" = "exec playerctl previous";
             "--whole-window ${mod}+BTN_EXTRA" = "exec playerctl next";

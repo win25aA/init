@@ -1,49 +1,21 @@
 config_version = 20
 
+[audio]
+enable_power_sounds = false
+enable_screenshot_sounds = false
+sound_volume = 0.29999999329447746
+spectrum_frame_rate = 30
+
 [bar.default]
-center = [ "group:g2" ]
-concave_edge_corners = false
-end = [ "group:g1", "tray", "volume", "group:g3" ]
+center = []
+end = [ "tray" ]
+font_scale = 0.98999998532235622
 font_weight = 700
-radius = 10
 start = [ "workspaces", "clock" ]
 
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g2"
-    members = [ "media", "audio_visualizer" ]
-    opacity = 1.0
-    padding = 6.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = false
-    fill = "surface_container"
-    id = "g1"
-    members = [ "cpu", "ram" ]
-    opacity = 1.0
-    padding = 6.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g3"
-    members = [ "control-center", "session" ]
-    opacity = 1.0
-    padding = 6.0
-
 [control_center]
-hidden_tabs = [ "monitor", "power", "network", "screen-time" ]
-sidebar = "full"
+hidden_tabs = [ "monitor", "power", "network", "screen-time", "media", "audio", "system", "calendar", "weather", "bluetooth" ]
+sidebar = "compact"
 width = 800
 
     [[control_center.shortcuts]]
@@ -57,27 +29,17 @@ width = 800
 
 [desktop_widgets]
 schema_version = 2
-widget_order = [ "desktop-widget-0000000000000001" ]
+widget_order = []
 
     [desktop_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
-    [desktop_widgets.widget.desktop-widget-0000000000000001]
-    box_height = 160.0
-    box_width = 256.0
-    cx = 144.0
-    cy = 118.0
-    output = "DVI-D-1"
-    placement_height = 900.0
-    placement_width = 1440.0
-    rotation = -0.0
-    type = "weather"
+    [desktop_widgets.widget]
 
-        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
-        background = false
-        shadow = false
+[dock]
+inactive_opacity = 0.8399999812245369
 
 [idle]
 pre_action_fade_seconds = 0
@@ -89,6 +51,7 @@ longitude = 49.312800000000003
 
 [lockscreen]
 dnd = true
+fingerprint = false
 
 [lockscreen_widgets]
 enabled = false
@@ -251,8 +214,20 @@ widget_order = [
         show_unlock_hint = true
         show_weather = true
 
-[osd.kinds]
-media = false
+[notification]
+show_actions = false
+
+[osd]
+border = false
+
+    [osd.kinds]
+    bluetooth = false
+    caffeine = false
+    keyboard_backlight = false
+    media = false
+    media_volume = false
+    power_profile = false
+    privacy = false
 
 [plugin_settings."nilsonlinux/world-radio"]
 Panel_placement = "floating"
@@ -270,12 +245,14 @@ download_dir = "/etc/nixos/wallpapers/"
 copy_to_wallpaper_dir = true
 
 [plugins]
-enabled = [ "nilsonlinux/world-radio" ]
+enabled = [ "nilsonlinux/world-radio", "noctalia/lyrics" ]
 
 [shell]
+app_icon_color = "primary"
 avatar_path = "/etc/nixos/wallpapers/.158.jpg"
+circular_avatar = false
 lang = "ru"
-settings_window_translucent = true
+popup_shadows = false
 
     [shell.launcher]
     categories = false
@@ -283,18 +260,32 @@ settings_window_translucent = true
     default_view = "pinned"
     layout = "simple"
     pinned = [ "osu!", "org.prismlauncher.PrismLauncher", "com.usebottles.bottles" ]
+    show_app_origin_indicator = false
 
     [shell.panel]
     control_center_placement = "floating"
-    launcher_placement = "attached"
     open_near_click_launcher = true
+    session_placement = "floating"
+    session_position = "center"
+    wallpaper_placement = "floating"
+    wallpaper_position = "center"
 
     [shell.screen_corners]
     size = 30
 
+    [shell.screenshot]
+    show_region_dimensions = false
+
+[system.monitor]
+cpu_poll_seconds = 1
+enabled = false
+
 [theme]
 community_palette = "Cyberpunk"
+shell_mode = "dark"
 source = "wallpaper"
+sync_color_scheme = false
+terminal_colors = "standard"
 
     [theme.templates]
     builtin_ids = []
@@ -305,29 +296,30 @@ source = "wallpaper"
 directory = "/etc/nixos/wallpapers"
 
     [wallpaper.default]
-    path = "/etc/nixos/wallpapers/wallhaven-1qdjv1.jpg"
+    path = "/etc/nixos/wallpapers/wallpapers.jpg"
 
     [wallpaper.last]
-    path = "/etc/nixos/wallpapers/wallhaven-1qdjv1.jpg"
+    path = "/etc/nixos/wallpapers/wallpapers.jpg"
 
     [wallpaper.monitors.DVI-D-1]
-    path = "/etc/nixos/wallpapers/wallhaven-1qdjv1.jpg"
+    path = "/etc/nixos/wallpapers/wallpapers.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/etc/nixos/wallpapers/wallhaven-1qdjv1.jpg"
+    path = "/etc/nixos/wallpapers/wallpapers.jpg"
+
+[weather]
+enabled = false
 
 [widget.audio_visualizer]
 enabled = false
+
+[widget.clock]
+color = "primary"
 
 [widget.control-center]
 capsule = true
 custom_image_colorize = true
 
-[widget.cpu]
-display = "text"
-
-[widget.ram]
-display = "text"
-
 [widget.tray]
 color = "primary"
+colorize_icons = true

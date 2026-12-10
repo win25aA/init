@@ -9,7 +9,7 @@ lib.mkMerge [
       extraConfig = ''
         include matugen-colors.conf
 
-        font_family      JetBrains Mono Nerd Font
+        font_family      FreeMono
         font_size 11.0
 
         cursor_shape beam
@@ -19,7 +19,7 @@ lib.mkMerge [
         hide_window_decorations yes
         window_border_width 0
         window_margin_width 0
-        background_opacity 0.6
+        background_opacity 1.0
         background_blur 1
 
         shell fish
@@ -33,12 +33,7 @@ lib.mkMerge [
         map page_up    scroll_page_up
         map page_down    scroll_page_down
 
-        tab_bar_edge           bottom
-        tab_bar_style          powerline
-        tab_powerline_style    slanted
-        tab_bar_min_tabs       1
-        tab_title_template     "{title}"
-        active_tab_font_style   bold
+        tab_bar_style hidden
 
         # BEGIN_KITTY_THEME
         include current-theme.conf
@@ -75,7 +70,9 @@ lib.mkMerge [
             { type = "custom"; format = "--------------------------"; }
             { type = "os"; key = "-"; }
             { type = "kernel"; key = "-"; }
-            { type = "packages"; key = "-"; }
+            { type = "cpu"; key = "-"; }
+            { type = "gpu"; key = "-"; }
+            { type = "memory"; key = "-"; }
             { type = "shell"; key = "-"; }
             { type = "terminal"; key = "-"; }
             { type = "wm"; key = "-"; }

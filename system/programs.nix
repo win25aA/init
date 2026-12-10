@@ -4,6 +4,7 @@
 {
   # Программы с отдельными настройками
   programs.firefox.enable = true;
+  programs.yazi.enable = true;
 
   programs.gpu-screen-recorder = {
     enable = true;
@@ -45,6 +46,7 @@
     loupe
     yt-dlp
     mpvpaper
+    sway-contrib.grimshot
     wine64
     winetricks
     protontricks
