@@ -23,8 +23,8 @@
     @import url("matugen.css");
 
     * {
-      font-family: "JetBrainsMono Nerd Font", monospace;
-      font-size: 13px;
+      font-family: "FreeMono", monospace;
+      font-size: 11pt;
     }
 
     window,
