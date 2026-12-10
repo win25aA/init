@@ -115,12 +115,69 @@ lib.mkMerge [
       [templates.sway]
       input_path = "${config.xdg.configHome}/matugen/sway-colors.conf"
       output_path = "~/.config/sway/matugen-colors.conf"
+
+      [templates.waybar]
+      input_path = "${config.xdg.configHome}/matugen/waybar.css"
+      output_path = "~/.config/waybar/matugen.css"
+
+      [templates.swaync]
+      input_path = "${config.xdg.configHome}/matugen/swaync.css"
+      output_path = "~/.config/swaync/matugen.css"
+
+      [templates.wofi]
+      input_path = "${config.xdg.configHome}/matugen/wofi.css"
+      output_path = "~/.config/wofi/matugen.css"
     '';
 
     xdg.configFile."matugen/sway-colors.conf".text = ''
+      set $matugen_background {{colors.background.default.hex}}
+      set $matugen_surface {{colors.surface.default.hex}}
+      set $matugen_foreground {{colors.on_surface.default.hex}}
+      set $matugen_on_surface_variant {{colors.on_surface_variant.default.hex}}
+      set $matugen_outline {{colors.outline.default.hex}}
+      set $matugen_outline_variant {{colors.outline_variant.default.hex}}
+      set $matugen_primary {{colors.primary.default.hex}}
+      set $matugen_on_primary {{colors.on_primary.default.hex}}
+      set $matugen_secondary {{colors.secondary.default.hex}}
+      set $matugen_error {{colors.error.default.hex}}
+      set $matugen_on_error {{colors.on_error.default.hex}}
+
       client.focused {{colors.primary.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.secondary.default.hex}} {{colors.primary.default.hex}}
       client.focused_inactive {{colors.outline.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.outline.default.hex}} {{colors.outline.default.hex}}
       client.unfocused {{colors.outline_variant.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface_variant.default.hex}} {{colors.outline_variant.default.hex}} {{colors.outline_variant.default.hex}}
+    '';
+  }
+
+  {
+    xdg.configFile."matugen/waybar.css".text = ''
+      @define-color background {{colors.background.default.hex}};
+      @define-color foreground {{colors.on_surface.default.hex}};
+      @define-color on_primary {{colors.on_primary.default.hex}};
+      @define-color primary {{colors.primary.default.hex}};
+      @define-color on_error {{colors.on_error.default.hex}};
+      @define-color error {{colors.error.default.hex}};
+    '';
+  }
+
+  {
+    xdg.configFile."matugen/swaync.css".text = ''
+      @define-color notification_bg {{colors.surface.default.hex}};
+      @define-color notification_fg {{colors.on_surface.default.hex}};
+      @define-color notification_border {{colors.primary.default.hex}};
+      @define-color notification_hover {{colors.surface_container_high.default.hex}};
+      @define-color notification_muted {{colors.on_surface_variant.default.hex}};
+    '';
+  }
+
+  {
+    xdg.configFile."matugen/wofi.css".text = ''
+      @define-color wofi_background {{colors.background.default.hex}};
+      @define-color wofi_surface {{colors.surface.default.hex}};
+      @define-color wofi_foreground {{colors.on_surface.default.hex}};
+      @define-color wofi_muted {{colors.on_surface_variant.default.hex}};
+      @define-color wofi_outline {{colors.outline_variant.default.hex}};
+      @define-color wofi_primary {{colors.primary.default.hex}};
+      @define-color wofi_on_primary {{colors.on_primary.default.hex}};
     '';
   }
 
