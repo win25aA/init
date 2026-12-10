@@ -11,7 +11,7 @@
     matching=contains
     insensitive=true
     sort_order=default
-    drun-ignore_metadata=true
+    drun-ignore_metadata=false
     allow_images=false
     hide_scroll=true
     no_actions=true
