@@ -1,6 +1,64 @@
 # SwayFX: мониторы, внешний вид, автозапуск и сочетания клавиш.
 { config, lib, pkgs, ... }:
 
+let
+  screenshotArea = pkgs.writeShellApplication {
+    name = "screenshot-area-frozen";
+    runtimeInputs = [ pkgs.coreutils pkgs.grim pkgs.imagemagick pkgs.slurp pkgs.sway pkgs.swayimg pkgs.wl-clipboard ];
+    text = ''
+      output_file="''${1:?Usage: screenshot-area-frozen OUTPUT_FILE}"
+      tmpdir="$(mktemp -d)"
+      viewer_pids=()
+
+      cleanup() {
+        if (( ''${#viewer_pids[@]} )); then
+          kill "''${viewer_pids[@]}" 2>/dev/null || true
+          wait "''${viewer_pids[@]}" 2>/dev/null || true
+        fi
+        rm -rf "$tmpdir"
+      }
+      trap cleanup EXIT
+
+      # These positions and scales match the outputs configured below: scale 1.
+      grim -o DVI-D-1 "$tmpdir/dvi.png"
+      grim -o HDMI-A-1 "$tmpdir/hdmi.png"
+
+      swaymsg 'focus output HDMI-A-1' >/dev/null
+      swayimg --fullscreen --appid=screenshot-freeze "$tmpdir/hdmi.png" &
+      viewer_pids+=("$!")
+      swaymsg 'focus output DVI-D-1' >/dev/null
+      swayimg --fullscreen --appid=screenshot-freeze "$tmpdir/dvi.png" &
+      viewer_pids+=("$!")
+
+      selection="$(slurp -f '%x %y %w %h')"
+      read -r x y width height <<< "$selection"
+      center_x=$(( x + width / 2 ))
+      center_y=$(( y + height / 2 ))
+
+      # The selected rectangle is cropped from the matching frozen monitor image.
+      if (( center_x >= 1024 && center_x < 2464 && center_y >= 0 && center_y < 900 )); then
+        image="$tmpdir/dvi.png"
+        crop_x=$(( x - 1024 ))
+        crop_y="$y"
+      elif (( center_x >= 0 && center_x < 1024 && center_y >= 355 && center_y < 1123 )); then
+        image="$tmpdir/hdmi.png"
+        crop_x="$x"
+        crop_y=$(( y - 355 ))
+      else
+        printf '%s\n' 'Selection is not inside a configured display.' >&2
+        exit 1
+      fi
+
+      kill "''${viewer_pids[@]}" 2>/dev/null || true
+      wait "''${viewer_pids[@]}" 2>/dev/null || true
+      viewer_pids=()
+
+      mkdir -p "$(dirname "$output_file")"
+      magick "$image" -crop "''${width}x''${height}+''${crop_x}+''${crop_y}" +repage "$output_file"
+      wl-copy --type image/png < "$output_file"
+    '';
+  };
+in
 lib.mkMerge [
   # SwayFX
   {
@@ -145,7 +203,7 @@ lib.mkMerge [
             "${mod}+space" = "exec wofi --show drun";
             "--to-code ${mod}+z" = "exec ${pkgs.swaynotificationcenter}/bin/swaync-client -t -sw";
             "--to-code ${mod}+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot savecopy output "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
-            "--to-code ${mod}+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot savecopy area "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
+            "--to-code ${mod}+Ctrl+s" = ''exec ${screenshotArea}/bin/screenshot-area-frozen "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
 
             "--whole-window ${mod}+BTN_SIDE" = "exec playerctl previous";
             "--whole-window ${mod}+BTN_EXTRA" = "exec playerctl next";

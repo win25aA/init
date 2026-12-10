@@ -5,15 +5,15 @@
   xdg.configFile."wofi/config".text = ''
     show=drun
     location=center
-    width=440
-    height=420
+    width=520
+    height=480
     columns=1
     matching=fuzzy
     insensitive=true
-    allow_images=false
+    allow_images=true
     hide_scroll=true
     no_actions=true
-    prompt=
+    prompt=Поиск приложений
     term=kitty
   '';
 
@@ -22,46 +22,39 @@
 
     * {
       font-family: "JetBrainsMono Nerd Font", monospace;
-      font-size: 13px;
+      font-size: 14px;
     }
 
-    window,
-    window.background,
-    #outer-box,
-    #inner-box,
-    #scroll {
-      background-color: @wofi_background !important;
+    window {
+      background-color: @wofi_background;
       color: @wofi_foreground;
       border: 1px solid @wofi_outline;
-      border-radius: 0;
+      border-radius: 12px;
     }
 
     #outer-box {
-      padding: 10px;
+      padding: 12px;
+      background-color: transparent;
+    }
+
+    #inner-box,
+    #scroll {
+      background-color: transparent;
+      border: none;
     }
 
     #input {
-      margin: 0 0 8px;
-      padding: 8px 10px;
+      margin: 0 0 10px;
+      padding: 10px 12px;
       color: @wofi_foreground;
-      background-color: @wofi_surface !important;
+      background-color: @wofi_surface;
       border: 1px solid @wofi_outline;
-      border-radius: 0;
+      border-radius: 8px;
       box-shadow: none;
     }
 
     #input:focus {
       border-color: @wofi_primary;
-      box-shadow: none;
-    }
-
-    #input image {
-      -gtk-icon-source: none;
-      opacity: 0;
-      min-width: 0;
-      min-height: 0;
-      margin: 0;
-      padding: 0;
     }
 
     #scroll {
@@ -69,17 +62,17 @@
     }
 
     #entry {
-      min-height: 34px;
-      padding: 4px 8px;
+      min-height: 40px;
+      padding: 4px 10px;
       color: @wofi_foreground;
-      background-color: transparent !important;
+      background-color: transparent;
       border: 1px solid transparent;
-      border-radius: 0;
+      border-radius: 7px;
     }
 
     #entry:selected {
       color: @wofi_on_primary;
-      background-color: @wofi_primary !important;
+      background-color: @wofi_primary;
       border-color: @wofi_primary;
       outline: none;
     }
@@ -90,11 +83,11 @@
     }
 
     #img {
-      margin-right: 8px;
+      margin-right: 10px;
     }
 
     #entry:drop(active) {
-      background-color: @wofi_surface !important;
+      background-color: @wofi_surface;
     }
   '';
 }
