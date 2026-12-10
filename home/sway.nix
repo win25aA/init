@@ -1,5 +1,5 @@
 # SwayFX: мониторы, внешний вид, автозапуск и сочетания клавиш.
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 lib.mkMerge [
   # SwayFX
@@ -43,11 +43,11 @@ lib.mkMerge [
           titlebar = false;
         };
         # Автозапуск
-        startup = [
+      startup = [
           {
             command = "${pkgs.dbus}/bin/dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE";
           }
-          { command = "noctalia"; }
+          { command = "swaync"; }
           { command = "gsr-ui"; }
           { command = "AmneziaVPN"; }
           { command = "vesktop"; }
@@ -60,6 +60,7 @@ lib.mkMerge [
         include ~/.config/sway/matugen-colors.conf
         for_window [app_id="kitty"] floating enable
         for_window [floating] border pixel 2
+
         corner_radius 0
         blur disable
         shadows disable
@@ -70,13 +71,12 @@ lib.mkMerge [
         for_window [class="^([Vv]esktop)$"] move scratchpad
         for_window [app_id="^([Ss]potify)$"] move scratchpad
         for_window [class="^([Ss]potify)$"] move scratchpad
-
-        layer_effects "swaync-control-center" {
+        layer_effects "swaync-notification-window" {
           blur disable
           corner_radius 0
           shadows disable
         }
-        layer_effects "swaync-notification-window" {
+        layer_effects "swaync-control-center" {
           blur disable
           corner_radius 0
           shadows disable
@@ -85,11 +85,28 @@ lib.mkMerge [
     };
   }
 
+  {
+    home.activation.initSwayColors = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+      sway_colors=${lib.escapeShellArg "${config.xdg.configHome}/sway/matugen-colors.conf"}
+      swaync_colors=${lib.escapeShellArg "${config.xdg.configHome}/swaync/matugen.css"}
+      waybar_colors=${lib.escapeShellArg "${config.xdg.configHome}/waybar/matugen.css"}
+      wofi_colors=${lib.escapeShellArg "${config.xdg.configHome}/wofi/matugen.css"}
+      if [ ! -e "$sway_colors" ] \
+        || ! grep -q '^set \$matugen_background ' "$sway_colors" \
+        || grep -q '^bar {' "$sway_colors" \
+        || [ ! -s "$swaync_colors" ] \
+        || [ ! -s "$waybar_colors" ] \
+        || [ ! -s "$wofi_colors" ]; then
+        wallpaper="$(cat "$HOME/.local/state/sway/wallpaper" 2>/dev/null || printf '%s' /etc/nixos/wallpapers/wallpapers.jpg)"
+        ${pkgs.matugen}/bin/matugen image "$wallpaper" --type scheme-content --source-color-index 2
+      fi
+    '';
+  }
+
   # Горячие клавиши
   (
     let
       mod = "Mod4";
-      ipc = "noctalia msg";
       digits = [ 1 2 3 4 5 6 7 8 9 ];
 
       bindWorkspaces = builtins.listToAttrs (map (n: {
@@ -125,13 +142,10 @@ lib.mkMerge [
             "--to-code ${mod}+m" = "exit";
             "--to-code ${mod}+Shift+c" = "reload";
 
-            "${mod}+space" = "exec ${ipc} panel-toggle launcher";
-            "--to-code ${mod}+Shift+w" = "exec ${ipc} panel-toggle wallpaper";
-            "--to-code ${mod}+p" = "exec ${ipc} panel-toggle session";
-            "--to-code ${mod}+z" = "exec ${ipc} panel-toggle control-center";
-            "--to-code ${mod}+Shift+z" = "exec ${ipc} panel-toggle nilsonlinux/world-radio:Panel";
-            "--to-code ${mod}+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot save output "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
-            "--to-code ${mod}+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot save area "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
+            "${mod}+space" = "exec wofi --show drun";
+            "--to-code ${mod}+z" = "exec ${pkgs.swaynotificationcenter}/bin/swaync-client -t -sw";
+            "--to-code ${mod}+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot savecopy output "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
+            "--to-code ${mod}+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot savecopy area "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
 
             "--whole-window ${mod}+BTN_SIDE" = "exec playerctl previous";
             "--whole-window ${mod}+BTN_EXTRA" = "exec playerctl next";
@@ -150,4 +164,209 @@ lib.mkMerge [
       };
     }
   )
+
+  # waybar
+
+  {
+    home.packages = [ pkgs.waybar ];
+
+    xdg.configFile."swaync/config.json".text = builtins.toJSON {
+      "ignore-gtk-theme" = true;
+      cssPriority = "user";
+      positionX = "right";
+      positionY = "top";
+      "notification-window-width" = 360;
+      "notification-window-height" = 260;
+      "control-center-width" = 360;
+      "notification-body-image-height" = 100;
+      "notification-body-image-width" = 200;
+    };
+
+    xdg.configFile."swaync/style.css".text = ''
+      @import "matugen.css";
+
+      * {
+        font-family: monospace;
+        font-size: 12px;
+      }
+
+      notificationwindow, blankwindow,
+      .floating-notifications,
+      .notification-row,
+      .notification-row:focus {
+        background: transparent;
+      }
+
+      .notification-row .notification-background {
+        padding: 2px 4px;
+      }
+
+      .notification-row .notification-background .notification,
+      .control-center .control-center-list .notification {
+        background: @notification_bg;
+        color: @notification_fg;
+        border: 1px solid @notification_border;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .notification .notification-default-action {
+        background: transparent;
+        color: @notification_fg;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 4px;
+      }
+
+      .notification .notification-default-action:hover,
+      .notification .notification-action > button:hover,
+      .close-button:hover {
+        background: @notification_hover;
+      }
+
+      .notification .notification-content {
+        background: transparent;
+        border-radius: 0;
+        padding: 0;
+      }
+
+      .notification .summary {
+        color: @notification_fg;
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      .notification .body,
+      .notification .time {
+        color: @notification_fg;
+        font-size: 12px;
+      }
+
+      .notification .time {
+        color: @notification_muted;
+      }
+
+      .notification .notification-action > button,
+      .close-button {
+        background: @notification_bg;
+        color: @notification_fg;
+        border: 1px solid @notification_border;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .notification .notification-action > button {
+        margin: 2px;
+        padding: 3px 6px;
+      }
+
+      .close-button {
+        min-width: 18px;
+        min-height: 18px;
+        margin: 4px;
+        padding: 0;
+      }
+
+      .control-center {
+        background: @notification_bg;
+        color: @notification_fg;
+        border: 1px solid @notification_border;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    '';
+
+    xdg.configFile."waybar/config".text = builtins.toJSON (map (output: {
+      layer = "top";
+      position = "top";
+      height = 19;
+      spacing = 4;
+      inherit output;
+      modules-left = [ "sway/workspaces" ];
+      modules-right =
+        [ "cpu" "memory" "disk" "clock" ]
+        ++ lib.optionals (output == "DVI-D-1") [ "tray" ];
+
+      "sway/workspaces" = {
+        all-outputs = false;
+        format = "{name}";
+        "disable-scroll" = true;
+      };
+
+      cpu = {
+        interval = 5;
+        format = "CPU {usage}%";
+        tooltip = false;
+      };
+
+      memory = {
+        interval = 5;
+        format = "RAM {used}";
+        tooltip = false;
+      };
+
+      disk = {
+        interval = 5;
+        path = "/";
+        format = "DISK {free}";
+        tooltip = false;
+      };
+
+      clock = {
+        interval = 5;
+        format = "{:%a %d %b %H:%M}";
+        tooltip = false;
+      };
+
+      tray = {
+        "icon-size" = 14;
+        spacing = 3;
+        tooltip = false;
+      };
+    }) [ "DVI-D-1" "HDMI-A-1" ]);
+
+    xdg.configFile."waybar/style.css".text = ''
+      @import "matugen.css";
+
+      * {
+        font-family: monospace;
+        font-size: 10px;
+        min-height: 0;
+      }
+
+      window#waybar {
+        background-color: @background;
+        color: @foreground;
+      }
+
+      #workspaces button {
+        padding: 0 6px;
+        color: @foreground;
+        background: @background;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      #workspaces button.focused {
+        color: @on_primary;
+        background: @primary;
+      }
+
+      #workspaces button.urgent {
+        color: @on_error;
+        background: @error;
+      }
+
+      #load, #memory, #disk, #clock, #tray {
+        padding: 0 3px;
+      }
+    '';
+
+    wayland.windowManager.sway.config.startup = [
+      { command = "${pkgs.waybar}/bin/waybar"; }
+    ];
+  }
 ]

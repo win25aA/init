@@ -47,6 +47,9 @@
     yt-dlp
     mpvpaper
     sway-contrib.grimshot
+    swaynotificationcenter
+    wofi
+    swaybg
     wine64
     winetricks
     protontricks
