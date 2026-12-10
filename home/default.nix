@@ -9,6 +9,7 @@
     ./wallpaper.nix # Смена обоев, Matugen и swaybg
     ./noctalia # Бар и оболочка Noctalia
     ./terminal.nix # kitty, fastfetch, btop
+    ./yazi.nix # Минималистичный файловый менеджер, цвета из Matugen
     ./fish.nix # Fish, PATH и npm
     ./fish-commands.nix
     ./theming.nix # GTK/Qt и курсор

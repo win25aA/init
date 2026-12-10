@@ -319,6 +319,74 @@ lib.mkMerge [
     '';
   }
 
+  # Yazi: динамичная тема под те же цвета, что Sway и Wofi.
+  {
+    xdg.configFile."matugen/config.toml".text = ''
+      [templates.yazi]
+      input_path = "${config.xdg.configHome}/matugen/yazi.toml"
+      output_path = "${config.xdg.configHome}/yazi/theme.toml"
+    '';
+
+    xdg.configFile."matugen/yazi.toml".text = ''
+      [app]
+      overall = { bg = "{{colors.background.default.hex}}" }
+
+      [mgr]
+      cwd = { fg = "{{colors.on_surface_variant.default.hex}}" }
+      border_symbol = "│"
+      border_style = { fg = "{{colors.outline_variant.default.hex}}" }
+      marker_copied = { fg = "{{colors.tertiary.default.hex}}", bold = true }
+      marker_cut = { fg = "{{colors.error.default.hex}}", bold = true }
+      marker_selected = { fg = "{{colors.primary.default.hex}}", bold = true }
+      count_copied = { fg = "{{colors.on_primary.default.hex}}", bg = "{{colors.primary.default.hex}}" }
+      count_cut = { fg = "{{colors.on_error.default.hex}}", bg = "{{colors.error.default.hex}}" }
+      count_selected = { fg = "{{colors.on_primary.default.hex}}", bg = "{{colors.primary.default.hex}}" }
+
+      [indicator]
+      current = { fg = "{{colors.primary.default.hex}}" }
+      preview = { fg = "{{colors.outline.default.hex}}" }
+      padding = { open = "", close = "" }
+
+      [tabs]
+      active = { fg = "{{colors.on_primary.default.hex}}", bg = "{{colors.primary.default.hex}}", bold = true }
+      inactive = { fg = "{{colors.on_surface_variant.default.hex}}", bg = "{{colors.surface.default.hex}}" }
+
+      [status]
+      overall = { fg = "{{colors.on_surface_variant.default.hex}}", bg = "{{colors.surface.default.hex}}" }
+      perm_read = { fg = "{{colors.primary.default.hex}}" }
+      perm_write = { fg = "{{colors.secondary.default.hex}}" }
+      perm_exec = { fg = "{{colors.tertiary.default.hex}}" }
+      progress_label = { fg = "{{colors.on_primary.default.hex}}", bold = true }
+      progress_normal = { fg = "{{colors.primary.default.hex}}", bg = "{{colors.surface_container_high.default.hex}}" }
+      progress_error = { fg = "{{colors.on_error.default.hex}}", bg = "{{colors.error.default.hex}}" }
+
+      [mode]
+      normal_main = { fg = "{{colors.on_primary.default.hex}}", bg = "{{colors.primary.default.hex}}", bold = true }
+      normal_alt = { fg = "{{colors.primary.default.hex}}", bg = "{{colors.surface.default.hex}}" }
+      select_main = { fg = "{{colors.on_secondary.default.hex}}", bg = "{{colors.secondary.default.hex}}", bold = true }
+      select_alt = { fg = "{{colors.secondary.default.hex}}", bg = "{{colors.surface.default.hex}}" }
+
+      [input]
+      border = { fg = "{{colors.outline_variant.default.hex}}" }
+      title = { fg = "{{colors.primary.default.hex}}", bold = true }
+      selected = { reversed = true }
+
+      [confirm]
+      border = { fg = "{{colors.outline_variant.default.hex}}" }
+      title = { fg = "{{colors.primary.default.hex}}", bold = true }
+      btn_yes = { fg = "{{colors.on_primary.default.hex}}", bg = "{{colors.primary.default.hex}}" }
+      btn_no = { fg = "{{colors.on_surface.default.hex}}", bg = "{{colors.surface_container_high.default.hex}}" }
+
+      [filetype]
+      rules = [
+        { url = "*/", fg = "{{colors.primary.default.hex}}" },
+        { is = "exec", url = "*", fg = "{{colors.tertiary.default.hex}}" },
+        { is = "link", url = "*", fg = "{{colors.secondary.default.hex}}" },
+        { is = "orphan", url = "*", fg = "{{colors.error.default.hex}}" },
+      ]
+    '';
+  }
+
   # mpv
   {
     xdg.configFile."matugen/config.toml".text = ''
