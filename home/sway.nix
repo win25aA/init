@@ -24,10 +24,10 @@ let
       grim -o HDMI-A-1 "$tmpdir/hdmi.png"
 
       swaymsg 'focus output HDMI-A-1' >/dev/null
-      swayimg --fullscreen --appid=screenshot-freeze "$tmpdir/hdmi.png" &
+      swayimg --fullscreen --appid=screenshot-freeze --execute='swayimg.text.visible = false' "$tmpdir/hdmi.png" &
       viewer_pids+=("$!")
       swaymsg 'focus output DVI-D-1' >/dev/null
-      swayimg --fullscreen --appid=screenshot-freeze "$tmpdir/dvi.png" &
+      swayimg --fullscreen --appid=screenshot-freeze --execute='swayimg.text.visible = false' "$tmpdir/dvi.png" &
       viewer_pids+=("$!")
 
       selection="$(slurp -f '%x %y %w %h')"
