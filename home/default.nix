@@ -5,11 +5,9 @@
   imports = [
     ./hyprland # Hyprland: settings.lua, binds.lua, animations.lua
     ./sway # SwayFX: настройки, горячие клавиши, оформление
-    ./wofi.nix # Минималистичный лаунчер в цветах Matugen
-    ./wallpaper.nix # Смена обоев, Matugen и swaybg
+    ./desktop-tools # Wofi, Yazi и смена обоев
     ./noctalia # Бар и оболочка Noctalia
     ./terminal.nix # kitty, fastfetch, btop
-    ./yazi.nix # Минималистичный файловый менеджер, цвета из Matugen
     ./fish.nix # Fish, PATH и npm
     ./fish-commands.nix
     ./theming.nix # GTK/Qt и курсор
