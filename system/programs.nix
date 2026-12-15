@@ -42,6 +42,7 @@
     pinta
     gimp
     cava
+    pyradio
     mpv
     loupe
     yt-dlp
