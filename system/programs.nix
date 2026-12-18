@@ -51,6 +51,11 @@
     swaynotificationcenter
     wofi
     swaybg
+    # X11-инструменты i3; Wayland-инструменты выше оставлены для Sway.
+    dunst
+    feh
+    flameshot
+    rofi
     wine64
     winetricks
     protontricks

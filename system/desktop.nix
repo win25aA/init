@@ -21,16 +21,10 @@ lib.mkMerge [
       simple-sddm-2-theme
     ];
 
-    systemd.tmpfiles.rules = [
-      "d /var/lib/sddm-wallpaper 0755 winarowk users - -"
-    ];
   }
 
   # Wayland
   {
-    # Просит Chromium/Electron-приложения предпочитать Wayland; полезно в Sway-сессии.
-    environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
     environment.systemPackages = with pkgs; [
       xwayland-satellite
       brightnessctl
@@ -51,12 +45,19 @@ lib.mkMerge [
         export GBM_BACKEND=nvidia-drm
         export __GLX_VENDOR_LIBRARY_NAME=nvidia
         export NVD_BACKEND=direct
+        export NIXOS_OZONE_WL=1
       '' + ''
         export XDG_CURRENT_DESKTOP=sway
         export XDG_SESSION_DESKTOP=sway
         export XDG_SESSION_TYPE=wayland
       '';
     };
+  }
+
+  # X11/i3. Sway остаётся включённым отдельной Wayland-сессией.
+  {
+    services.xserver.enable = true;
+    services.xserver.windowManager.i3.enable = true;
   }
 
   # XDG-порталы

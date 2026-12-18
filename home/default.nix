@@ -4,7 +4,8 @@
 {
   imports = [
     ./sway # SwayFX: настройки, горячие клавиши, оформление
-    ./desktop-tools # Wofi, Yazi и смена обоев
+    ./i3 # i3: отдельная X11-сессия рядом со Sway
+    ./desktop-tools # Wofi, Yazi и простая установка фиксированных обоев
     ./terminal.nix # kitty, fastfetch, btop
     ./fish.nix # Fish, PATH и npm
     ./fish-commands.nix

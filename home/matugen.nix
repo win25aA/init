@@ -1,5 +1,5 @@
-# Matugen: цвета из обоев
-{ config, lib, ... }:
+# Matugen: настройки, шаблоны и генерация цветов из фиксированных обоев.
+{ config, lib, pkgs, ... }:
 
 let
   qtColors = "{{colors.on_background.default.hex}}, {{colors.surface.default.hex}}, #ffffff, #cacaca, #9f9f9f, #b8b8b8, {{colors.on_background.default.hex}}, #ffffff, {{colors.on_surface.default.hex}}, {{colors.background.default.hex}}, {{colors.background.default.hex}}, {{colors.shadow.default.hex}}, {{colors.primary_container.default.hex}}, {{colors.on_primary_container.default.hex}}, {{colors.secondary.default.hex}}, {{colors.primary.default.hex}}, {{colors.surface.default.hex}}, {{colors.scrim.default.hex}}, {{colors.surface.default.hex}}, {{colors.on_surface.default.hex}}, {{colors.secondary.default.hex}}";
@@ -12,6 +12,22 @@ lib.mkMerge [
       [config]
       image_mode = "dark"
       source_color_index = 0
+    '';
+  }
+
+  # Генерация всех шаблонов Matugen при первой активации или если палитра отсутствует.
+  {
+    home.activation.initDesktopColors = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+      sway_colors=${lib.escapeShellArg "${config.xdg.configHome}/sway/matugen-colors.conf"}
+      i3_colors=${lib.escapeShellArg "${config.xdg.configHome}/i3/matugen-colors.conf"}
+      swaync_colors=${lib.escapeShellArg "${config.xdg.configHome}/swaync/matugen.css"}
+      waybar_colors=${lib.escapeShellArg "${config.xdg.configHome}/waybar/matugen.css"}
+      wofi_colors=${lib.escapeShellArg "${config.xdg.configHome}/wofi/matugen.css"}
+      rofi_colors=${lib.escapeShellArg "${config.xdg.configHome}/rofi/matugen.rasi"}
+      dunst_colors=${lib.escapeShellArg "${config.xdg.configHome}/dunst/dunstrc"}
+      if [ ! -e "$sway_colors" ] || ! grep -q '^set \$matugen_background ' "$sway_colors" || grep -q '^bar {' "$sway_colors" || [ ! -s "$i3_colors" ] || [ ! -s "$swaync_colors" ] || [ ! -s "$waybar_colors" ] || [ ! -s "$wofi_colors" ] || [ ! -s "$rofi_colors" ] || [ ! -s "$dunst_colors" ]; then
+        ${pkgs.matugen}/bin/matugen image /etc/nixos/wallpapers/wallpapers.jpg --type scheme-content --source-color-index 2
+      fi
     '';
   }
 
@@ -116,6 +132,10 @@ lib.mkMerge [
       input_path = "${config.xdg.configHome}/matugen/sway-colors.conf"
       output_path = "~/.config/sway/matugen-colors.conf"
 
+      [templates.i3]
+      input_path = "${config.xdg.configHome}/matugen/i3-colors.conf"
+      output_path = "~/.config/i3/matugen-colors.conf"
+
       [templates.waybar]
       input_path = "${config.xdg.configHome}/matugen/waybar.css"
       output_path = "~/.config/waybar/matugen.css"
@@ -127,6 +147,14 @@ lib.mkMerge [
       [templates.wofi]
       input_path = "${config.xdg.configHome}/matugen/wofi.css"
       output_path = "~/.config/wofi/matugen.css"
+
+      [templates.rofi]
+      input_path = "${config.xdg.configHome}/matugen/rofi.rasi"
+      output_path = "~/.config/rofi/matugen.rasi"
+
+      [templates.dunst]
+      input_path = "${config.xdg.configHome}/matugen/dunst.conf"
+      output_path = "~/.config/dunst/dunstrc"
     '';
 
     xdg.configFile."matugen/sway-colors.conf".text = ''
@@ -145,6 +173,152 @@ lib.mkMerge [
       client.focused {{colors.primary.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.secondary.default.hex}} {{colors.primary.default.hex}}
       client.focused_inactive {{colors.outline.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.outline.default.hex}} {{colors.outline.default.hex}}
       client.unfocused {{colors.outline_variant.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface_variant.default.hex}} {{colors.outline_variant.default.hex}} {{colors.outline_variant.default.hex}}
+    '';
+
+    xdg.configFile."matugen/i3-colors.conf".text = ''
+      client.focused {{colors.primary.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.secondary.default.hex}} {{colors.primary.default.hex}}
+      client.focused_inactive {{colors.outline.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.outline.default.hex}} {{colors.outline.default.hex}}
+      client.unfocused {{colors.outline_variant.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface_variant.default.hex}} {{colors.outline_variant.default.hex}} {{colors.outline_variant.default.hex}}
+      client.urgent {{colors.error.default.hex}} {{colors.error.default.hex}} {{colors.on_error.default.hex}} {{colors.error.default.hex}} {{colors.error.default.hex}}
+    '';
+
+    xdg.configFile."matugen/rofi.rasi".text = ''
+      * {
+        background: {{colors.surface.default.hex}};
+        foreground: {{colors.on_surface.default.hex}};
+        normal-foreground: @foreground;
+        normal-background: rgba ( 0, 0, 0, 0 % );
+        alternate-normal-foreground: @foreground;
+        alternate-normal-background: rgba ( 0, 0, 0, 0 % );
+        selected-normal-foreground: {{colors.on_primary.default.hex}};
+        selected-normal-background: {{colors.primary.default.hex}};
+        urgent-foreground: {{colors.on_error.default.hex}};
+        urgent-background: {{colors.error.default.hex}};
+        selected-urgent-foreground: {{colors.on_error.default.hex}};
+        selected-urgent-background: {{colors.error.default.hex}};
+        border-color: {{colors.outline.default.hex}};
+        separatorcolor: {{colors.outline_variant.default.hex}};
+        background-color: rgba ( 0, 0, 0, 0 % );
+        spacing: 4px;
+      }
+
+      window {
+        background-color: @background;
+        border: 1px;
+        border-color: @border-color;
+        border-radius: 0px;
+        padding: 10px;
+        width: 440px;
+      }
+
+      mainbox {
+        background-color: @background;
+        border: 0px;
+        padding: 0px;
+      }
+
+      inputbar {
+        background-color: {{colors.surface_container_high.default.hex}};
+        border: 1px;
+        border-color: @separatorcolor;
+        padding: 8px 10px;
+        spacing: 8px;
+        children: [ prompt, entry ];
+      }
+
+      prompt {
+        background-color: rgba ( 0, 0, 0, 0 % );
+        text-color: @foreground;
+      }
+
+      entry {
+        background-color: rgba ( 0, 0, 0, 0 % );
+        text-color: @foreground;
+      }
+
+      listview {
+        background-color: @background;
+        columns: 1;
+        fixed-height: false;
+        lines: 8;
+        padding: 8px 0px 0px;
+        spacing: 2px;
+      }
+
+      element {
+        background-color: rgba ( 0, 0, 0, 0 % );
+        padding: 5px 8px;
+      }
+
+      element-text {
+        background-color: inherit;
+        text-color: inherit;
+      }
+
+      element.normal.normal {
+        background-color: @normal-background;
+        text-color: @normal-foreground;
+      }
+
+      element.selected.normal {
+        background-color: @selected-normal-background;
+        text-color: @selected-normal-foreground;
+      }
+
+      element.normal.urgent {
+        background-color: @urgent-background;
+        text-color: @urgent-foreground;
+      }
+
+      element.selected.urgent {
+        background-color: @selected-urgent-background;
+        text-color: @selected-urgent-foreground;
+      }
+    '';
+
+    xdg.configFile."matugen/dunst.conf".text = ''
+      [global]
+      width = 360
+      height = 260
+      origin = top-right
+      offset = 12x36
+      font = "Monospace 10"
+      markup = full
+      format = "<b>%s</b>\n%b"
+      alignment = left
+      vertical_alignment = center
+      padding = 8
+      horizontal_padding = 8
+      frame_width = 1
+      frame_color = "{{colors.primary.default.hex}}"
+      separator_color = "{{colors.outline_variant.default.hex}}"
+      corner_radius = 0
+      sort = yes
+      show_age_threshold = 60
+      stack_duplicates = true
+      hide_duplicate_count = false
+      show_indicators = yes
+      icon_position = left
+      max_icon_size = 48
+      history_length = 20
+
+      [urgency_low]
+      background = "{{colors.surface.default.hex}}"
+      foreground = "{{colors.on_surface_variant.default.hex}}"
+      frame_color = "{{colors.outline_variant.default.hex}}"
+      timeout = 5
+
+      [urgency_normal]
+      background = "{{colors.surface.default.hex}}"
+      foreground = "{{colors.on_surface.default.hex}}"
+      frame_color = "{{colors.primary.default.hex}}"
+      timeout = 10
+
+      [urgency_critical]
+      background = "{{colors.error.default.hex}}"
+      foreground = "{{colors.on_error.default.hex}}"
+      frame_color = "{{colors.error.default.hex}}"
+      timeout = 0
     '';
   }
 

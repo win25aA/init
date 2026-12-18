@@ -251,7 +251,7 @@ Pane {
                     player.play();
                 }
                 else{
-                    backgroundImage.source = "file:///var/lib/sddm-wallpaper/wallpaper"
+                    backgroundImage.source = Qt.resolvedUrl(config.Background)
                 }
             }
         }
