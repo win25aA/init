@@ -4,6 +4,7 @@
 lib.mkMerge [
   # SDDM
   {
+    # Qt-компоненты, которые использует локальная тема SDDM (виртуальная клавиатура, SVG и медиа).
     services.displayManager.sddm = {
       enable = true;
       wayland.enable = true;
@@ -27,30 +28,23 @@ lib.mkMerge [
 
   # Wayland
   {
+    # Просит Chromium/Electron-приложения предпочитать Wayland; полезно в Sway-сессии.
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     environment.systemPackages = with pkgs; [
-      noctalia-nvml
       xwayland-satellite
       brightnessctl
     ];
   }
 
-  # Hyprland
-  {
-    programs.hyprland = {
-      enable = true;
-      xwayland.enable = true;
-    };
-  }
-
-  # SwayFX: настройки в home/sway.nix
+  # SwayFX: настройки в home/sway/
   {
     programs.sway = {
       enable = true;
       package = pkgs.swayfx;
       wrapperFeatures.gtk = true;
       extraOptions = [ "--unsupported-gpu" ];
+      # Переменные для NVIDIA под wlroots/Sway и идентификаторы текущей Wayland-сессии.
       extraSessionCommands = ''
         export WLR_NO_HARDWARE_CURSORS=1
         export LIBVA_DRIVER_NAME=nvidia
@@ -67,6 +61,7 @@ lib.mkMerge [
 
   # XDG-порталы
   {
+    # GTK обслуживает общие диалоги, а wlr — захват экрана и скриншоты в Sway.
     xdg.portal = {
       enable = true;
       extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
@@ -92,6 +87,7 @@ lib.mkMerge [
 
   # Шрифты.
   {
+    # Используются только перечисленные ниже семейства; набор покрывает латиницу, CJK, emoji и значки Nerd Font.
     fonts.enableDefaultPackages = false;
 
     fonts.fontconfig.defaultFonts = {

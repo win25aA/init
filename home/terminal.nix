@@ -7,6 +7,7 @@ lib.mkMerge [
     programs.kitty = {
       enable = true;
       extraConfig = ''
+        # Цвета создаются Matugen при смене обоев; include подключает сгенерированную палитру.
         include matugen-colors.conf
 
         font_family      FreeMono
@@ -35,6 +36,7 @@ lib.mkMerge [
 
         tab_bar_style hidden
 
+        # BEGIN/END_KITTY_THEME — маркеры, используемые для отдельной темы Kitty.
         # BEGIN_KITTY_THEME
         include current-theme.conf
         # END_KITTY_THEME
@@ -42,49 +44,35 @@ lib.mkMerge [
     };
   }
 
-  # fastfetch
-  (
-    let
-      logo = pkgs.runCommand "nixowos.png" { nativeBuildInputs = [ pkgs.librsvg ]; } ''
-        rsvg-convert --width 320 --height 320 ${./fastfetch/nixowos.svg} > "$out"
-      '';
-    in
-    {
-      programs.fastfetch = {
-        enable = true;
-        settings = {
-          "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
-          logo = {
-            source = "${logo}";
-            type = "kitty";
-            width = 25;
-            height = 12;
-            padding = { left = 2; right = 3; top = 1; };
-          };
-          display = {
-            separator = "  ";
-            color = { keys = "green"; title = "green"; output = "green"; };
-          };
-          modules = [
-            "title"
-            { type = "custom"; format = "--------------------------"; }
-            { type = "os"; key = "-"; }
-            { type = "kernel"; key = "-"; }
-            { type = "cpu"; key = "-"; }
-            { type = "gpu"; key = "-"; }
-            { type = "memory"; key = "-"; }
-            { type = "shell"; key = "-"; }
-            { type = "terminal"; key = "-"; }
-            { type = "wm"; key = "-"; }
-            { type = "uptime"; key = "-"; }
-            { type = "disk"; key = "-"; }
-          ];
+  # fastfetch без локального SVG-логотипа; отображаются системные сведения и настраиваемые цвета.
+  {
+    programs.fastfetch = {
+      enable = true;
+      settings = {
+        "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
+        display = {
+          separator = "  ";
+          color = { keys = "green"; title = "green"; output = "green"; };
         };
+        modules = [
+          "title"
+          { type = "custom"; format = "--------------------------"; }
+          { type = "os"; key = "-"; }
+          { type = "kernel"; key = "-"; }
+          { type = "cpu"; key = "-"; }
+          { type = "gpu"; key = "-"; }
+          { type = "memory"; key = "-"; }
+          { type = "shell"; key = "-"; }
+          { type = "terminal"; key = "-"; }
+          { type = "wm"; key = "-"; }
+          { type = "uptime"; key = "-"; }
+          { type = "disk"; key = "-"; }
+        ];
       };
-    }
-  )
+    };
+  }
 
-  # btop
+  # btop с поддержкой NVIDIA и темой, которую генерирует Matugen.
   {
     programs.btop = {
       enable = true;
@@ -114,7 +102,7 @@ lib.mkMerge [
         graph_symbol_net = "default";
         graph_symbol_proc = "default";
 
-        # ===== Процессы =====
+        # Настройки ниже управляют отображением процессов, CPU, памяти, дисков, сети и GPU.
         proc_sorting = "memory";
         proc_reversed = false;
         proc_tree = false;

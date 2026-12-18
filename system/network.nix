@@ -7,7 +7,7 @@ lib.mkMerge [
     networking.networkmanager.enable = true;
   }
 
-  # DNS Cloudflare через DNS-over-TLS.
+  # DNS через Cloudflare; systemd-resolved запрашивает серверы с шифрованием DNS-over-TLS.
   {
     networking.nameservers = [ "1.1.1.1" "1.0.0.1" ];
 
@@ -17,7 +17,7 @@ lib.mkMerge [
     };
   }
 
-  # zapret
+  # zapret (сейчас выключен). Параметры и белый список оставлены для ручного включения при необходимости.
   {
     services.zapret = {
       enable = false;
@@ -45,16 +45,19 @@ lib.mkMerge [
     };
   }
 
+  # zapret2 (сейчас выключен): отдельные профили для TLS, Discord Voice и Discord Media.
   {
     services.zapret2 = {
       enable = false;
 
       firewall = {
+        # Профили применяются только к проводному интерфейсу этого компьютера.
         interfaces = [ "enp2s0" ];
         tcpPorts = [ 443 2053 2083 2087 2096 8443 ];
         udpPorts = null;
       };
 
+      # Общий профиль для перечисленных TLS-доменов; priority задаёт порядок относительно других профилей.
       profiles.generalTLS = {
         priority = 50;
         hosts.include = [
@@ -130,6 +133,7 @@ lib.mkMerge [
         ];
       };
 
+      # UDP/STUN-трафик голосовых соединений Discord.
       profiles.discordVoice = {
         priority = 75;
         parameters = [
@@ -139,6 +143,7 @@ lib.mkMerge [
         ];
       };
 
+      # Основные домены Discord по стандартному HTTPS-порту.
       profiles.discordTLS = {
         priority = 25;
         hosts.include = [
@@ -155,6 +160,7 @@ lib.mkMerge [
         ];
       };
 
+      # Discord Media на дополнительных TLS-портах из firewall выше.
       profiles.discordMedia = {
         priority = 100;
         hosts.include = [ "discord.media" ];

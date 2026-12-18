@@ -1,8 +1,0 @@
-[hooks]
-wallpaper_changed = "matugen image \"$NOCTALIA_WALLPAPER_PATH\" --type scheme-content --source-color-index 2 && swaymsg reload && install -m 644 -- \"$HOME/.cache/matugen/sddm-colors.conf\" /var/lib/sddm-wallpaper/colors.conf; install -m 644 -- \"$NOCTALIA_WALLPAPER_PATH\" /var/lib/sddm-wallpaper/wallpaper"
-
-[bar.default]
-background_opacity = 0.0
-capsule = true
-compositor_blur = false
-margin_ends = 0

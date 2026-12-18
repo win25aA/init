@@ -2,9 +2,11 @@
 { pkgs, ... }:
 
 let
+  # Mod4 — клавиша Super/Windows; общие наборы ниже генерируют бинды для рабочих столов 1–9.
   mod = "Mod4";
   digits = [ 1 2 3 4 5 6 7 8 9 ];
 
+  # Super+цифра переключает рабочий стол; Super+Ctrl+цифра переносит туда окно.
   bindWorkspaces = builtins.listToAttrs (map (n: {
     name = "${mod}+${toString n}";
     value = "workspace number ${toString n}";
@@ -28,6 +30,7 @@ in
     bindWorkspaces
     // bindMove
     // {
+      # Ноль соответствует рабочему столу 10, который не входит в список цифр 1–9 выше.
       "${mod}+0" = "workspace number 10";
       "${mod}+Ctrl+0" = "move container to workspace number 10; workspace number 10";
 
@@ -47,6 +50,7 @@ in
 
       "${mod}+space" = "exec wofi --show drun";
       "--to-code ${mod}+z" = "exec ${pkgs.swaynotificationcenter}/bin/swaync-client -t -sw";
+      # Снимки сохраняются в Pictures с датой и временем в имени; Shift — весь экран, Ctrl — область.
       "--to-code ${mod}+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot savecopy output "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
       "--to-code ${mod}+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.sway-contrib.grimshot}/bin/grimshot savecopy area "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
 
