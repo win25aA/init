@@ -29,12 +29,12 @@
   };
   virtualisation.spiceUSBRedirection.enable = true;
 
-  # Остальные приложения, утилиты и инструменты; для поиска по конфигу есть fish-функция nf.
+  # Остальные приложения, утилиты и инструменты
   environment.systemPackages = with pkgs; [
     qbittorrent
     vesktop
     ayugram-desktop
-    spotify-session # Локальная обёртка Spotify/SpotX; см. pkgs/spotify-session.nix.
+    spotify-session 
     vlc
     codex
     musikcube
@@ -89,7 +89,6 @@
     gparted
     gptfdisk
     ncdu
-    # Утилиты для обслуживания файловых систем и дисков.
     btrfs-progs
     exfatprogs
     ntfs3g

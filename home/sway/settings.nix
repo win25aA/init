@@ -17,10 +17,20 @@
         xkb_options = "grp:alt_shift_toggle";
       };
 
-      # Физические выходы и режимы мониторов этого ПК; названия должны совпадать с swaymsg -t get_outputs.
+      # Физические выходы, режимы и фиксированные обои; имена совпадают с swaymsg -t get_outputs.
       output = {
-        "DVI-D-1" = { mode = "1440x900@74.98Hz"; position = "1024 0"; scale = "1"; };
-        "HDMI-A-1" = { mode = "1024x768@70.07Hz"; position = "0 355"; scale = "1"; };
+        "DVI-D-1" = {
+          mode = "1440x900@74.98Hz";
+          position = "1024 0";
+          scale = "1";
+          bg = "/etc/nixos/wallpapers/wallpapers.jpg fill";
+        };
+        "HDMI-A-1" = {
+          mode = "1024x768@70.07Hz";
+          position = "0 355";
+          scale = "1";
+          bg = "/etc/nixos/wallpapers/wallpapers.jpg fill";
+        };
       };
       # Рабочие столы 1–5 закреплены за основным экраном, 6–10 — за вторым.
       workspaceOutputAssign =
@@ -58,7 +68,7 @@
     };
 
     extraConfig = ''
-      # Цвета этого include генерируются Matugen по текущим обоям.
+      # Палитра обновляется вручную командой Matugen.
       include ~/.config/sway/matugen-colors.conf
       for_window [app_id="kitty"] floating enable
       for_window [floating] border pixel 2

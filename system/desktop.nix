@@ -23,12 +23,12 @@ lib.mkMerge [
 
     systemd.tmpfiles.rules = [
       "d /var/lib/sddm-wallpaper 0755 winarowk users - -"
+      "L+ /var/lib/sddm-wallpaper/wallpaper - - - - /etc/nixos/wallpapers/wallpapers.jpg"
     ];
   }
 
   # Wayland
   {
-    # Просит Chromium/Electron-приложения предпочитать Wayland; полезно в Sway-сессии.
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     environment.systemPackages = with pkgs; [
@@ -87,7 +87,6 @@ lib.mkMerge [
 
   # Шрифты.
   {
-    # Используются только перечисленные ниже семейства; набор покрывает латиницу, CJK, emoji и значки Nerd Font.
     fonts.enableDefaultPackages = false;
 
     fonts.fontconfig.defaultFonts = {
