@@ -59,11 +59,24 @@ in
           notification = false;
         }
         {
+          # Обычная стрелка на корневом окне: всплывающие окна (уведомления
+          # dunst, меню трея) не задают свой курсор и наследуют его от root.
+          command = "${pkgs.xorg.xsetroot}/bin/xsetroot -cursor_name left_ptr";
+          notification = false;
+        }
+        {
           # Обои: feh — X11-замена swaybg, режим fill как в Sway.
           command = "${pkgs.feh}/bin/feh --bg-fill ${wallpaper}";
           notification = false;
         }
         { command = "dunst"; notification = false; }
+        {
+          # Демон Flameshot: без него самый первый после входа скриншот
+          # иногда отменяется — CLI стартует демона на лету и не успевает
+          # к нему. Заодно даёт иконку с настройками в трее.
+          command = "${pkgs.flameshot}/bin/flameshot";
+          notification = false;
+        }
         { command = "gsr-ui"; notification = false; }
         { command = "AmneziaVPN"; notification = false; }
         { command = "vesktop"; notification = false; }

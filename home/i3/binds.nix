@@ -57,9 +57,16 @@
     "Mod4+c" = ''[class="^([Ss]potify)$"] scratchpad show'';
 
     # Снимки сохраняются в Pictures с датой и временем в имени; Shift+s — весь
-    # экран, Ctrl+s — область. Flameshot — X11-замена grimshot.
-    "Mod4+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.flameshot}/bin/flameshot full -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
-    "Mod4+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.flameshot}/bin/flameshot gui -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
+    # экран, Ctrl+s — область. Flameshot — X11-замена grimshot. «screen» без -n
+    # снимает только экран с курсором (в i3 он же в фокусе), а «screen -e» —
+    # интерактивный выбор области в его пределах, без диалога выбора
+    # мониторов, который показывает «gui» при двух экранах. После снятия
+    # возвращаем корневому окну стрелку: всплывающие окна (dunst, меню трея)
+    # наследуют курсор от root, и над ними остаётся значок «загрузки».
+    # Цепочка только через &&: «;» в строке exec i3 считает разделителем
+    # своих команд и бинд падает с ошибкой.
+    "Mod4+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.flameshot}/bin/flameshot screen -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && ${pkgs.xorg.xsetroot}/bin/xsetroot -cursor_name left_ptr'';
+    "Mod4+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.flameshot}/bin/flameshot screen -e -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && ${pkgs.xorg.xsetroot}/bin/xsetroot -cursor_name left_ptr'';
 
     # Колесо мыши над окном переключает рабочие столы того же монитора.
     "--whole-window Mod4+button4" = "workspace next_on_output";
