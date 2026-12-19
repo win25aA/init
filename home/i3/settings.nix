@@ -34,16 +34,16 @@ in
 
       # Рабочие столы 1–5 закреплены за основным экраном, 6–10 — за вторым.
       workspaceOutputAssign = [
-        { workspace = "1"; output = "DVI-D-1"; }
-        { workspace = "2"; output = "DVI-D-1"; }
-        { workspace = "3"; output = "DVI-D-1"; }
-        { workspace = "4"; output = "DVI-D-1"; }
-        { workspace = "5"; output = "DVI-D-1"; }
-        { workspace = "6"; output = "HDMI-A-1"; }
-        { workspace = "7"; output = "HDMI-A-1"; }
-        { workspace = "8"; output = "HDMI-A-1"; }
-        { workspace = "9"; output = "HDMI-A-1"; }
-        { workspace = "10"; output = "HDMI-A-1"; }
+        { workspace = "1"; output = "DVI-D-0"; }
+        { workspace = "2"; output = "DVI-D-0"; }
+        { workspace = "3"; output = "DVI-D-0"; }
+        { workspace = "4"; output = "DVI-D-0"; }
+        { workspace = "5"; output = "DVI-D-0"; }
+        { workspace = "6"; output = "HDMI-0"; }
+        { workspace = "7"; output = "HDMI-0"; }
+        { workspace = "8"; output = "HDMI-0"; }
+        { workspace = "9"; output = "HDMI-0"; }
+        { workspace = "10"; output = "HDMI-0"; }
       ];
 
       # Окружение сессии (DISPLAY, XAUTHORITY и пр.) NixOS сам пробрасывает в
@@ -51,17 +51,20 @@ in
       # и приложения.
       startup = [
         {
-          # ВАЖНО: имена выходов X11 отличаются от sway/wlroots — NVIDIA-драйвер
-          # называет выходы иначе, чем swaymsg в Wayland. Точные имена покажет
-          # `xrandr --query` уже в i3-сессии; если не совпадут — поправь здесь
-          # (и у панелей в appearance.nix). Режимы — без частоты: xrandr сам
-          # выберет максимальную. Позиции — в формате X11 («XxY»).
-          command = "${pkgs.xrandr}/bin/xrandr --output DVI-D-1 --mode 1440x900 --pos 1024x0 --primary --output HDMI-A-1 --mode 1024x768 --pos 0x355";
+          # Имена выходов — из `xrandr --query`: NVIDIA-драйвер называет их не
+          # так, как sway/wlroots (там были DVI-D-1 и HDMI-A-1). Режимы и
+          # частоты как в Sway (HDMI-0 умеет и 1920x1080, если понадобится).
+          # always — применять снова при каждом reload: i3 перечитывает
+          # конфиг после каждого nrs.
+          command = "${pkgs.xrandr}/bin/xrandr --output DVI-D-0 --mode 1440x900 --rate 74.98 --pos 1024x0 --primary --output HDMI-0 --mode 1024x768 --rate 70.07 --pos 0x355";
+          always = true;
           notification = false;
         }
         {
-          # Обои: feh — X11-замена swaybg, режим fill как в Sway.
+          # Обои: feh — X11-замена swaybg, режим fill как в Sway. always —
+          # вслед за xrandr: смена режима стирает фон.
           command = "${pkgs.feh}/bin/feh --bg-fill ${wallpaper}";
+          always = true;
           notification = false;
         }
         { command = "dunst"; notification = false; }

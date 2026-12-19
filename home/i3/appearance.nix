@@ -15,8 +15,8 @@ in
     include-file = ${config.xdg.configHome}/polybar/matugen-colors.ini
 
     ; Основной монитор: с треем.
-    [bar/DVI-D-1]
-    monitor = DVI-D-1
+    [bar/DVI-D-0]
+    monitor = DVI-D-0
     monitor-strict = true
     width = 100%
     height = 19
@@ -36,8 +36,8 @@ in
     tray-background = ''${colors.background}
 
     ; Второй монитор: без трея.
-    [bar/HDMI-A-1]
-    monitor = HDMI-A-1
+    [bar/HDMI-0]
+    monitor = HDMI-0
     monitor-strict = true
     width = 100%
     height = 19
@@ -98,9 +98,19 @@ in
     label = %date% %time%
   '';
 
-  # Каждая панель — отдельный процесс; -r перезапускает панель при правке конфига.
+  # Панели. pkill в первом пункте гасит старые экземпляры, always —
+  # перезапускает панели при каждом reload (nrs), чтобы подхватывали свежие
+  # цвета Matugen; -r дополнительно следит за конфигом.
   xsession.windowManager.i3.config.startup = [
-    { command = "${polybar}/bin/polybar -r DVI-D-1"; notification = false; }
-    { command = "${polybar}/bin/polybar -r HDMI-A-1"; notification = false; }
+    {
+      command = "${pkgs.procps}/bin/pkill -x polybar; ${polybar}/bin/polybar -r DVI-D-0";
+      always = true;
+      notification = false;
+    }
+    {
+      command = "${polybar}/bin/polybar -r HDMI-0";
+      always = true;
+      notification = false;
+    }
   ];
 }
