@@ -1,6 +1,7 @@
 # Горячие клавиши i3 — перенос биндов Sway.
 # Буквы повешены на коды клавиш (bindcode) — аналог --to-code из Sway:
-# бинды продолжают работать при русской раскладке.
+# бинды продолжают работать при русской раскладке. Коды — стандартные X11-коды
+# физических клавиш (evdev), сами буквы указаны в комментариях.
 { pkgs, ... }:
 
 let
@@ -17,23 +18,6 @@ let
     name = "${mod}+Ctrl+${toString n}";
     value = "move container to workspace number ${toString n}; workspace number ${toString n}";
   }) digits);
-
-  # Стандартные X11-коды клавиш (evdev) — не зависят от раскладки.
-  keycodes = {
-    q = 24; w = 25; e = 26; t = 28;
-    a = 38; s = 39; d = 40; f = 41;
-    z = 52; c = 54; v = 55; m = 58;
-  };
-
-  # Снимки сохраняются в Pictures с датой и временем в имени; Shift — весь экран,
-  # Ctrl — область. Flameshot — X11-замена grimshot.
-  screenshot = mode: ''exec mkdir -p "$HOME/Pictures" && ${pkgs.flameshot}/bin/flameshot ${mode} -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"'';
-
-  # Бинд по физической клавише: код не меняется при переключении us/ru.
-  bindByKey = map ({ key, mods ? "", action }: {
-    name = "${mod}${mods}+${toString keycodes.${key}}";
-    value = action;
-  });
 in
 {
   xsession.windowManager.i3.config = {
@@ -60,24 +44,27 @@ in
       "--whole-window ${mod}+button2" = "exec playerctl play-pause";
     };
 
-    keycodebindings = builtins.listToAttrs (bindByKey [
-      { key = "f"; action = "fullscreen toggle"; }
-      { key = "q"; action = "kill"; }
-      { key = "v"; action = "floating toggle"; }
-      { key = "m"; action = "exit"; }
-      { key = "a"; action = "exec kitty"; }
-      { key = "e"; action = "exec thunar"; }
-      { key = "w"; action = "exec firefox"; }
-      { key = "t"; action = "exec AyuGram"; }
-      { key = "s"; action = "exec steam"; }
-      { key = "s"; mods = "+Shift"; action = screenshot "full"; }
-      { key = "s"; mods = "+Ctrl"; action = screenshot "gui"; }
+    # Бинды по кодам клавиш: физическая клавиша не зависит от раскладки us/ru.
+    keycodebindings = {
+      "Mod4+41" = "fullscreen toggle"; # f
+      "Mod4+24" = "kill"; # q
+      "Mod4+55" = "floating toggle"; # v
+      "Mod4+58" = "exit"; # m
+      "Mod4+38" = "exec kitty"; # a
+      "Mod4+26" = "exec thunar"; # e
+      "Mod4+25" = "exec firefox"; # w
+      "Mod4+28" = "exec AyuGram"; # t
+      "Mod4+39" = "exec steam"; # s
       # SwayNC показывал центр уведомлений; dunst умеет только вернуть последнее.
-      { key = "z"; action = "exec ${pkgs.dunst}/bin/dunstctl history-pop"; }
-      { key = "c"; mods = "+Shift"; action = "reload"; }
+      "Mod4+52" = "exec ${pkgs.dunst}/bin/dunstctl history-pop"; # z
+      "Mod4+Shift+54" = "reload"; # Shift+c
       # Показать/скрыть окна из scratchpad.
-      { key = "d"; action = ''[class="^([Vv]esktop)$"] scratchpad show''; }
-      { key = "c"; action = ''[class="^([Ss]potify)$"] scratchpad show''; }
-    ]);
+      "Mod4+40" = ''[class="^([Vv]esktop)$"] scratchpad show''; # d
+      "Mod4+54" = ''[class="^([Ss]potify)$"] scratchpad show''; # c
+      # Снимки сохраняются в Pictures с датой и временем в имени; Shift+s — весь
+      # экран, Ctrl+s — область. Flameshot — X11-замена grimshot.
+      "Mod4+Shift+39" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.flameshot}/bin/flameshot full -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"''; # Shift+s
+      "Mod4+Ctrl+39" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.flameshot}/bin/flameshot gui -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"''; # Ctrl+s
+    };
   };
 }

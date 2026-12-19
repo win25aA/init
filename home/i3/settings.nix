@@ -1,15 +1,7 @@
 # Основные настройки i3: мониторы, рабочие столы, оформление и автозапуск.
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 let
-  # Описание мониторов — в monitors.nix; из него же собирается команда xrandr.
-  monitors = import ./monitors.nix;
-
-  xrandrArgs = lib.concatMapStrings (m:
-    " --output ${m.name} --mode ${m.mode} --pos ${m.position}"
-    + lib.optionalString m.primary " --primary"
-  ) monitors;
-
   wallpaper = "/etc/nixos/wallpapers/wallpapers.jpg";
 in
 {
@@ -41,16 +33,21 @@ in
       focus.wrapping = "no";
 
       # Рабочие столы 1–5 закреплены за основным экраном, 6–10 — за вторым.
-      workspaceOutputAssign = lib.concatMap (m:
-        map (n: { workspace = toString n; output = m.name; }) m.workspaces
-      ) monitors;
+      workspaceOutputAssign =
+        (map (n: { workspace = toString n; output = "DVI-D-1"; }) [ 1 2 3 4 5 ])
+        ++ (map (n: { workspace = toString n; output = "HDMI-A-1"; }) [ 6 7 8 9 10 ]);
 
       # Окружение сессии (DISPLAY, XAUTHORITY и пр.) NixOS сам пробрасывает в
-      # D-Bus и systemd до старта i3 (windowManager.i3.updateSessionEnvironment);
-      # здесь — только раскладка мониторов, обои и приложения.
+      # D-Bus и systemd до старта i3; здесь — только раскладка мониторов, обои
+      # и приложения.
       startup = [
         {
-          command = "${pkgs.xrandr}/bin/xrandr${xrandrArgs}";
+          # ВАЖНО: имена выходов X11 отличаются от sway/wlroots — NVIDIA-драйвер
+          # называет выходы иначе, чем swaymsg в Wayland. Точные имена покажет
+          # `xrandr --query` уже в i3-сессии; если не совпадут — поправь здесь
+          # (и у панелей в appearance.nix). Режимы — без частоты: xrandr сам
+          # выберет максимальную. Позиции — в формате X11 («XxY»).
+          command = "${pkgs.xrandr}/bin/xrandr --output DVI-D-1 --mode 1440x900 --pos 1024x0 --primary --output HDMI-A-1 --mode 1024x768 --pos 0x355";
           notification = false;
         }
         {

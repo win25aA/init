@@ -130,23 +130,12 @@ lib.mkMerge [
     '';
 
     # Цвета окон i3; конфиг подключает файл через include.
+    # Формат строки client.*: рамка фон текст индикатор рамка-потомка.
     xdg.configFile."matugen/i3-colors.conf".text = ''
-      set $matugen_background {{colors.background.default.hex}}
-      set $matugen_surface {{colors.surface.default.hex}}
-      set $matugen_foreground {{colors.on_surface.default.hex}}
-      set $matugen_on_surface_variant {{colors.on_surface_variant.default.hex}}
-      set $matugen_outline {{colors.outline.default.hex}}
-      set $matugen_outline_variant {{colors.outline_variant.default.hex}}
-      set $matugen_primary {{colors.primary.default.hex}}
-      set $matugen_on_primary {{colors.on_primary.default.hex}}
-      set $matugen_secondary {{colors.secondary.default.hex}}
-      set $matugen_error {{colors.error.default.hex}}
-      set $matugen_on_error {{colors.on_error.default.hex}}
-
-      client.focused $matugen_primary $matugen_surface $matugen_foreground $matugen_secondary $matugen_primary
-      client.focused_inactive $matugen_outline $matugen_surface $matugen_foreground $matugen_outline $matugen_outline
-      client.unfocused $matugen_outline_variant $matugen_surface $matugen_on_surface_variant $matugen_outline_variant $matugen_outline_variant
-      client.urgent $matugen_error $matugen_error $matugen_on_error $matugen_error $matugen_error
+      client.focused {{colors.primary.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.secondary.default.hex}} {{colors.primary.default.hex}}
+      client.focused_inactive {{colors.outline.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.outline.default.hex}} {{colors.outline.default.hex}}
+      client.unfocused {{colors.outline_variant.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface_variant.default.hex}} {{colors.outline_variant.default.hex}} {{colors.outline_variant.default.hex}}
+      client.urgent {{colors.error.default.hex}} {{colors.error.default.hex}} {{colors.on_error.default.hex}} {{colors.error.default.hex}} {{colors.error.default.hex}}
     '';
 
     # Цвета панелей Polybar; конфиг подключает файл через include-file.
