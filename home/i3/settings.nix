@@ -54,17 +54,13 @@ in
           # Имена выходов — из `xrandr --query`: NVIDIA-драйвер называет их не
           # так, как sway/wlroots (там были DVI-D-1 и HDMI-A-1). Режимы и
           # частоты как в Sway (HDMI-0 умеет и 1920x1080, если понадобится).
-          # always — применять снова при каждом reload: i3 перечитывает
-          # конфиг после каждого nrs.
+          # Применяется при входе в сессию; после смены мониторов — перелогин.
           command = "${pkgs.xrandr}/bin/xrandr --output DVI-D-0 --mode 1440x900 --rate 74.98 --pos 1024x0 --primary --output HDMI-0 --mode 1024x768 --rate 70.07 --pos 0x355";
-          always = true;
           notification = false;
         }
         {
-          # Обои: feh — X11-замена swaybg, режим fill как в Sway. always —
-          # вслед за xrandr: смена режима стирает фон.
+          # Обои: feh — X11-замена swaybg, режим fill как в Sway.
           command = "${pkgs.feh}/bin/feh --bg-fill ${wallpaper}";
-          always = true;
           notification = false;
         }
         { command = "dunst"; notification = false; }
