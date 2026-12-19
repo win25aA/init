@@ -196,7 +196,8 @@ lib.mkMerge [
       }
 
       inputbar {
-        children: [ prompt, entry ];
+        // Без виджета prompt — чистое поле поиска, без подписи «drun».
+        children: [ entry ];
         background-color: {{colors.surface.default.hex}};
         border: 1px;
         border-color: {{colors.outline_variant.default.hex}};

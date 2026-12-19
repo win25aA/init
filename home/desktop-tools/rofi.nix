@@ -9,7 +9,6 @@
       show-icons: false;
       font: "FreeMono 11";
       terminal: "kitty";
-      prompt: "";
     }
 
     @theme "matugen"

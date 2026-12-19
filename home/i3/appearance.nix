@@ -35,9 +35,14 @@ in
       height = 19
       modules-left = i3
       modules-right = tray cpu memory filesystem date
-      module-margin-left = 2
-      module-margin-right = 2
-      font-0 = DejaVu Sans Mono:size=10
+      ; Отступы — только с суффиксом px: без него polybar считает значение
+      ; «символами» шрифта. 5px+5px = 10px между модулями — как в Waybar
+      ; (spacing 4 + padding 0 3px у каждого модуля).
+      module-margin-left = 5px
+      module-margin-right = 5px
+      ; Шрифт как в терминале (kitty: FreeMono), а размер — точь-в-точь как в
+      ; Waybar (CSS: font-size: 10px, height панели 19).
+      font-0 = FreeMono:pixelsize=10
       background = ''${colors.background}
       foreground = ''${colors.foreground}
       ; Без этого панели на i3 перекрываются окнами и не ловят клики.
@@ -52,15 +57,17 @@ in
       height = 19
       modules-left = i3
       modules-right = cpu memory filesystem date
-      module-margin-left = 2
-      module-margin-right = 2
-      font-0 = DejaVu Sans Mono:size=10
+      module-margin-left = 5px
+      module-margin-right = 5px
+      font-0 = FreeMono:pixelsize=10
       background = ''${colors.background}
       foreground = ''${colors.foreground}
       wm-restack = i3
       override-redirect = false
 
       ; Рабочие столы: только столы этого монитора, без прокрутки — как было в Waybar.
+      ; Padding 6px по бокам лейблов — как у кнопок воркспейсов в Waybar
+      ; (#workspaces button { padding: 0 6px }).
       [module/i3]
       type = internal/i3
       pin-workspaces = true
@@ -71,28 +78,31 @@ in
       label-focused = %index%
       label-focused-background = ''${colors.primary}
       label-focused-foreground = ''${colors.on_primary}
-      label-focused-padding = 1
+      label-focused-padding = 6px
       label-unfocused = %index%
       label-unfocused-foreground = ''${colors.foreground}
-      label-unfocused-padding = 1
+      label-unfocused-padding = 6px
       label-visible = %index%
       label-visible-foreground = ''${colors.foreground}
-      label-visible-padding = 1
+      label-visible-padding = 6px
       label-urgent = %index%
       label-urgent-background = ''${colors.error}
       label-urgent-foreground = ''${colors.on_error}
-      label-urgent-padding = 1
+      label-urgent-padding = 6px
 
       ; Иконки приложений; подключён только в панель основного монитора.
+      ; Размер 74% от высоты панели ≈ 14px — как icon-size в Waybar.
       [module/tray]
       type = internal/tray
-      tray-spacing = 2px
+      tray-spacing = 3px
       tray-padding = 1px
+      tray-size = 74%
 
       [module/cpu]
       type = internal/cpu
       interval = 5
-      label = CPU %percentage:2%%
+      ; Как в Waybar: «CPU 7%», без выравнивания до двух знаков.
+      label = CPU %percentage%%
 
       [module/memory]
       type = internal/memory
@@ -117,5 +127,13 @@ in
   # Модуль Home Manager привязывает сервис к tray.target, который в i3-сессии
   # не поднимается; дополнительно подключаем к graphical-session.target — его
   # NixOS активирует при входе в сессию.
-  systemd.user.services.polybar.Install.WantedBy = [ "graphical-session.target" ];
+  systemd.user.services.polybar = {
+    # graphical-session.target поднимается раньше, чем i3 пропишет свой
+    # IPC-сокет; без ожидания модуль i3 в polybar отключается навсегда
+    # («Could not find i3 socket») и воркспейсы на панелях не появляются.
+    # Ждём сокет до 10 секунд, потом стартуем в любом случае.
+    Service.ExecStartPre =
+      "${pkgs.bash}/bin/bash -c 'for i in {1..50}; do ${pkgs.i3}/bin/i3 --get-socketpath >/dev/null 2>&1 && break; ${pkgs.coreutils}/bin/sleep 0.2; done'";
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
 }
