@@ -46,12 +46,6 @@ lib.mkMerge [
         # панель — Polybar.
         extraPackages = [ ];
       };
-
-      # Как в Sway: us/ru, переключение Alt+Shift.
-      xkb = {
-        layout = "us,ru";
-        options = "grp:alt_shift_toggle";
-      };
     };
   }
 

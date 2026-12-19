@@ -5,24 +5,79 @@ let
   qtColors = "{{colors.on_background.default.hex}}, {{colors.surface.default.hex}}, #ffffff, #cacaca, #9f9f9f, #b8b8b8, {{colors.on_background.default.hex}}, #ffffff, {{colors.on_surface.default.hex}}, {{colors.background.default.hex}}, {{colors.background.default.hex}}, {{colors.shadow.default.hex}}, {{colors.primary_container.default.hex}}, {{colors.on_primary_container.default.hex}}, {{colors.secondary.default.hex}}, {{colors.primary.default.hex}}, {{colors.surface.default.hex}}, {{colors.scrim.default.hex}}, {{colors.surface.default.hex}}, {{colors.on_surface.default.hex}}, {{colors.secondary.default.hex}}";
 in
 lib.mkMerge [
-  # Общие настройки
+  # Общий конфиг Matugen — один текст, один в один как файл
+  # ~/.config/matugen/config.toml на диске: порядок секций = порядок строк.
   {
-    # mkBefore: секция [config] всегда первой в файле
-    xdg.configFile."matugen/config.toml".text = lib.mkBefore ''
+    xdg.configFile."matugen/config.toml".text = ''
       [config]
       image_mode = "dark"
       source_color_index = 0
-    '';
-  }
 
-  # Qt 5/6
-  {
-    xdg.configFile."matugen/config.toml".text = ''
+      # Qt 5/6
       [templates.qtct]
       input_path = "${config.xdg.configHome}/matugen/qtct-colors.conf"
       output_path = "${config.xdg.configHome}/qt6ct/colors/matugen.conf"
-    '';
 
+      # SDDM
+      [templates.sddm]
+      input_path = "${config.xdg.configHome}/matugen/sddm-colors.conf"
+      output_path = "~/.cache/matugen/sddm-colors.conf"
+
+      # kitty
+      [templates.kitty]
+      input_path = "${config.xdg.configHome}/matugen/kitty.conf"
+      output_path = "~/.config/kitty/matugen-colors.conf"
+
+      # i3: цвета окон (include в home/i3/settings.nix)
+      [templates.i3]
+      input_path = "${config.xdg.configHome}/matugen/i3-colors.conf"
+      output_path = "~/.config/i3/matugen-colors.conf"
+
+      # Polybar: цвета панелей (include-file в home/i3/appearance.nix)
+      [templates.polybar]
+      input_path = "${config.xdg.configHome}/matugen/polybar-colors.ini"
+      output_path = "~/.config/polybar/matugen-colors.ini"
+
+      # Rofi: тема лаунчера (config.rasi — в home/desktop-tools/rofi.nix)
+      [templates.rofi]
+      input_path = "${config.xdg.configHome}/matugen/rofi.rasi"
+      output_path = "~/.config/rofi/matugen.rasi"
+
+      # Dunst: уведомления
+      [templates.dunst]
+      input_path = "${config.xdg.configHome}/matugen/dunstrc"
+      output_path = "~/.config/dunst/dunstrc"
+
+      # btop
+      [templates.btop]
+      input_path = "~/.config/matugen/btop-colors.theme"
+      output_path = "~/.config/btop/themes/matugen.theme"
+
+      # fish
+      [templates.fish]
+      input_path = "~/.config/matugen/fish-colors.fish"
+      output_path = "~/.config/fish/matugen-colors.fish"
+
+      # GTK 3 и GTK 4
+      [templates.gtk3]
+      input_path = "~/.config/matugen/gtk-colors.css"
+      output_path = "~/.config/gtk-3.0/matugen-colors.css"
+
+      [templates.gtk4]
+      input_path = "~/.config/matugen/gtk-colors.css"
+      output_path = "~/.config/gtk-4.0/matugen-colors.css"
+
+      # Yazi
+      [templates.yazi]
+      input_path = "${config.xdg.configHome}/matugen/yazi.toml"
+      output_path = "${config.xdg.configHome}/yazi/theme.toml"
+    '';
+  }
+
+  # Дальше — файлы-шаблоны с подстановками {{colors...}}: по блоку на файл.
+
+  # Qt 5/6
+  {
     xdg.configFile."matugen/qtct-colors.conf".text = ''
       [ColorScheme]
       active_colors=${qtColors}
@@ -33,12 +88,6 @@ lib.mkMerge [
 
   # SDDM
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.sddm]
-      input_path = "${config.xdg.configHome}/matugen/sddm-colors.conf"
-      output_path = "~/.cache/matugen/sddm-colors.conf"
-    '';
-
     xdg.configFile."matugen/sddm-colors.conf".text = ''
       [General]
       HeaderTextColor="{{colors.primary.default.hex}}"
@@ -76,12 +125,6 @@ lib.mkMerge [
 
   # kitty
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.kitty]
-      input_path = "/home/winarowk/.config/matugen/kitty.conf"
-      output_path = "~/.config/kitty/matugen-colors.conf"
-    '';
-
     xdg.configFile."matugen/kitty.conf".text = ''
       background            {{colors.background.default.hex}}
       foreground            {{colors.on_surface.default.hex}}
@@ -110,25 +153,8 @@ lib.mkMerge [
     '';
   }
 
+  # i3 и Polybar
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.i3]
-      input_path = "${config.xdg.configHome}/matugen/i3-colors.conf"
-      output_path = "~/.config/i3/matugen-colors.conf"
-
-      [templates.polybar]
-      input_path = "${config.xdg.configHome}/matugen/polybar-colors.ini"
-      output_path = "~/.config/polybar/matugen-colors.ini"
-
-      [templates.rofi]
-      input_path = "${config.xdg.configHome}/matugen/rofi.rasi"
-      output_path = "~/.config/rofi/matugen.rasi"
-
-      [templates.dunst]
-      input_path = "${config.xdg.configHome}/matugen/dunstrc"
-      output_path = "~/.config/dunst/dunstrc"
-    '';
-
     # Цвета окон i3; конфиг подключает файл через include.
     # Формат строки client.*: рамка фон текст индикатор рамка-потомка.
     xdg.configFile."matugen/i3-colors.conf".text = ''
@@ -237,12 +263,6 @@ lib.mkMerge [
 
   # btop
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.btop]
-      input_path = "~/.config/matugen/btop-colors.theme"
-      output_path = "~/.config/btop/themes/matugen.theme"
-    '';
-
     xdg.configFile."matugen/btop-colors.theme".text = ''
       theme[main_bg]="{{colors.surface.default.hex}}"
       theme[main_fg]="{{colors.on_surface.default.hex}}"
@@ -291,12 +311,6 @@ lib.mkMerge [
 
   # fish
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.fish]
-      input_path = "~/.config/matugen/fish-colors.fish"
-      output_path = "~/.config/fish/matugen-colors.fish"
-    '';
-
     xdg.configFile."matugen/fish-colors.fish".text = ''
       set -U fish_color_normal {{colors.on_surface.default.hex_stripped}}
       set -U fish_color_command {{colors.tertiary.default.hex_stripped}}
@@ -313,16 +327,6 @@ lib.mkMerge [
 
   # GTK 3 и GTK 4
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.gtk3]
-      input_path = "~/.config/matugen/gtk-colors.css"
-      output_path = "~/.config/gtk-3.0/matugen-colors.css"
-
-      [templates.gtk4]
-      input_path = "~/.config/matugen/gtk-colors.css"
-      output_path = "~/.config/gtk-4.0/matugen-colors.css"
-    '';
-
     xdg.configFile."matugen/gtk-colors.css".text = ''
       @define-color accent_color {{colors.primary.default.hex}};
       @define-color accent_bg_color {{colors.primary.default.hex}};
@@ -373,14 +377,8 @@ lib.mkMerge [
     '';
   }
 
-  # Yazi: 
+  # Yazi
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.yazi]
-      input_path = "${config.xdg.configHome}/matugen/yazi.toml"
-      output_path = "${config.xdg.configHome}/yazi/theme.toml"
-    '';
-
     xdg.configFile."matugen/yazi.toml".text = ''
       [app]
       overall = { bg = "{{colors.background.default.hex}}" }
@@ -440,6 +438,4 @@ lib.mkMerge [
       ]
     '';
   }
-
-
 ]
