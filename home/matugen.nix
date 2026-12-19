@@ -112,24 +112,25 @@ lib.mkMerge [
 
   {
     xdg.configFile."matugen/config.toml".text = ''
-      [templates.sway]
-      input_path = "${config.xdg.configHome}/matugen/sway-colors.conf"
-      output_path = "~/.config/sway/matugen-colors.conf"
+      [templates.i3]
+      input_path = "${config.xdg.configHome}/matugen/i3-colors.conf"
+      output_path = "~/.config/i3/matugen-colors.conf"
 
-      [templates.waybar]
-      input_path = "${config.xdg.configHome}/matugen/waybar.css"
-      output_path = "~/.config/waybar/matugen.css"
+      [templates.polybar]
+      input_path = "${config.xdg.configHome}/matugen/polybar-colors.ini"
+      output_path = "~/.config/polybar/matugen-colors.ini"
 
-      [templates.swaync]
-      input_path = "${config.xdg.configHome}/matugen/swaync.css"
-      output_path = "~/.config/swaync/matugen.css"
+      [templates.rofi]
+      input_path = "${config.xdg.configHome}/matugen/rofi.rasi"
+      output_path = "~/.config/rofi/matugen.rasi"
 
-      [templates.wofi]
-      input_path = "${config.xdg.configHome}/matugen/wofi.css"
-      output_path = "~/.config/wofi/matugen.css"
+      [templates.dunst]
+      input_path = "${config.xdg.configHome}/matugen/dunstrc"
+      output_path = "~/.config/dunst/dunstrc"
     '';
 
-    xdg.configFile."matugen/sway-colors.conf".text = ''
+    # Цвета окон i3; конфиг подключает файл через include.
+    xdg.configFile."matugen/i3-colors.conf".text = ''
       set $matugen_background {{colors.background.default.hex}}
       set $matugen_surface {{colors.surface.default.hex}}
       set $matugen_foreground {{colors.on_surface.default.hex}}
@@ -142,42 +143,106 @@ lib.mkMerge [
       set $matugen_error {{colors.error.default.hex}}
       set $matugen_on_error {{colors.on_error.default.hex}}
 
-      client.focused {{colors.primary.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.secondary.default.hex}} {{colors.primary.default.hex}}
-      client.focused_inactive {{colors.outline.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.outline.default.hex}} {{colors.outline.default.hex}}
-      client.unfocused {{colors.outline_variant.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface_variant.default.hex}} {{colors.outline_variant.default.hex}} {{colors.outline_variant.default.hex}}
+      client.focused $matugen_primary $matugen_surface $matugen_foreground $matugen_secondary $matugen_primary
+      client.focused_inactive $matugen_outline $matugen_surface $matugen_foreground $matugen_outline $matugen_outline
+      client.unfocused $matugen_outline_variant $matugen_surface $matugen_on_surface_variant $matugen_outline_variant $matugen_outline_variant
+      client.urgent $matugen_error $matugen_error $matugen_on_error $matugen_error $matugen_error
+    '';
+
+    # Цвета панелей Polybar; конфиг подключает файл через include-file.
+    xdg.configFile."matugen/polybar-colors.ini".text = ''
+      [colors]
+      background = {{colors.background.default.hex}}
+      foreground = {{colors.on_surface.default.hex}}
+      primary = {{colors.primary.default.hex}}
+      on_primary = {{colors.on_primary.default.hex}}
+      error = {{colors.error.default.hex}}
+      on_error = {{colors.on_error.default.hex}}
     '';
   }
 
+  # Rofi: тема лаунчера — оформление и цвета (config.rasi — в desktop-tools/rofi.nix).
   {
-    xdg.configFile."matugen/waybar.css".text = ''
-      @define-color background {{colors.background.default.hex}};
-      @define-color foreground {{colors.on_surface.default.hex}};
-      @define-color on_primary {{colors.on_primary.default.hex}};
-      @define-color primary {{colors.primary.default.hex}};
-      @define-color on_error {{colors.on_error.default.hex}};
-      @define-color error {{colors.error.default.hex}};
+    xdg.configFile."matugen/rofi.rasi".text = ''
+      * {
+        background-color: {{colors.background.default.hex}};
+        text-color: {{colors.on_surface.default.hex}};
+      }
+
+      window {
+        width: 440px;
+        border: 1px;
+        border-color: {{colors.outline_variant.default.hex}};
+        padding: 10px;
+      }
+
+      mainbox {
+        children: [ inputbar, listview ];
+      }
+
+      inputbar {
+        children: [ prompt, entry ];
+        background-color: {{colors.surface.default.hex}};
+        border: 1px;
+        border-color: {{colors.outline_variant.default.hex}};
+        padding: 8px 10px;
+        margin: 0px 0px 10px 0px;
+      }
+
+      listview {
+        scrollbar: false;
+        spacing: 2px;
+        lines: 9;
+      }
+
+      element {
+        padding: 6px 8px;
+      }
+
+      element selected {
+        background-color: {{colors.primary.default.hex}};
+        text-color: {{colors.on_primary.default.hex}};
+      }
     '';
   }
 
+  # Dunst: уведомления X11. Конфигурация целиком в шаблоне, т.к. dunst не умеет
+  # подключать отдельный файл цветов.
   {
-    xdg.configFile."matugen/swaync.css".text = ''
-      @define-color notification_bg {{colors.surface.default.hex}};
-      @define-color notification_fg {{colors.on_surface.default.hex}};
-      @define-color notification_border {{colors.primary.default.hex}};
-      @define-color notification_hover {{colors.surface_container_high.default.hex}};
-      @define-color notification_muted {{colors.on_surface_variant.default.hex}};
-    '';
-  }
+    xdg.configFile."matugen/dunstrc".text = ''
+      [global]
+      width = 360
+      height = 260
+      origin = top-right
+      offset = 12x32
+      font = "Monospace 12"
+      format = "<b>%s</b>\n%b"
+      alignment = left
+      frame_width = 1
+      frame_color = {{colors.primary.default.hex}}
+      separator_color = {{colors.outline_variant.default.hex}}
+      corner_radius = 0
+      show_age_threshold = 60
+      icon_position = left
+      max_icon_size = 100
 
-  {
-    xdg.configFile."matugen/wofi.css".text = ''
-      @define-color wofi_background {{colors.background.default.hex}};
-      @define-color wofi_surface {{colors.surface.default.hex}};
-      @define-color wofi_foreground {{colors.on_surface.default.hex}};
-      @define-color wofi_muted {{colors.on_surface_variant.default.hex}};
-      @define-color wofi_outline {{colors.outline_variant.default.hex}};
-      @define-color wofi_primary {{colors.primary.default.hex}};
-      @define-color wofi_on_primary {{colors.on_primary.default.hex}};
+      [urgency_low]
+      background = {{colors.surface.default.hex}}
+      foreground = {{colors.on_surface_variant.default.hex}}
+      frame_color = {{colors.outline_variant.default.hex}}
+      timeout = 5
+
+      [urgency_normal]
+      background = {{colors.surface.default.hex}}
+      foreground = {{colors.on_surface.default.hex}}
+      frame_color = {{colors.primary.default.hex}}
+      timeout = 10
+
+      [urgency_critical]
+      background = {{colors.error.default.hex}}
+      foreground = {{colors.on_error.default.hex}}
+      frame_color = {{colors.error.default.hex}}
+      timeout = 0
     '';
   }
 

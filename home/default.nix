@@ -3,8 +3,8 @@
 
 {
   imports = [
-    ./sway # SwayFX: настройки, горячие клавиши, оформление
-    ./desktop-tools # Wofi и Yazi
+    ./i3 # i3: настройки, горячие клавиши, оформление
+    ./desktop-tools # Rofi и Yazi
     ./terminal.nix # kitty, fastfetch, btop
     ./fish.nix # Fish, PATH и npm
     ./fish-commands.nix

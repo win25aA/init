@@ -27,61 +27,44 @@ lib.mkMerge [
     ];
   }
 
-  # Wayland
+  # X11
   {
-    environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
     environment.systemPackages = with pkgs; [
-      xwayland-satellite
       brightnessctl
     ];
   }
 
-  # SwayFX: настройки в home/sway/
+  # X11 и i3: настройки пользователя в home/i3/
   {
-    programs.sway = {
+    services.xserver = {
       enable = true;
-      package = pkgs.swayfx;
-      wrapperFeatures.gtk = true;
-      extraOptions = [ "--unsupported-gpu" ];
-      # Переменные для NVIDIA под wlroots/Sway и идентификаторы текущей Wayland-сессии.
-      extraSessionCommands = ''
-        export WLR_NO_HARDWARE_CURSORS=1
-        export LIBVA_DRIVER_NAME=nvidia
-        export GBM_BACKEND=nvidia-drm
-        export __GLX_VENDOR_LIBRARY_NAME=nvidia
-        export NVD_BACKEND=direct
-      '' + ''
-        export XDG_CURRENT_DESKTOP=sway
-        export XDG_SESSION_DESKTOP=sway
-        export XDG_SESSION_TYPE=wayland
-      '';
+
+      # i3 регистрируется как сессия SDDM; конфиг генерирует Home Manager.
+      windowManager.i3 = {
+        enable = true;
+        # dmenu и i3status из списка по умолчанию не нужны: лаунчер — Rofi,
+        # панель — Polybar.
+        extraPackages = [ ];
+      };
+
+      # Как в Sway: us/ru, переключение Alt+Shift.
+      xkb = {
+        layout = "us,ru";
+        options = "grp:alt_shift_toggle";
+      };
     };
   }
 
   # XDG-порталы
   {
-    # GTK обслуживает общие диалоги, а wlr — захват экрана и скриншоты в Sway.
+    # GTK обслуживает общие диалоги; отдельный портал для X11-сессии не нужен.
+    # Сессия i3 из windowManager регистрируется как «none+i3», поэтому
+    # достаточно общего правила common — без отдельного блока под имя сессии.
     xdg.portal = {
       enable = true;
       extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
       config.common.default = [ "gtk" ];
-
-      config.sway = {
-        default = [ "gtk" ];
-        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
-        "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
-      };
-
-      wlr = {
-        enable = true;
-        settings.screencast = {
-          max_fps = 60;
-          chooser_type = "dmenu";
-          chooser_cmd = "${pkgs.wmenu}/bin/wmenu -p 'Select a screen to share:' -l 10";
-        };
-      };
     };
   }
 

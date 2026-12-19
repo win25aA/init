@@ -47,11 +47,11 @@
     loupe
     yt-dlp
     mpvpaper
-    sway-contrib.grimshot
-    swaynotificationcenter
-    wofi
-    swaybg
-    wine64
+    # X11-инструменты i3: уведомления, обои, скриншоты, лаунчер.
+    dunst
+    feh
+    flameshot
+    rofi    wine64
     winetricks
     protontricks
     bottles

@@ -38,7 +38,7 @@ lib.mkMerge [
     };
   }
 
-  # Одна тема курсора подключена для GTK, X11 и Sway, чтобы вид не зависел от toolkit приложения.
+  # Одна тема курсора подключена для GTK и X11, чтобы вид не зависел от toolkit приложения.
   {
     home.pointerCursor = {
       enable = true;
@@ -48,7 +48,6 @@ lib.mkMerge [
 
       gtk.enable = true;
       x11.enable = true;
-      sway.enable = true;
     };
   }
 ]
