@@ -37,12 +37,11 @@
       };
 
       # --- горячие клавиши: с Sway ($mod) не пересекаются ---
-      bindings.commands = {
-        normal = {
-          "J" = "tab-next";
-          "K" = "tab-prev";
-          "<Ctrl-Shift-t>" = "tab-restore";
-        };
+      # (bindings.commands — dict-настройка, в HM для неё есть keyBindings)
+      keyBindings.normal = {
+        "J" = "tab-next";
+        "K" = "tab-prev";
+        "<Ctrl-Shift-t>" = "tab-restore";
       };
     };
 
