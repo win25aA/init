@@ -10,6 +10,7 @@
     ./fish-commands.nix
     ./theming.nix # GTK/Qt и курсор
     ./matugen.nix # Цвета из обоев для всех программ
+    ./qutebrowser.nix # Браузер с палитрой matugen
   ];
 
 

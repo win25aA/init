@@ -65,6 +65,10 @@ lib.mkMerge [
             input_path = "${cfg}/matugen/yazi.toml";
             output_path = "${cfg}/yazi/theme.toml";
           };
+          qutebrowser = {
+            input_path = "${cfg}/matugen/qutebrowser-colors.py";
+            output_path = "${cfg}/qutebrowser/matugen-colors.py";
+          };
         };
       };
   }
