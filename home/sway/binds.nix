@@ -7,10 +7,19 @@ let
   # screenshot output — текущий монитор, screenshot area — выделенная область.
   screenshot = pkgs.writeShellApplication {
     name = "screenshot";
-    runtimeInputs = [ pkgs.coreutils pkgs.sway-contrib.grimshot ];
+    runtimeInputs = [ pkgs.coreutils pkgs.sway-contrib.grimshot pkgs.wayfreeze ];
     text = ''
       mkdir -p "$HOME/Pictures"
-      grimshot savecopy "$1" "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"
+      FILE="$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"
+
+      if [ "$1" = "area" ]; then
+        wayfreeze &
+        FREEZE_PID=$!
+        trap 'kill "$FREEZE_PID" 2>/dev/null' EXIT
+        sleep 0.1
+      fi
+
+      grimshot savecopy "$1" "$FILE"
     '';
   };
 in

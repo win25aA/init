@@ -33,9 +33,18 @@
         };
       };
       # Рабочие столы 1–5 закреплены за основным экраном, 6–10 — за вторым.
-      workspaceOutputAssign =
-        (map (n: { workspace = toString n; output = "DVI-D-1"; }) [ 1 2 3 4 5 ])
-        ++ (map (n: { workspace = toString n; output = "HDMI-A-1"; }) [ 6 7 8 9 10 ]);
+      workspaceOutputAssign = [
+        { workspace = "1"; output = "DVI-D-1"; }
+        { workspace = "2"; output = "DVI-D-1"; }
+        { workspace = "3"; output = "DVI-D-1"; }
+        { workspace = "4"; output = "DVI-D-1"; }
+        { workspace = "5"; output = "DVI-D-1"; }
+        { workspace = "6"; output = "HDMI-A-1"; }
+        { workspace = "7"; output = "HDMI-A-1"; }
+        { workspace = "8"; output = "HDMI-A-1"; }
+        { workspace = "9"; output = "HDMI-A-1"; }
+        { workspace = "10"; output = "HDMI-A-1"; }
+      ];
 
       # Внешний вид
       gaps = {

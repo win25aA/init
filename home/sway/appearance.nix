@@ -1,5 +1,5 @@
 # SwayNC и Waybar: конфигурация, стили и запуск панели.
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = [ pkgs.waybar ];
@@ -113,55 +113,98 @@
     }
   '';
 
-  # Генерируем отдельную панель для каждого монитора; системный трей отображается только на главном.
-  xdg.configFile."waybar/config".text = builtins.toJSON (map (output: {
-    layer = "top";
-    position = "top";
-    height = 19;
-    spacing = 4;
-    inherit output;
-    modules-left = [ "sway/workspaces" ];
-    modules-right =
-      [ "cpu" "memory" "disk" "clock" ]
-      ++ lib.optionals (output == "DVI-D-1") [ "tray" ];
+  # Отдельная панель для каждого монитора; системный трей отображается только на главном.
+  xdg.configFile."waybar/config".text = builtins.toJSON [
+    {
+      # Панель на основном мониторе (DVI-D-1) — с системным треем.
+      layer = "top";
+      position = "top";
+      height = 19;
+      spacing = 4;
+      output = "DVI-D-1";
+      modules-left = [ "sway/workspaces" ];
+      modules-right = [ "cpu" "memory" "disk" "clock" "tray" ];
 
-    "sway/workspaces" = {
-      all-outputs = false;
-      format = "{name}";
-      "disable-scroll" = true;
-    };
+      "sway/workspaces" = {
+        all-outputs = false;
+        format = "{name}";
+        "disable-scroll" = true;
+      };
 
-    cpu = {
-      interval = 5;
-      format = "CPU {usage}%";
-      tooltip = false;
-    };
+      cpu = {
+        interval = 5;
+        format = "CPU {usage}%";
+        tooltip = false;
+      };
 
-    memory = {
-      interval = 5;
-      format = "RAM {used}";
-      tooltip = false;
-    };
+      memory = {
+        interval = 5;
+        format = "RAM {used}";
+        tooltip = false;
+      };
 
-    disk = {
-      interval = 5;
-      path = "/";
-      format = "DISK {free}";
-      tooltip = false;
-    };
+      disk = {
+        interval = 5;
+        path = "/";
+        format = "DISK {free}";
+        tooltip = false;
+      };
 
-    clock = {
-      interval = 5;
-      format = "{:%a %d %b %H:%M}";
-      tooltip = false;
-    };
+      clock = {
+        interval = 5;
+        format = "{:%a %d %b %H:%M}";
+        tooltip = false;
+      };
 
-    tray = {
-      "icon-size" = 14;
-      spacing = 3;
-      tooltip = false;
-    };
-  }) [ "DVI-D-1" "HDMI-A-1" ]);
+      tray = {
+        "icon-size" = 14;
+        spacing = 3;
+        tooltip = false;
+      };
+    }
+
+    {
+      # Панель на втором мониторе (HDMI-A-1) — без системного трея.
+      layer = "top";
+      position = "top";
+      height = 19;
+      spacing = 4;
+      output = "HDMI-A-1";
+      modules-left = [ "sway/workspaces" ];
+      modules-right = [ "cpu" "memory" "disk" "clock" ];
+
+      "sway/workspaces" = {
+        all-outputs = false;
+        format = "{name}";
+        "disable-scroll" = true;
+      };
+
+      cpu = {
+        interval = 5;
+        format = "CPU {usage}%";
+        tooltip = false;
+      };
+
+      memory = {
+        interval = 5;
+        format = "RAM {used}";
+        tooltip = false;
+      };
+
+      disk = {
+        interval = 5;
+        path = "/";
+        format = "DISK {free}";
+        tooltip = false;
+      };
+
+      clock = {
+        interval = 5;
+        format = "{:%a %d %b %H:%M}";
+        tooltip = false;
+      };
+    }
+  ];
 
   xdg.configFile."waybar/style.css".text = ''
     @import "matugen.css";

@@ -19,13 +19,11 @@
   };
 
   outputs = inputs@{ nixpkgs, home-manager, ... }:
-    let
-      # Архитектура этого компьютера.
-      system = "x86_64-linux";
-    in {
+    {
       # Имя конфигурации используется в команде сборки: nixos-rebuild switch --flake /etc/nixos#winarowk.
       nixosConfigurations.winarowk = nixpkgs.lib.nixosSystem {
-        inherit system;
+        # Архитектура этого компьютера.
+        system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           ./system

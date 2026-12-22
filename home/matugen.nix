@@ -4,27 +4,11 @@
 let
   cfg = config.xdg.configHome;
 
-  # Что из какого шаблона генерируется. input — файл в ~/.config/matugen/
-  # (содержимое шаблонов описано ниже), output — куда Matugen пишет готовые цвета.
-  templates = {
-    qtct    = { input = "qtct-colors.conf"; output = "${cfg}/qt6ct/colors/matugen.conf"; };
-    sddm    = { input = "sddm-colors.conf"; output = "~/.cache/matugen/sddm-colors.conf"; };
-    kitty   = { input = "kitty.conf"; output = "${cfg}/kitty/matugen-colors.conf"; };
-    sway    = { input = "sway-colors.conf"; output = "${cfg}/sway/matugen-colors.conf"; };
-    waybar  = { input = "waybar.css"; output = "${cfg}/waybar/matugen.css"; };
-    swaync  = { input = "swaync.css"; output = "${cfg}/swaync/matugen.css"; };
-    wofi    = { input = "wofi.css"; output = "${cfg}/wofi/matugen.css"; };
-    btop    = { input = "btop-colors.theme"; output = "${cfg}/btop/themes/matugen.theme"; };
-    fish    = { input = "fish-colors.fish"; output = "${cfg}/fish/matugen-colors.fish"; };
-    gtk3    = { input = "gtk-colors.css"; output = "${cfg}/gtk-3.0/matugen-colors.css"; };
-    gtk4    = { input = "gtk-colors.css"; output = "${cfg}/gtk-4.0/matugen-colors.css"; };
-    yazi    = { input = "yazi.toml"; output = "${cfg}/yazi/theme.toml"; };
-  };
-
+  # Общая строка активной/неактивной/выключенной палитры Qt; палитру создаёт Matugen.
   qtColors = "{{colors.on_background.default.hex}}, {{colors.surface.default.hex}}, #ffffff, #cacaca, #9f9f9f, #b8b8b8, {{colors.on_background.default.hex}}, #ffffff, {{colors.on_surface.default.hex}}, {{colors.background.default.hex}}, {{colors.background.default.hex}}, {{colors.shadow.default.hex}}, {{colors.primary_container.default.hex}}, {{colors.on_primary_container.default.hex}}, {{colors.secondary.default.hex}}, {{colors.primary.default.hex}}, {{colors.surface.default.hex}}, {{colors.scrim.default.hex}}, {{colors.surface.default.hex}}, {{colors.on_surface.default.hex}}, {{colors.secondary.default.hex}}";
 in
 lib.mkMerge [
-  # ~/.config/matugen/config.toml из таблицы выше
+  # ~/.config/matugen/config.toml: для каждого шаблона — откуда читать и куда писать цвета.
   {
     xdg.configFile."matugen/config.toml".source =
       (pkgs.formats.toml { }).generate "matugen-config.toml" {
@@ -32,10 +16,56 @@ lib.mkMerge [
           image_mode = "dark";
           source_color_index = 0;
         };
-        templates = lib.mapAttrs (_: t: {
-          input_path = "${cfg}/matugen/${t.input}";
-          output_path = t.output;
-        }) templates;
+        templates = {
+          qtct = {
+            input_path = "${cfg}/matugen/qtct-colors.conf";
+            output_path = "${cfg}/qt6ct/colors/matugen.conf";
+          };
+          sddm = {
+            input_path = "${cfg}/matugen/sddm-colors.conf";
+            output_path = "~/.cache/matugen/sddm-colors.conf";
+          };
+          kitty = {
+            input_path = "${cfg}/matugen/kitty.conf";
+            output_path = "${cfg}/kitty/matugen-colors.conf";
+          };
+          sway = {
+            input_path = "${cfg}/matugen/sway-colors.conf";
+            output_path = "${cfg}/sway/matugen-colors.conf";
+          };
+          waybar = {
+            input_path = "${cfg}/matugen/waybar.css";
+            output_path = "${cfg}/waybar/matugen.css";
+          };
+          swaync = {
+            input_path = "${cfg}/matugen/swaync.css";
+            output_path = "${cfg}/swaync/matugen.css";
+          };
+          wofi = {
+            input_path = "${cfg}/matugen/wofi.css";
+            output_path = "${cfg}/wofi/matugen.css";
+          };
+          btop = {
+            input_path = "${cfg}/matugen/btop-colors.theme";
+            output_path = "${cfg}/btop/themes/matugen.theme";
+          };
+          fish = {
+            input_path = "${cfg}/matugen/fish-colors.fish";
+            output_path = "${cfg}/fish/matugen-colors.fish";
+          };
+          gtk3 = {
+            input_path = "${cfg}/matugen/gtk-colors.css";
+            output_path = "${cfg}/gtk-3.0/matugen-colors.css";
+          };
+          gtk4 = {
+            input_path = "${cfg}/matugen/gtk-colors.css";
+            output_path = "${cfg}/gtk-4.0/matugen-colors.css";
+          };
+          yazi = {
+            input_path = "${cfg}/matugen/yazi.toml";
+            output_path = "${cfg}/yazi/theme.toml";
+          };
+        };
       };
   }
 
