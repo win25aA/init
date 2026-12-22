@@ -396,7 +396,7 @@ lib.mkMerge [
       c.colors.statusbar.caret.bg = "{{colors.tertiary.default.hex}}"
       c.colors.statusbar.caret.selection.bg = "{{colors.secondary.default.hex}}"
       c.colors.statusbar.url.fg = "{{colors.on_surface_variant.default.hex}}"
-      c.colors.statusbar.url.success.fg = "{{colors.primary.default.hex}}"
+      c.colors.statusbar.url.success.http.fg = "{{colors.primary.default.hex}}"
       c.colors.statusbar.url.warn.fg = "{{colors.secondary.default.hex}}"
       c.colors.statusbar.url.error.fg = "{{colors.error.default.hex}}"
       c.colors.statusbar.url.hover.fg = "{{colors.tertiary.default.hex}}"

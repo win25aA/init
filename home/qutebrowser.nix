@@ -32,17 +32,17 @@
         preferred_color_scheme = "dark";
         darkmode = {
           enabled = true;
-          brightness = { bg = 0.45; fg = 0.85; };
-          threshold = { bg = 55; text = 155; };
-          policy.images = 2; # smart
+          policy.images = "smart";
         };
       };
 
       # --- горячие клавиши: с Sway ($mod) не пересекаются ---
       bindings.commands = {
-        "J" = "tab-next";
-        "K" = "tab-prev";
-        "<Ctrl-Shift-t>" = "tab-restore";
+        normal = {
+          "J" = "tab-next";
+          "K" = "tab-prev";
+          "<Ctrl-Shift-t>" = "tab-restore";
+        };
       };
     };
 
