@@ -28,6 +28,9 @@
       tabs.last_close = "ignore";
       hints.chars = "asdfghjkl";
 
+      url.default_page = "https://www.google.com";
+      url.start_pages = [ "https://www.google.com" ];
+
       colors.webpage = {
         preferred_color_scheme = "dark";
         darkmode = {
