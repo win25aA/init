@@ -1,23 +1,17 @@
-# qutebrowser: палитра matugen, приватность, darkmode сайтов
 { pkgs, ... }:
 
 {
   programs.qutebrowser = {
     enable = true;
-
-    # Widevine (DRM) — Netflix, Prime Video и т.п. Тянет unfree-пакет
-    # widevine-cdm: если сборка ругнётся на unfree, разреши их в конфиге NixOS
     package = pkgs.qutebrowser.override { enableWideVine = true; };
 
     settings = {
-      # --- сессия ---
       auto_save = {
         session = true;
         interval = 15000;
       };
       confirm_quit = [ "downloads" ];
 
-      # --- приватность/реклама по минимуму ---
       content = {
         blocking = {
           enabled = true;
@@ -31,20 +25,9 @@
         headers.do_not_track = true;
       };
 
-      # --- поиск: Google по умолчанию, остальные через префиксы ---
-      url.searchengines = {
-        "DEFAULT" = "https://www.google.com/search?q={}";
-        "!yt" = "https://www.youtube.com/results?search_query={}";
-        "!r34" = "https://rule34.xxx/index.php?page=post&s=list&tags={}";
-      };
-
-      # --- вкладки: не закрывать браузер по случайному `d` ---
       tabs.last_close = "ignore";
-
-      # --- hints: выбор ссылок буквами с главного ряда ---
       hints.chars = "asdfghjkl";
 
-      # --- тёмный режим сайтов ---
       colors.webpage = {
         preferred_color_scheme = "dark";
         darkmode = {
@@ -54,18 +37,36 @@
       };
     };
 
-    # --- горячие клавиши: с Sway ($mod) не пересекаются ---
-    # keyBindings — отдельная опция HM, а не settings: qutebrowser не имеет
-    # настроек вида keyBindings.normal.<key>, только dict keyBindings.normal
     keyBindings.normal = {
       "J" = "tab-next";
       "K" = "tab-prev";
       "<Ctrl-Shift-t>" = "tab-restore";
     };
 
-    # Цвета — из шаблона matugen (home/matugen.nix). Применение:
-    #   matugen image <путь-к-обоям> && qutebrowser :config-source
     extraConfig = ''
+      c.url.searchengines = {
+          "DEFAULT": "https://www.google.com/search?q={}",
+          "!yt": "https://www.youtube.com/results?search_query={}",
+          "!r34": "https://rule34.xxx/index.php?page=post&s=list&tags={}",
+      }
+
+      # ЙЦУКЕН -> QWERTY: биндинги срабатывают на русской раскладке.
+      # Маппинг используется только для поиска биндинга; в полях ввода
+      # кириллица печатается как обычно.
+      c.bindings.key_mappings = {
+          "й": "q", "Й": "Q", "ц": "w", "Ц": "W", "у": "e", "У": "E",
+          "к": "r", "К": "R", "е": "t", "Е": "T", "н": "y", "Н": "Y",
+          "г": "u", "Г": "U", "ш": "i", "Ш": "I", "щ": "o", "Щ": "O",
+          "з": "p", "З": "P", "х": "[", "Х": "{", "ъ": "]", "Ъ": "}",
+          "ф": "a", "Ф": "A", "ы": "s", "Ы": "S", "в": "d", "В": "D",
+          "а": "f", "А": "F", "п": "g", "П": "G", "р": "h", "Р": "H",
+          "о": "j", "О": "J", "л": "k", "Л": "K", "д": "l", "Д": "L",
+          "ж": ";", "Ж": ":", "э": "'", "Э": "\"",
+          "я": "z", "Я": "Z", "ч": "x", "Ч": "X", "с": "c", "С": "C",
+          "м": "v", "М": "V", "и": "b", "И": "B", "т": "n", "Т": "N",
+          "ь": "m", "Ь": "M", "б": ",", "Б": "<", "ю": ".", "Ю": ">",
+      }
+
       config.source("matugen-colors.py")
     '';
   };
