@@ -19,6 +19,15 @@
     ];
   };
 
+  security.doas.enable = true;
+  security.doas.extraRules = [
+    {
+      groups = [ "wheel" ];
+      keepEnv = true;
+      persist = true;
+    }
+  ];
+
   # GVFS даёт файловым менеджерам интеграцию с корзиной, съёмными томами и удалёнными ресурсами.
   services.gvfs.enable = true;
 
