@@ -51,7 +51,7 @@ lib.mkMerge [
         export GBM_BACKEND=nvidia-drm
         export __GLX_VENDOR_LIBRARY_NAME=nvidia
         export NVD_BACKEND=direct
-      '' + ''
+
         export XDG_CURRENT_DESKTOP=sway
         export XDG_SESSION_DESKTOP=sway
         export XDG_SESSION_TYPE=wayland

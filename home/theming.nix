@@ -1,6 +1,15 @@
 # Оформление: GTK/Qt и курсор.
 { config, lib, pkgs, ... }:
 
+let
+  # Одинаковые настройки для qt5ct и qt6ct; палитру создаёт Matugen.
+  qtAppearance = {
+    color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/matugen.conf";
+    custom_palette = true;
+    icon_theme = "Papirus";
+    style = "Fusion";
+  };
+in
 lib.mkMerge [
   # GTK/Qt используют общую тему и палитру Matugen; qtctSettings задаёт схему для приложений Qt.
   {
@@ -23,18 +32,8 @@ lib.mkMerge [
       enable = true;
       platformTheme.name = "qtct";
 
-      qt5ctSettings.Appearance = {
-        color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/matugen.conf";
-        custom_palette = true;
-        icon_theme = "Papirus";
-        style = "Fusion";
-      };
-      qt6ctSettings.Appearance = {
-        color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/matugen.conf";
-        custom_palette = true;
-        icon_theme = "Papirus";
-        style = "Fusion";
-      };
+      qt5ctSettings.Appearance = qtAppearance;
+      qt6ctSettings.Appearance = qtAppearance;
     };
   }
 

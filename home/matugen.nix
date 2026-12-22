@@ -1,28 +1,46 @@
 # Matugen: цвета из обоев
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
+  cfg = config.xdg.configHome;
+
+  # Что из какого шаблона генерируется. input — файл в ~/.config/matugen/
+  # (содержимое шаблонов описано ниже), output — куда Matugen пишет готовые цвета.
+  templates = {
+    qtct    = { input = "qtct-colors.conf"; output = "${cfg}/qt6ct/colors/matugen.conf"; };
+    sddm    = { input = "sddm-colors.conf"; output = "~/.cache/matugen/sddm-colors.conf"; };
+    kitty   = { input = "kitty.conf"; output = "${cfg}/kitty/matugen-colors.conf"; };
+    sway    = { input = "sway-colors.conf"; output = "${cfg}/sway/matugen-colors.conf"; };
+    waybar  = { input = "waybar.css"; output = "${cfg}/waybar/matugen.css"; };
+    swaync  = { input = "swaync.css"; output = "${cfg}/swaync/matugen.css"; };
+    wofi    = { input = "wofi.css"; output = "${cfg}/wofi/matugen.css"; };
+    btop    = { input = "btop-colors.theme"; output = "${cfg}/btop/themes/matugen.theme"; };
+    fish    = { input = "fish-colors.fish"; output = "${cfg}/fish/matugen-colors.fish"; };
+    gtk3    = { input = "gtk-colors.css"; output = "${cfg}/gtk-3.0/matugen-colors.css"; };
+    gtk4    = { input = "gtk-colors.css"; output = "${cfg}/gtk-4.0/matugen-colors.css"; };
+    yazi    = { input = "yazi.toml"; output = "${cfg}/yazi/theme.toml"; };
+  };
+
   qtColors = "{{colors.on_background.default.hex}}, {{colors.surface.default.hex}}, #ffffff, #cacaca, #9f9f9f, #b8b8b8, {{colors.on_background.default.hex}}, #ffffff, {{colors.on_surface.default.hex}}, {{colors.background.default.hex}}, {{colors.background.default.hex}}, {{colors.shadow.default.hex}}, {{colors.primary_container.default.hex}}, {{colors.on_primary_container.default.hex}}, {{colors.secondary.default.hex}}, {{colors.primary.default.hex}}, {{colors.surface.default.hex}}, {{colors.scrim.default.hex}}, {{colors.surface.default.hex}}, {{colors.on_surface.default.hex}}, {{colors.secondary.default.hex}}";
 in
 lib.mkMerge [
-  # Общие настройки
+  # ~/.config/matugen/config.toml из таблицы выше
   {
-    # mkBefore: секция [config] всегда первой в файле
-    xdg.configFile."matugen/config.toml".text = lib.mkBefore ''
-      [config]
-      image_mode = "dark"
-      source_color_index = 0
-    '';
+    xdg.configFile."matugen/config.toml".source =
+      (pkgs.formats.toml { }).generate "matugen-config.toml" {
+        config = {
+          image_mode = "dark";
+          source_color_index = 0;
+        };
+        templates = lib.mapAttrs (_: t: {
+          input_path = "${cfg}/matugen/${t.input}";
+          output_path = t.output;
+        }) templates;
+      };
   }
 
   # Qt 5/6
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.qtct]
-      input_path = "${config.xdg.configHome}/matugen/qtct-colors.conf"
-      output_path = "${config.xdg.configHome}/qt6ct/colors/matugen.conf"
-    '';
-
     xdg.configFile."matugen/qtct-colors.conf".text = ''
       [ColorScheme]
       active_colors=${qtColors}
@@ -33,12 +51,6 @@ lib.mkMerge [
 
   # SDDM
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.sddm]
-      input_path = "${config.xdg.configHome}/matugen/sddm-colors.conf"
-      output_path = "~/.cache/matugen/sddm-colors.conf"
-    '';
-
     xdg.configFile."matugen/sddm-colors.conf".text = ''
       [General]
       HeaderTextColor="{{colors.primary.default.hex}}"
@@ -76,12 +88,6 @@ lib.mkMerge [
 
   # kitty
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.kitty]
-      input_path = "/home/winarowk/.config/matugen/kitty.conf"
-      output_path = "~/.config/kitty/matugen-colors.conf"
-    '';
-
     xdg.configFile."matugen/kitty.conf".text = ''
       background            {{colors.background.default.hex}}
       foreground            {{colors.on_surface.default.hex}}
@@ -111,24 +117,6 @@ lib.mkMerge [
   }
 
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.sway]
-      input_path = "${config.xdg.configHome}/matugen/sway-colors.conf"
-      output_path = "~/.config/sway/matugen-colors.conf"
-
-      [templates.waybar]
-      input_path = "${config.xdg.configHome}/matugen/waybar.css"
-      output_path = "~/.config/waybar/matugen.css"
-
-      [templates.swaync]
-      input_path = "${config.xdg.configHome}/matugen/swaync.css"
-      output_path = "~/.config/swaync/matugen.css"
-
-      [templates.wofi]
-      input_path = "${config.xdg.configHome}/matugen/wofi.css"
-      output_path = "~/.config/wofi/matugen.css"
-    '';
-
     xdg.configFile."matugen/sway-colors.conf".text = ''
       set $matugen_background {{colors.background.default.hex}}
       set $matugen_surface {{colors.surface.default.hex}}
@@ -183,12 +171,6 @@ lib.mkMerge [
 
   # btop
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.btop]
-      input_path = "~/.config/matugen/btop-colors.theme"
-      output_path = "~/.config/btop/themes/matugen.theme"
-    '';
-
     xdg.configFile."matugen/btop-colors.theme".text = ''
       theme[main_bg]="{{colors.surface.default.hex}}"
       theme[main_fg]="{{colors.on_surface.default.hex}}"
@@ -237,12 +219,6 @@ lib.mkMerge [
 
   # fish
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.fish]
-      input_path = "~/.config/matugen/fish-colors.fish"
-      output_path = "~/.config/fish/matugen-colors.fish"
-    '';
-
     xdg.configFile."matugen/fish-colors.fish".text = ''
       set -U fish_color_normal {{colors.on_surface.default.hex_stripped}}
       set -U fish_color_command {{colors.tertiary.default.hex_stripped}}
@@ -259,16 +235,6 @@ lib.mkMerge [
 
   # GTK 3 и GTK 4
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.gtk3]
-      input_path = "~/.config/matugen/gtk-colors.css"
-      output_path = "~/.config/gtk-3.0/matugen-colors.css"
-
-      [templates.gtk4]
-      input_path = "~/.config/matugen/gtk-colors.css"
-      output_path = "~/.config/gtk-4.0/matugen-colors.css"
-    '';
-
     xdg.configFile."matugen/gtk-colors.css".text = ''
       @define-color accent_color {{colors.primary.default.hex}};
       @define-color accent_bg_color {{colors.primary.default.hex}};
@@ -321,12 +287,6 @@ lib.mkMerge [
 
   # Yazi: 
   {
-    xdg.configFile."matugen/config.toml".text = ''
-      [templates.yazi]
-      input_path = "${config.xdg.configHome}/matugen/yazi.toml"
-      output_path = "${config.xdg.configHome}/yazi/theme.toml"
-    '';
-
     xdg.configFile."matugen/yazi.toml".text = ''
       [app]
       overall = { bg = "{{colors.background.default.hex}}" }

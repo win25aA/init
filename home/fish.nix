@@ -65,15 +65,15 @@ lib.mkMerge [
         };
       };
 
-      # Starship инициализируется только для интерактивных Fish-сессий.
-      interactiveShellInit = ''
-        starship init fish | source
-      '';
-
       shellInit = ''
         test -f ~/.config/fish/matugen-colors.fish; and source ~/.config/fish/matugen-colors.fish
       '';
     };
+  }
+
+  # Модуль сам ставит Starship и подключает его к Fish.
+  {
+    programs.starship.enable = true;
   }
 
   {
