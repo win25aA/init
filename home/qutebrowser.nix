@@ -35,14 +35,15 @@
           policy.images = "smart";
         };
       };
+    };
 
-      # --- горячие клавиши: с Sway ($mod) не пересекаются ---
-      # (bindings.commands — dict-настройка, в HM для неё есть keyBindings)
-      keyBindings.normal = {
-        "J" = "tab-next";
-        "K" = "tab-prev";
-        "<Ctrl-Shift-t>" = "tab-restore";
-      };
+    # --- горячие клавиши: с Sway ($mod) не пересекаются ---
+    # keyBindings — отдельная опция HM, а не settings: qutebrowser не имеет
+    # настроек вида keyBindings.normal.<key>, только dict keyBindings.normal
+    keyBindings.normal = {
+      "J" = "tab-next";
+      "K" = "tab-prev";
+      "<Ctrl-Shift-t>" = "tab-restore";
     };
 
     # Цвета — из шаблона matugen (home/matugen.nix). Применение:
