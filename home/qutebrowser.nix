@@ -1,9 +1,13 @@
 # qutebrowser: палитра matugen, приватность, darkmode сайтов
-{ ... }:
+{ pkgs, ... }:
 
 {
   programs.qutebrowser = {
     enable = true;
+
+    # Widevine (DRM) — Netflix, Prime Video и т.п. Тянет unfree-пакет
+    # widevine-cdm: если сборка ругнётся на unfree, разреши их в конфиге NixOS
+    package = pkgs.qutebrowser.override { enableWideVine = true; };
 
     settings = {
       # --- сессия ---
@@ -26,6 +30,19 @@
         cookies.accept = "no-3rdparty";
         headers.do_not_track = true;
       };
+
+      # --- поиск: Google по умолчанию, остальные через префиксы ---
+      url.searchengines = {
+        "DEFAULT" = "https://www.google.com/search?q={}";
+        "!yt" = "https://www.youtube.com/results?search_query={}";
+        "!r34" = "https://rule34.xxx/index.php?page=post&s=list&tags={}";
+      };
+
+      # --- вкладки: не закрывать браузер по случайному `d` ---
+      tabs.last_close = "ignore";
+
+      # --- hints: выбор ссылок буквами с главного ряда ---
+      hints.chars = "asdfghjkl";
 
       # --- тёмный режим сайтов ---
       colors.webpage = {
