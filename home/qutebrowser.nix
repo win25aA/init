@@ -24,7 +24,8 @@
             "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt"
             "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/annoyances.txt"
             "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt"
-            "https://easylist.to/easylist/russia.txt"
+            "https://easylist-downloads.adblockplus.org/advblock.txt"
+            "https://filters.adtidy.org/extension/ublock/filters/2.txt"
           ];
         };
         cookies.accept = "no-3rdparty";
@@ -39,6 +40,8 @@
 
       colors.webpage.preferred_color_scheme = "dark";
     };
+
+    settings.content.user_stylesheets = [ "soundcloud.css" ];
 
     keyBindings.normal = {
       "J" = "tab-next";
@@ -74,4 +77,13 @@
       config.source("matugen-colors.py")
     '';
   };
+
+  xdg.configFile."qutebrowser/soundcloud.css".text = ''
+    .sound__cover .sc-button-play,
+    .sound .playButton {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+  '';
 }
