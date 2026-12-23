@@ -1,10 +1,9 @@
-# Горячие клавиши SwayFX.
+
 { pkgs, ... }:
 
 let
-  mod = "Mod4"; # Super / Windows
+  mod = "Mod4"; 
 
-  # screenshot output — текущий монитор, screenshot area — выделенная область.
   screenshot = pkgs.writeShellApplication {
     name = "screenshot";
     runtimeInputs = [ pkgs.coreutils pkgs.sway-contrib.grimshot pkgs.wayfreeze ];
@@ -24,9 +23,9 @@ let
   };
 in
 {
-  # --to-code привязывает бинд к физической клавише, поэтому работает и в русской раскладке.
+
   wayland.windowManager.sway.config.keybindings = {
-    # Рабочие столы: Super+цифра — перейти (0 — это стол 10).
+
     "${mod}+1" = "workspace number 1";
     "${mod}+2" = "workspace number 2";
     "${mod}+3" = "workspace number 3";
@@ -38,7 +37,6 @@ in
     "${mod}+9" = "workspace number 9";
     "${mod}+0" = "workspace number 10";
 
-    # Super+Ctrl+цифра — перенести окно на стол и перейти следом.
     "${mod}+Ctrl+1" = "move container to workspace number 1; workspace number 1";
     "${mod}+Ctrl+2" = "move container to workspace number 2; workspace number 2";
     "${mod}+Ctrl+3" = "move container to workspace number 3; workspace number 3";
@@ -67,7 +65,6 @@ in
     "${mod}+space" = "exec wofi --show drun";
     "--to-code ${mod}+z" = "exec ${pkgs.swaynotificationcenter}/bin/swaync-client -t -sw";
 
-    # Скриншоты: в ~/Pictures и в буфер обмена.
     "--to-code ${mod}+Shift+s" = "exec ${screenshot}/bin/screenshot output";
     "--to-code ${mod}+Ctrl+s" = "exec ${screenshot}/bin/screenshot area";
 
@@ -81,7 +78,6 @@ in
     "--to-code ${mod}+t" = "exec AyuGram";
     "--to-code ${mod}+s" = "exec steam";
 
-    # Показать/скрыть окна из scratchpad.
     "--to-code ${mod}+d" = ''[app_id="^([Vv]esktop)$"] scratchpad show; [class="^([Vv]esktop)$"] scratchpad show'';
     "--to-code ${mod}+c" = ''[app_id="^([Ss]potify)$"] scratchpad show; [class="^([Ss]potify)$"] scratchpad show'';
   };

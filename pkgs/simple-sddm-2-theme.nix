@@ -1,4 +1,4 @@
-# Тема SDDM из папки simple-sddm-2 в корне репозитория.
+
 { runCommand }:
 
 runCommand "simple-sddm-2-theme" { } ''

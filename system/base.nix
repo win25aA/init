@@ -1,16 +1,14 @@
-# Основа системы: Nix, пакеты, загрузка, язык, пользователь, безопасность.
+
 { lib, pkgs, inputs, ... }:
 
-# Каждый блок ниже отвечает за отдельную область; mkMerge объединяет настройки модулей.
 lib.mkMerge [
-  # Nix
+
+  #nix: flakes, garbage collection
   {
     nixpkgs.config.allowUnfree = true;
 
-    # Flakes и новая команда nix необходимы для сборки конфигурации из flake.nix.
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-    # Автоматически удалять поколения store старше двух недель и оптимизировать хранилище.
     nix.gc = {
       automatic = true;
       dates = "weekly";
@@ -19,7 +17,6 @@ lib.mkMerge [
     nix.settings.auto-optimise-store = true;
   }
 
-  # Оверлеи
   {
     nixpkgs.overlays = [
       inputs.spotx-nix.overlays.default
@@ -27,7 +24,7 @@ lib.mkMerge [
     ];
   }
 
-  # Загрузчик
+  #grub 
   {
     boot.loader.grub = {
       enable = true;
@@ -39,11 +36,11 @@ lib.mkMerge [
     };
 
     networking.hostName = "winarowk";
-    # Версия совместимости параметров; обычно остаётся на уровне первоначальной установки.
+
     system.stateVersion = "26.05";
   }
 
-  # Локализация
+  #локаль
   {
     time.timeZone = "Europe/Moscow";
 
@@ -66,38 +63,36 @@ lib.mkMerge [
     };
   }
 
-  # Пользователи системы.
   {
     users.users."winarowk" = {
       isNormalUser = true;
       description = "winarowk";
-      # wheel — администрирование через sudo; остальные группы дают доступ к сети,
-      # Android Debug Bridge и libvirt без отдельной настройки прав.
+
       extraGroups = [ "networkmanager" "wheel" "adbusers" "libvirtd" ];
     };
   }
 
-  # Home Manager
   {
     home-manager = {
-      # Home Manager использует общий nixpkgs и размещает пользовательские пакеты в профиле.
+
       useGlobalPkgs = true;
       useUserPackages = true;
       extraSpecialArgs = { inherit inputs; };
-      # Существующие файлы при конфликте сохраняются с этим суффиксом.
+
+      # старые конфиги не затираются, а переименовываются
       backupFileExtension = "hm-backup";
 
       users.winarowk = import ../home;
     };
   }
 
-  # polkit.
+  #polkit
   {
     security.polkit.enable = true;
     security.polkit.enablePkexecWrapper = true;
 
     systemd.user.services.polkit-gnome-authentication-agent = {
-      # Агент появляется вместе с графической сессией и показывает запросы авторизации.
+
       description = "Polkit authentication agent";
       wantedBy = [ "graphical-session.target" ];
       after = [ "graphical-session.target" ];
@@ -109,7 +104,6 @@ lib.mkMerge [
     };
   }
 
-  # nix-ld помогает запускать сторонние динамические бинарники; Flatpak добавляет поддержку Flatpak-приложений.
   {
     programs.nix-ld.enable = true;
     services.flatpak.enable = true;

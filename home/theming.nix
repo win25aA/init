@@ -1,8 +1,8 @@
-# Оформление: GTK/Qt и курсор.
+
 { config, lib, pkgs, ... }:
 
 let
-  # Одинаковые настройки для qt5ct и qt6ct; палитру создаёт Matugen.
+
   qtAppearance = {
     color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/matugen.conf";
     custom_palette = true;
@@ -11,8 +11,9 @@ let
   };
 in
 lib.mkMerge [
-  # GTK/Qt используют общую тему и палитру Matugen; qtctSettings задаёт схему для приложений Qt.
+
   {
+    #adw-gtk3
     gtk = {
       enable = true;
       theme = {
@@ -37,7 +38,6 @@ lib.mkMerge [
     };
   }
 
-  # Одна тема курсора подключена для GTK, X11 и Sway, чтобы вид не зависел от toolkit приложения.
   {
     home.pointerCursor = {
       enable = true;

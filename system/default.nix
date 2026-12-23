@@ -1,13 +1,13 @@
-# Модули NixOS
+
 { ... }:
 
 {
   imports = [
-    ./hardware-configuration.nix # Железо и корневой раздел этого ПК
-    ./base.nix # Nix, загрузчик, язык, пользователь, безопасность
-    ./hardware.nix # Видеокарта, звук, Bluetooth, диски, печать, телефоны
-    ./network.nix # Интернет, DNS, zapret, VPN
-    ./desktop.nix # Экран входа, SwayFX, шрифты, темы
-    ./programs.nix # Все программы: с переключателями и обычным списком
+    ./hardware-configuration.nix 
+    ./base.nix 
+    ./hardware.nix 
+    ./network.nix 
+    ./desktop.nix 
+    ./programs.nix 
   ];
 }

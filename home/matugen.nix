@@ -1,16 +1,16 @@
-# Matugen: цвета из обоев
+
 { config, lib, pkgs, ... }:
 
 let
   cfg = config.xdg.configHome;
 
-  # Общая строка активной/неактивной/выключенной палитры Qt; палитру создаёт Matugen.
   qtColors = "{{colors.on_background.default.hex}}, {{colors.surface.default.hex}}, #ffffff, #cacaca, #9f9f9f, #b8b8b8, {{colors.on_background.default.hex}}, #ffffff, {{colors.on_surface.default.hex}}, {{colors.background.default.hex}}, {{colors.background.default.hex}}, {{colors.shadow.default.hex}}, {{colors.primary_container.default.hex}}, {{colors.on_primary_container.default.hex}}, {{colors.secondary.default.hex}}, {{colors.primary.default.hex}}, {{colors.surface.default.hex}}, {{colors.scrim.default.hex}}, {{colors.surface.default.hex}}, {{colors.on_surface.default.hex}}, {{colors.secondary.default.hex}}";
 in
 lib.mkMerge [
-  # ~/.config/matugen/config.toml: для каждого шаблона — откуда читать и куда писать цвета.
+
   {
-    xdg.configFile."matugen/config.toml".source =
+  #центральный файл: шаблоны matugen -> куда рендерятся цвета с обоев.
+  xdg.configFile."matugen/config.toml".source =
       (pkgs.formats.toml { }).generate "matugen-config.toml" {
         config = {
           image_mode = "dark";
@@ -73,8 +73,8 @@ lib.mkMerge [
       };
   }
 
-  # Qt 5/6
   {
+    #палитра для qt5ct/qt6ct
     xdg.configFile."matugen/qtct-colors.conf".text = ''
       [ColorScheme]
       active_colors=${qtColors}
@@ -83,7 +83,6 @@ lib.mkMerge [
     '';
   }
 
-  # SDDM
   {
     xdg.configFile."matugen/sddm-colors.conf".text = ''
       [General]
@@ -120,7 +119,6 @@ lib.mkMerge [
     '';
   }
 
-  # kitty
   {
     xdg.configFile."matugen/kitty.conf".text = ''
       background            {{colors.background.default.hex}}
@@ -203,7 +201,6 @@ lib.mkMerge [
     '';
   }
 
-  # btop
   {
     xdg.configFile."matugen/btop-colors.theme".text = ''
       theme[main_bg]="{{colors.surface.default.hex}}"
@@ -251,7 +248,6 @@ lib.mkMerge [
     '';
   }
 
-  # fish
   {
     xdg.configFile."matugen/fish-colors.fish".text = ''
       set -U fish_color_normal {{colors.on_surface.default.hex_stripped}}
@@ -267,8 +263,8 @@ lib.mkMerge [
     '';
   }
 
-  # GTK 3 и GTK 4
   {
+    #тема gtk3 и gtk4 из одного файла
     xdg.configFile."matugen/gtk-colors.css".text = ''
       @define-color accent_color {{colors.primary.default.hex}};
       @define-color accent_bg_color {{colors.primary.default.hex}};
@@ -319,7 +315,6 @@ lib.mkMerge [
     '';
   }
 
-  # Yazi: 
   {
     xdg.configFile."matugen/yazi.toml".text = ''
       [app]
@@ -381,7 +376,6 @@ lib.mkMerge [
     '';
   }
 
-  # qutebrowser: статусбар, вкладки, подсказки, рамки, комплишн
   {
     xdg.configFile."matugen/qutebrowser-colors.py".text = ''
       # Перегенерируется matugen'ом; подключается через config.source() в config.py.

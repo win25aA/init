@@ -1,10 +1,10 @@
-# Рабочий стол (системная часть): экран входа, сессии, порталы, шрифты, темы.
+
 { lib, pkgs, ... }:
 
 lib.mkMerge [
-  # SDDM
+
   {
-    # Qt-компоненты, которые использует локальная тема SDDM (виртуальная клавиатура, SVG и медиа).
+    #sddm
     services.displayManager.sddm = {
       enable = true;
       wayland.enable = true;
@@ -27,7 +27,6 @@ lib.mkMerge [
     ];
   }
 
-  # Wayland
   {
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
@@ -37,14 +36,13 @@ lib.mkMerge [
     ];
   }
 
-  # SwayFX: настройки в home/sway/
   {
     programs.sway = {
       enable = true;
       package = pkgs.swayfx;
       wrapperFeatures.gtk = true;
       extraOptions = [ "--unsupported-gpu" ];
-      # Переменные для NVIDIA под wlroots/Sway и идентификаторы текущей Wayland-сессии.
+
       extraSessionCommands = ''
         export WLR_NO_HARDWARE_CURSORS=1
         export LIBVA_DRIVER_NAME=nvidia
@@ -59,9 +57,7 @@ lib.mkMerge [
     };
   }
 
-  # XDG-порталы
   {
-    # GTK обслуживает общие диалоги, а wlr — захват экрана и скриншоты в Sway.
     xdg.portal = {
       enable = true;
       extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
@@ -85,8 +81,8 @@ lib.mkMerge [
     };
   }
 
-  # Шрифты.
   {
+    #шрифты
     fonts.enableDefaultPackages = false;
 
     fonts.fontconfig.defaultFonts = {
@@ -109,7 +105,6 @@ lib.mkMerge [
     ];
   }
 
-  # Темы: пользовательские настройки в home/theming.nix
   {
     programs.dconf.enable = true;
 

@@ -1,13 +1,14 @@
-# Терминал: kitty, fastfetch, btop.
+
 { config, lib, pkgs, inputs, ... }:
 
 lib.mkMerge [
-  # kitty
+
   {
+    #kitty
     programs.kitty = {
       enable = true;
       extraConfig = ''
-        # Цвета создаются Matugen при смене обоев; include подключает сгенерированную палитру.
+
         include matugen-colors.conf
 
         font_family      FreeMono
@@ -36,7 +37,7 @@ lib.mkMerge [
 
         tab_bar_style hidden
 
-        # BEGIN/END_KITTY_THEME — маркеры, используемые для отдельной темы Kitty.
+        # BEGIN/END_KITTY_THEME 
         # BEGIN_KITTY_THEME
         include current-theme.conf
         # END_KITTY_THEME
@@ -44,8 +45,8 @@ lib.mkMerge [
     };
   }
 
-  # fastfetch без локального SVG-логотипа; отображаются системные сведения и настраиваемые цвета.
   {
+    #fastfetch
     programs.fastfetch = {
       enable = true;
       settings = {
@@ -72,8 +73,8 @@ lib.mkMerge [
     };
   }
 
-  # btop с поддержкой NVIDIA и темой, которую генерирует Matugen.
   {
+    #btop
     programs.btop = {
       enable = true;
       package = pkgs.btop.override { cudaSupport = true; };
@@ -88,12 +89,10 @@ lib.mkMerge [
         vim_keys = false;
         disable_mouse = false;
 
-
         shown_boxes = "cpu mem net proc gpu0";
         disable_presets = "off";
         presets = "cpu:1:default,proc:0:default cpu:0:default,mem:0:default,net:0:default cpu:0:block,net:0:tty";
         update_ms = 1000;
-
 
         graph_symbol = "braille";
         graph_symbol_cpu = "default";
@@ -102,7 +101,6 @@ lib.mkMerge [
         graph_symbol_net = "default";
         graph_symbol_proc = "default";
 
-        # Настройки ниже управляют отображением процессов, CPU, памяти, дисков, сети и GPU.
         proc_sorting = "memory";
         proc_reversed = false;
         proc_tree = false;
@@ -117,7 +115,6 @@ lib.mkMerge [
         proc_follow_detailed = true;
         proc_aggregate = false;
         keep_dead_proc_usage = false;
-
 
         cpu_graph_upper = "Auto";
         cpu_graph_lower = "Auto";
@@ -134,7 +131,6 @@ lib.mkMerge [
         show_cpu_freq = true;
         freq_mode = "first";
         custom_cpu_name = "";
-
 
         mem_graphs = true;
         mem_below_net = false;
@@ -153,7 +149,6 @@ lib.mkMerge [
         disks_filter = "";
         base_10_sizes = false;
 
-
         swap_upload_download = false;
         net_download = 100;
         net_upload = 100;
@@ -162,11 +157,9 @@ lib.mkMerge [
         net_iface = "";
         base_10_bitrate = "Auto";
 
-
         show_battery = true;
         selected_battery = "Auto";
         show_battery_watts = true;
-
 
         show_gpu_info = "Auto";
         nvml_measure_pcie_speeds = true;
@@ -179,7 +172,6 @@ lib.mkMerge [
         custom_gpu_name3 = "";
         custom_gpu_name4 = "";
         custom_gpu_name5 = "";
-
 
         clock_format = "%X";
         background_update = true;

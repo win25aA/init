@@ -1,4 +1,4 @@
-# Spotify (SpotX), который в X11 сам переключается на ozone-platform=x11.
+
 { symlinkJoin, makeWrapper, spotify-spotx }:
 
 symlinkJoin {

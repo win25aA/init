@@ -1,4 +1,4 @@
-# Основные настройки SwayFX: мониторы, оформление окон и автозапуск.
+
 { pkgs, ... }:
 
 {
@@ -17,7 +17,6 @@
         xkb_options = "grp:alt_shift_toggle";
       };
 
-      # Физические выходы, режимы и фиксированные обои; имена совпадают с swaymsg -t get_outputs.
       output = {
         "DVI-D-1" = {
           mode = "1440x900@74.98Hz";
@@ -32,7 +31,7 @@
           bg = "/etc/nixos/wallpapers/wallpapers.jpg fill";
         };
       };
-      # Рабочие столы 1–5 закреплены за основным экраном, 6–10 — за вторым.
+
       workspaceOutputAssign = [
         { workspace = "1"; output = "DVI-D-1"; }
         { workspace = "2"; output = "DVI-D-1"; }
@@ -46,7 +45,6 @@
         { workspace = "10"; output = "HDMI-A-1"; }
       ];
 
-      # Внешний вид
       gaps = {
         inner = 5;
         outer = 10;
@@ -61,8 +59,6 @@
         titlebar = false;
       };
 
-      # Проброс окружения сессии в D-Bus нужен для корректной активации desktop-приложений.
-      # Остальные команды автоматически запускаются при входе в Sway.
       startup = [
         {
           command = "${pkgs.dbus}/bin/dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE";
@@ -86,8 +82,6 @@
       blur disable
       shadows disable
 
-      # Складываем Vesktop и Spotify в scratchpad, чтобы они не мешали при входе.
-      # Учтены и Wayland app_id, и XWayland class.
       for_window [app_id="^([Vv]esktop)$"] move scratchpad
       for_window [class="^([Vv]esktop)$"] move scratchpad
       for_window [app_id="^([Ss]potify)$"] move scratchpad

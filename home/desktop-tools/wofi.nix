@@ -1,7 +1,8 @@
-# Минималистичный лаунчер Wofi для Sway, цвета подставляет Matugen.
+
 { ... }:
 
 {
+  #цвета подставляет matugen через импорт в style.css
   xdg.configFile."wofi/config".text = ''
     show=drun
     location=center

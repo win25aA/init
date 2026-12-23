@@ -1,8 +1,7 @@
-# Программы системы. Поиск: `nf название`.
+
 { pkgs, ... }:
 
 {
-  # Программы с отдельными настройками (вместо простого добавления в systemPackages).
   programs.firefox.enable = true;
   programs.yazi.enable = true;
 
@@ -28,9 +27,9 @@
     }
   ];
 
-  # GVFS даёт файловым менеджерам интеграцию с корзиной, съёмными томами и удалёнными ресурсами.
   services.gvfs.enable = true;
 
+  #virt-manager + swtpm для uefi-гостей
   programs.virt-manager.enable = true;
   virtualisation.libvirtd = {
     enable = true;
@@ -38,7 +37,6 @@
   };
   virtualisation.spiceUSBRedirection.enable = true;
 
-  # Остальные приложения, утилиты и инструменты
   environment.systemPackages = with pkgs; [
     qbittorrent
     vesktop
@@ -76,7 +74,6 @@
     thunar
     tumbler
     ffmpegthumbnailer
-    # Обёртка включает qt6ct для PeaZip, чтобы он использовал настроенную Qt-тему.
     (symlinkJoin {
       name = "peazip-themed"; paths = [ peazip ];
       nativeBuildInputs = [ makeWrapper ];
