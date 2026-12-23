@@ -19,6 +19,12 @@
           adblock.lists = [
             "https://easylist.to/easylist/easylist.txt"
             "https://easylist.to/easylist/easyprivacy.txt"
+            "https://filters.adtidy.org/extension/ublock/filters/1.txt"
+            "https://filters.adtidy.org/extension/ublock/filters/15.txt"
+            "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt"
+            "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/annoyances.txt"
+            "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt"
+            "https://easylist.to/easylist/russia.txt"
           ];
         };
         cookies.accept = "no-3rdparty";
@@ -31,19 +37,14 @@
       url.default_page = "https://www.google.com";
       url.start_pages = [ "https://www.google.com" ];
 
-      colors.webpage = {
-        preferred_color_scheme = "dark";
-        darkmode = {
-          enabled = true;
-          policy.images = "smart";
-        };
-      };
+      colors.webpage.preferred_color_scheme = "dark";
     };
 
     keyBindings.normal = {
       "J" = "tab-next";
       "K" = "tab-prev";
       "<Ctrl-Shift-t>" = "tab-restore";
+      "<Ctrl-m>" = "tab-mute";
     };
 
     extraConfig = ''
