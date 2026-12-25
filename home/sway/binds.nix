@@ -74,7 +74,7 @@ in
 
     "--to-code ${mod}+a" = "exec kitty";
     "--to-code ${mod}+e" = "exec thunar";
-    "--to-code ${mod}+w" = "exec qutebrowser";
+    "--to-code ${mod}+w" = "exec firefox";
     "--to-code ${mod}+t" = "exec AyuGram";
     "--to-code ${mod}+s" = "exec steam";
 
