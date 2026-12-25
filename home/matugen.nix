@@ -69,6 +69,10 @@ lib.mkMerge [
             input_path = "${cfg}/matugen/qutebrowser-colors.py";
             output_path = "${cfg}/qutebrowser/matugen-colors.py";
           };
+          qute-start = {
+            input_path = "${cfg}/matugen/qute-start.html";
+            output_path = "${cfg}/qutebrowser/start.html";
+          };
         };
       };
   }
@@ -443,4 +447,3 @@ lib.mkMerge [
     '';
   }
 ]
-

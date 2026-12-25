@@ -35,12 +35,20 @@
       tabs.last_close = "ignore";
       hints.chars = "asdfghjkl";
 
-      url.default_page = "https://www.google.com";
-      url.start_pages = [ "https://www.google.com" ];
+      url.default_page = "file:///home/winarowk/.config/qutebrowser/start.html";
+      url.start_pages = [ "file:///home/winarowk/.config/qutebrowser/start.html" ];
 
       colors.webpage.preferred_color_scheme = "dark";
+
+      # --- интерфейс ---
+      tabs.show = "multiple";
+      tabs.select_on_remove = "last-used";
+      scrolling.bar = "never";
+      window.title_format = "{perc}{current_title} — qutebrowser";
+      hints.radius = 0;
     };
 
+    # поиск по sf/sF (по умолчанию там duckduckgo)
     settings.content.user_stylesheets = [ "soundcloud.css" ];
 
     keyBindings.normal = {
@@ -48,9 +56,21 @@
       "K" = "tab-prev";
       "<Ctrl-Shift-t>" = "tab-restore";
       "<Ctrl-m>" = "tab-mute";
+      "<Ctrl-j>" = "tab-move +";
+      "<Ctrl-k>" = "tab-move -";
+      "<Ctrl-Shift-d>" = "tab-close";
+      ";M" = "hint links spawn mpv --no-terminal {url}";
+      ";y" = "hint links yank";
+      "yo" = "yank inline";
+      "s" = "jseval -q var e = document.getElementById('search'); if (e) { e.style.display = 'inline-block'; e.focus(); }";
+      "gC" = "open https://github.com";
+      "gM" = "open https://mail.google.com";
+      "gY" = "open https://youtube.com";
     };
 
     extraConfig = ''
+      c.statusbar.padding = {"top": 4, "bottom": 4, "left": 8, "right": 8}
+
       c.url.searchengines = {
           "DEFAULT": "https://www.google.com/search?q={}",
           "!yt": "https://www.youtube.com/results?search_query={}",
@@ -69,6 +89,12 @@
           "я": "z", "Я": "Z", "ч": "x", "Ч": "X", "с": "c", "С": "C",
           "м": "v", "М": "V", "и": "b", "И": "B", "т": "n", "Т": "N",
           "ь": "m", "Ь": "M", "б": ",", "Б": "<", "ю": ".", "Ю": ">",
+      }
+
+      # поиск по sf/sF (по умолчанию там duckduckgo)
+      c.url.searchengines = {
+          "DEFAULT": "https://www.google.com/search?q={}",
+          "g": "https://www.google.com/search?q={}",
       }
 
       config.source("matugen-colors.py")
