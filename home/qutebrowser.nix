@@ -53,6 +53,10 @@
       "<Alt-e>" = "tab-next";
       "<Alt-a>" = "back";
       "<Alt-d>" = "forward";
+      "<Alt-w>" = "scroll-page-up";
+      "<Alt-s>" = "scroll-page-down";
+      "<Alt-Shift-w>" = "scroll-to-perc 0";
+      "<Alt-Shift-s>" = "scroll-to-perc 100";
       "<Ctrl-Shift-t>" = "tab-restore";
       "<Ctrl-m>" = "tab-mute";
       "<Ctrl-j>" = "tab-move +";
