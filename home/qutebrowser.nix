@@ -48,9 +48,6 @@
       hints.radius = 0;
     };
 
-    # поиск по sf/sF (по умолчанию там duckduckgo)
-    settings.content.user_stylesheets = [ "soundcloud.css" ];
-
     keyBindings.normal = {
       "J" = "tab-next";
       "K" = "tab-prev";
@@ -91,22 +88,7 @@
           "ь": "m", "Ь": "M", "б": ",", "Б": "<", "ю": ".", "Ю": ">",
       }
 
-      # поиск по sf/sF (по умолчанию там duckduckgo)
-      c.url.searchengines = {
-          "DEFAULT": "https://www.google.com/search?q={}",
-          "g": "https://www.google.com/search?q={}",
-      }
-
       config.source("matugen-colors.py")
     '';
   };
-
-  xdg.configFile."qutebrowser/soundcloud.css".text = ''
-    .sound__cover .sc-button-play,
-    .sound .playButton {
-        opacity: 1 !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-    }
-  '';
 }

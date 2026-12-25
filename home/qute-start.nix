@@ -140,7 +140,7 @@ in
             if (e.key === 'Escape') {
               closeSearch();
             } else if (e.key === 'Enter' && input.value.trim()) {
-              location.href = 'https://duckduckgo.com/?q=' + encodeURIComponent(input.value.trim());
+              location.href = 'https://www.google.com/search?q=' + encodeURIComponent(input.value.trim());
             }
           });
           document.addEventListener('keydown', (e) => {
