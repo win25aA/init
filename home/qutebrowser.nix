@@ -32,7 +32,7 @@
         headers.do_not_track = true;
       };
 
-      tabs.last_close = "ignore";
+      tabs.last_close = "default-page";
       hints.chars = "asdfghjkl";
 
       url.default_page = "file:///home/winarowk/.config/qutebrowser/start.html";
@@ -49,8 +49,10 @@
     };
 
     keyBindings.normal = {
-      "J" = "tab-next";
-      "K" = "tab-prev";
+      "<Alt-q>" = "tab-prev";
+      "<Alt-e>" = "tab-next";
+      "<Alt-a>" = "back";
+      "<Alt-d>" = "forward";
       "<Ctrl-Shift-t>" = "tab-restore";
       "<Ctrl-m>" = "tab-mute";
       "<Ctrl-j>" = "tab-move +";
