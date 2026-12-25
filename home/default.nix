@@ -9,8 +9,6 @@
     ./fish-commands.nix
     ./theming.nix 
     ./matugen.nix 
-    ./qutebrowser.nix
-    ./qute-start.nix
   ];
 
   home.stateVersion = "26.11";
