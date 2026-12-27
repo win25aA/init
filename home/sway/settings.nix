@@ -22,13 +22,13 @@
           mode = "1440x900@74.98Hz";
           position = "1024 0";
           scale = "1";
-          bg = "/etc/nixos/wallpapers/wallpapers.jpg fill";
+          bg = "/etc/nixos/wallpapers/wallpapers-2.jpg fill";
         };
         "HDMI-A-1" = {
           mode = "1024x768@70.07Hz";
           position = "0 355";
           scale = "1";
-          bg = "/etc/nixos/wallpapers/wallpapers.jpg fill";
+          bg = "/etc/nixos/wallpapers/wallpapers-2.jpg fill";
         };
       };
 

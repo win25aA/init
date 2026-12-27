@@ -23,7 +23,7 @@ lib.mkMerge [
 
     systemd.tmpfiles.rules = [
       "d /var/lib/sddm-wallpaper 0755 winarowk users - -"
-      "L+ /var/lib/sddm-wallpaper/wallpaper - - - - /etc/nixos/wallpapers/wallpapers.jpg"
+      "L+ /var/lib/sddm-wallpaper/wallpaper - - - - /etc/nixos/wallpapers/wallpapers-2.jpg"
     ];
   }
 
