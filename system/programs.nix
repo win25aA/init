@@ -29,6 +29,10 @@
 
   services.gvfs.enable = true;
 
+  security.pam.services.swaylock = {
+    enableGnomeKeyring = true;
+  };
+
   #virt-manager + swtpm для uefi-гостей
   programs.virt-manager.enable = true;
   virtualisation.libvirtd = {
@@ -106,5 +110,11 @@
     ifuse
     android-tools
     appimage-run
+
+    wl-clipboard
+    slurp
+    pamixer
+    cliphist
+    libnotify
   ];
 }
