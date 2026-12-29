@@ -29,21 +29,17 @@ lib.mkMerge [
             input_path = "${cfg}/matugen/kitty.conf";
             output_path = "${cfg}/kitty/matugen-colors.conf";
           };
-          sway = {
-            input_path = "${cfg}/matugen/sway-colors.conf";
-            output_path = "${cfg}/sway/matugen-colors.conf";
+          i3 = {
+            input_path = "${cfg}/matugen/i3-colors.conf";
+            output_path = "${cfg}/i3/matugen-colors.conf";
           };
-          waybar = {
-            input_path = "${cfg}/matugen/waybar.css";
-            output_path = "${cfg}/waybar/matugen.css";
+          rofi = {
+            input_path = "${cfg}/matugen/rofi.rasi";
+            output_path = "${cfg}/rofi/matugen.rasi";
           };
-          swaync = {
-            input_path = "${cfg}/matugen/swaync.css";
-            output_path = "${cfg}/swaync/matugen.css";
-          };
-          wofi = {
-            input_path = "${cfg}/matugen/wofi.css";
-            output_path = "${cfg}/wofi/matugen.css";
+          dunst = {
+            input_path = "${cfg}/matugen/dunst-colors.conf";
+            output_path = "${cfg}/dunst/dunstrc.d/matugen-colors.conf";
           };
           btop = {
             input_path = "${cfg}/matugen/btop-colors.theme";
@@ -145,56 +141,77 @@ lib.mkMerge [
     '';
   }
 
+  # i3: только цвета; настройки панели — в home/i3/appearance.nix.
   {
-    xdg.configFile."matugen/sway-colors.conf".text = ''
-      set $matugen_background {{colors.background.default.hex}}
-      set $matugen_surface {{colors.surface.default.hex}}
-      set $matugen_foreground {{colors.on_surface.default.hex}}
-      set $matugen_on_surface_variant {{colors.on_surface_variant.default.hex}}
-      set $matugen_outline {{colors.outline.default.hex}}
-      set $matugen_outline_variant {{colors.outline_variant.default.hex}}
-      set $matugen_primary {{colors.primary.default.hex}}
-      set $matugen_on_primary {{colors.on_primary.default.hex}}
-      set $matugen_secondary {{colors.secondary.default.hex}}
-      set $matugen_error {{colors.error.default.hex}}
-      set $matugen_on_error {{colors.on_error.default.hex}}
-
+    xdg.configFile."matugen/i3-colors.conf".text = ''
       client.focused {{colors.primary.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.secondary.default.hex}} {{colors.primary.default.hex}}
       client.focused_inactive {{colors.outline.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.outline.default.hex}} {{colors.outline.default.hex}}
       client.unfocused {{colors.outline_variant.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface_variant.default.hex}} {{colors.outline_variant.default.hex}} {{colors.outline_variant.default.hex}}
+      client.urgent {{colors.error.default.hex}} {{colors.error.default.hex}} {{colors.on_error.default.hex}} {{colors.error.default.hex}} {{colors.error.default.hex}}
+      client.background {{colors.background.default.hex}}
+
+      set $bar_bg {{colors.background.default.hex}}
+      set $bar_fg {{colors.on_surface.default.hex}}
+      set $bar_sep {{colors.outline_variant.default.hex}}
+      set $bar_primary {{colors.primary.default.hex}}
+      set $bar_on_primary {{colors.on_primary.default.hex}}
+      set $bar_error {{colors.error.default.hex}}
+      set $bar_on_error {{colors.on_error.default.hex}}
     '';
   }
 
+  # Rofi: только цвета, компоновка — в home/desktop-tools/rofi.nix.
   {
-    xdg.configFile."matugen/waybar.css".text = ''
-      @define-color background {{colors.background.default.hex}};
-      @define-color foreground {{colors.on_surface.default.hex}};
-      @define-color on_primary {{colors.on_primary.default.hex}};
-      @define-color primary {{colors.primary.default.hex}};
-      @define-color on_error {{colors.on_error.default.hex}};
-      @define-color error {{colors.error.default.hex}};
+    xdg.configFile."matugen/rofi.rasi".text = ''
+      * {
+        background-color: transparent;
+        text-color: {{colors.on_surface.default.hex}};
+      }
+
+      window {
+        background-color: {{colors.background.default.hex}};
+        border-color: {{colors.outline_variant.default.hex}};
+      }
+
+      inputbar {
+        background-color: {{colors.surface.default.hex}};
+        border-color: {{colors.outline_variant.default.hex}};
+      }
+
+      element {
+        background-color: transparent;
+        border-color: transparent;
+      }
+
+      element selected {
+        background-color: {{colors.primary.default.hex}};
+        text-color: {{colors.on_primary.default.hex}};
+        border-color: {{colors.primary.default.hex}};
+      }
     '';
   }
 
+  # Dunst: цветовой drop-in к основному dunstrc из Home Manager.
   {
-    xdg.configFile."matugen/swaync.css".text = ''
-      @define-color notification_bg {{colors.surface.default.hex}};
-      @define-color notification_fg {{colors.on_surface.default.hex}};
-      @define-color notification_border {{colors.primary.default.hex}};
-      @define-color notification_hover {{colors.surface_container_high.default.hex}};
-      @define-color notification_muted {{colors.on_surface_variant.default.hex}};
-    '';
-  }
+    xdg.configFile."matugen/dunst-colors.conf".text = ''
+      [global]
+      frame_color = "{{colors.primary.default.hex}}"
+      separator_color = "{{colors.outline_variant.default.hex}}"
 
-  {
-    xdg.configFile."matugen/wofi.css".text = ''
-      @define-color wofi_background {{colors.background.default.hex}};
-      @define-color wofi_surface {{colors.surface.default.hex}};
-      @define-color wofi_foreground {{colors.on_surface.default.hex}};
-      @define-color wofi_muted {{colors.on_surface_variant.default.hex}};
-      @define-color wofi_outline {{colors.outline_variant.default.hex}};
-      @define-color wofi_primary {{colors.primary.default.hex}};
-      @define-color wofi_on_primary {{colors.on_primary.default.hex}};
+      [urgency_low]
+      background = "{{colors.surface.default.hex}}"
+      foreground = "{{colors.on_surface_variant.default.hex}}"
+      frame_color = "{{colors.outline_variant.default.hex}}"
+
+      [urgency_normal]
+      background = "{{colors.surface.default.hex}}"
+      foreground = "{{colors.on_surface.default.hex}}"
+      frame_color = "{{colors.primary.default.hex}}"
+
+      [urgency_critical]
+      background = "{{colors.error.default.hex}}"
+      foreground = "{{colors.on_error.default.hex}}"
+      frame_color = "{{colors.error.default.hex}}"
     '';
   }
 

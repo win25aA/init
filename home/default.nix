@@ -3,8 +3,8 @@
 
 {
   imports = [
-    ./sway 
-    ./desktop-tools 
+    ./i3
+    ./desktop-tools
     ./terminal.nix
     ./fish-commands.nix
     ./theming.nix 

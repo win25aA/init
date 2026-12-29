@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./wofi.nix
+    ./rofi.nix
     ./yazi.nix
   ];
 }

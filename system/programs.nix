@@ -29,10 +29,6 @@
 
   services.gvfs.enable = true;
 
-  security.pam.services.swaylock = {
-    enableGnomeKeyring = true;
-  };
-
   #virt-manager + swtpm для uefi-гостей
   programs.virt-manager.enable = true;
   virtualisation.libvirtd = {
@@ -57,11 +53,11 @@
     mpv
     loupe
     yt-dlp
-    mpvpaper
-    sway-contrib.grimshot
-    swaynotificationcenter
-    wofi
-    swaybg
+    # X11-инструменты i3: уведомления, обои, скриншоты, лаунчер.
+    dunst
+    feh
+    flameshot
+    rofi
     wine64
     winetricks
     protontricks
@@ -111,10 +107,7 @@
     android-tools
     appimage-run
 
-    wl-clipboard
-    slurp
     pamixer
-    cliphist
     libnotify
   ];
 }
