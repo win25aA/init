@@ -115,9 +115,9 @@ in
         height = 260;
         origin = "top-right";
         offset = "12x32";
-        font = "FreeMono 11";
-        # Заголовок 13px bold, текст 11px — как в kitty (FreeMono 11).
-        format = "<span font='FreeMono Bold 13'>%s</span>\\n%b";
+        font = "Monospace 12";
+        # Заголовок 13px bold, текст 12px — как .summary/.body в swaync style.css.
+        format = "<span font='Monospace Bold 13'>%s</span>\\n%b";
         alignment = "left";
         frame_width = 1;
         frame_color = "#d7c4a9";
@@ -130,7 +130,7 @@ in
         separator_width = 0;
         show_age_threshold = 60;
         icon_position = "left";
-        max_icon_size = 100;
+        max_icon_size = 32;
       };
       urgency_low = {
         background = "#151311";
