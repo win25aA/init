@@ -43,7 +43,7 @@
       startup = [
         {
           # Сначала мониторы, затем курсор и обои — иначе feh успеет до xrandr.
-          command = "${pkgs.xrandr}/bin/xrandr --output DVI-D-0 --mode 1440x900 --rate 74.98 --pos 1024x0 --primary --output HDMI-0 --mode 1024x768 --rate 70.07 --pos 0x355 && ${pkgs.xsetroot}/bin/xsetroot -cursor_name left_ptr && ${pkgs.feh}/bin/feh --bg-fill /etc/nixos/wallpapers/wallpapers-3.jpg";
+          command = "${pkgs.xrandr}/bin/xrandr --output DVI-D-0 --mode 1440x900 --rate 74.98 --pos 1024x0 --primary --output HDMI-0 --mode 1024x768 --rate 70.07 --pos 0x355 && ${pkgs.xsetroot}/bin/xsetroot -cursor_name left_ptr && ${pkgs.feh}/bin/feh --bg-fill /etc/nixos/wallpapers/wallpapers.jpg";
           notification = false;
         }
         {
