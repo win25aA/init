@@ -26,7 +26,7 @@ in
     fi
   '';
 
-  # Панель i3bar: один бар на все выводы, трей как в Waybar только на DVI-D-0.
+  # Панель i3bar
   xdg.configFile."i3/bar.conf".text = ''
     bar {
       status_command ${pkgs.i3status}/bin/i3status
@@ -62,10 +62,8 @@ in
       cpu_usage = {
         position = 1;
         settings = {
-          # %usage уже включает знак процента.
           format = "CPU %usage";
           separator = false;
-          # Промежутки как в Waybar: 4px spacing + отступы модулей.
           separator_block_width = 7;
         };
       };
@@ -117,16 +115,14 @@ in
         height = 260;
         origin = "top-right";
         offset = "12x32";
-        font = "Monospace 12";
-        # Заголовок 13px bold, текст 12px — как .summary/.body в swaync style.css.
-        format = "<span font='Monospace Bold 13'>%s</span>\\n%b";
+        font = "FreeMono 11";
+        # Заголовок 13px bold, текст 11px — как в kitty (FreeMono 11).
+        format = "<span font='FreeMono Bold 13'>%s</span>\\n%b";
         alignment = "left";
         frame_width = 1;
         frame_color = "#d7c4a9";
         separator_color = "#4c463d";
         corner_radius = 0;
-        # Отступы и зазор как в swaync (.notification-background 2px 4px,
-        # spacing ~8px между уведомлениями, без линии-сепаратора).
         horizontal_padding = 6;
         vertical_padding = 6;
         text_icon_padding = 8;
@@ -157,9 +153,6 @@ in
     };
   };
 
-  # Модуль dunst в Home Manager не задаёт WantedBy — стартуем вместе с графической сессией.
-  # DISPLAY импортируется в systemd только в X11-сессиях (xsession), а в sway его нет,
-  # поэтому dunst не стартует и не перехватывает уведомления у swaync.
   systemd.user.services.dunst.Install.WantedBy = [ "graphical-session.target" ];
   systemd.user.services.dunst.Service.ConditionEnvironment = [ "DISPLAY" ];
   systemd.user.services.picom.Service.ConditionEnvironment = [ "DISPLAY" ];
