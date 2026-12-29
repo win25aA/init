@@ -47,6 +47,7 @@ lib.mkMerge [
 
       gtk.enable = true;
       x11.enable = true;
+      sway.enable = true;
     };
   }
 ]
