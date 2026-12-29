@@ -79,7 +79,10 @@
             echo "=== NVIDIA ==="
             nvidia-smi
         end
-        if set -q DISPLAY; and command -q xrandr
+        if set -q SWAYSOCK; and command -q swaymsg
+            echo "=== Мониторы Sway ==="
+            swaymsg -t get_outputs
+        else if set -q DISPLAY; and command -q xrandr
             echo "=== Мониторы X11 ==="
             xrandr --query
         end

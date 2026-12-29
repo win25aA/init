@@ -29,13 +29,29 @@ lib.mkMerge [
             input_path = "${cfg}/matugen/kitty.conf";
             output_path = "${cfg}/kitty/matugen-colors.conf";
           };
+          sway = {
+            input_path = "${cfg}/matugen/sway-colors.conf";
+            output_path = "${cfg}/sway/matugen-colors.conf";
+          };
           i3 = {
             input_path = "${cfg}/matugen/i3-colors.conf";
             output_path = "${cfg}/i3/matugen-colors.conf";
           };
+          waybar = {
+            input_path = "${cfg}/matugen/waybar.css";
+            output_path = "${cfg}/waybar/matugen.css";
+          };
           rofi = {
             input_path = "${cfg}/matugen/rofi.rasi";
             output_path = "${cfg}/rofi/matugen.rasi";
+          };
+          swaync = {
+            input_path = "${cfg}/matugen/swaync.css";
+            output_path = "${cfg}/swaync/matugen.css";
+          };
+          wofi = {
+            input_path = "${cfg}/matugen/wofi.css";
+            output_path = "${cfg}/wofi/matugen.css";
           };
           dunst = {
             input_path = "${cfg}/matugen/dunst-colors.conf";
@@ -138,6 +154,60 @@ lib.mkMerge [
       color13 {{colors.primary.default.hex}}
       color14 {{colors.secondary.default.hex}}
       color15 {{colors.on_surface.default.hex}}
+    '';
+  }
+
+  # Sway: переменные и цвета окон.
+  {
+    xdg.configFile."matugen/sway-colors.conf".text = ''
+      set $matugen_background {{colors.background.default.hex}}
+      set $matugen_surface {{colors.surface.default.hex}}
+      set $matugen_foreground {{colors.on_surface.default.hex}}
+      set $matugen_on_surface_variant {{colors.on_surface_variant.default.hex}}
+      set $matugen_outline {{colors.outline.default.hex}}
+      set $matugen_outline_variant {{colors.outline_variant.default.hex}}
+      set $matugen_primary {{colors.primary.default.hex}}
+      set $matugen_on_primary {{colors.on_primary.default.hex}}
+      set $matugen_secondary {{colors.secondary.default.hex}}
+      set $matugen_error {{colors.error.default.hex}}
+      set $matugen_on_error {{colors.on_error.default.hex}}
+
+      client.focused {{colors.primary.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.secondary.default.hex}} {{colors.primary.default.hex}}
+      client.focused_inactive {{colors.outline.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface.default.hex}} {{colors.outline.default.hex}} {{colors.outline.default.hex}}
+      client.unfocused {{colors.outline_variant.default.hex}} {{colors.surface.default.hex}} {{colors.on_surface_variant.default.hex}} {{colors.outline_variant.default.hex}} {{colors.outline_variant.default.hex}}
+    '';
+  }
+
+  {
+    xdg.configFile."matugen/waybar.css".text = ''
+      @define-color background {{colors.background.default.hex}};
+      @define-color foreground {{colors.on_surface.default.hex}};
+      @define-color on_primary {{colors.on_primary.default.hex}};
+      @define-color primary {{colors.primary.default.hex}};
+      @define-color on_error {{colors.on_error.default.hex}};
+      @define-color error {{colors.error.default.hex}};
+    '';
+  }
+
+  {
+    xdg.configFile."matugen/swaync.css".text = ''
+      @define-color notification_bg {{colors.surface.default.hex}};
+      @define-color notification_fg {{colors.on_surface.default.hex}};
+      @define-color notification_border {{colors.primary.default.hex}};
+      @define-color notification_hover {{colors.surface_container_high.default.hex}};
+      @define-color notification_muted {{colors.on_surface_variant.default.hex}};
+    '';
+  }
+
+  {
+    xdg.configFile."matugen/wofi.css".text = ''
+      @define-color wofi_background {{colors.background.default.hex}};
+      @define-color wofi_surface {{colors.surface.default.hex}};
+      @define-color wofi_foreground {{colors.on_surface.default.hex}};
+      @define-color wofi_muted {{colors.on_surface_variant.default.hex}};
+      @define-color wofi_outline {{colors.outline_variant.default.hex}};
+      @define-color wofi_primary {{colors.primary.default.hex}};
+      @define-color wofi_on_primary {{colors.on_primary.default.hex}};
     '';
   }
 

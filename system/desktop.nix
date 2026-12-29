@@ -7,7 +7,8 @@ lib.mkMerge [
     #sddm
     services.displayManager.sddm = {
       enable = true;
-      # i3 — X11-сессия, поэтому и SDDM запускаем на X11.
+      # Обе сессии: SDDM при включённом xserver регистрирует
+      # и wayland-sessions (sway), и xsessions (i3).
       wayland.enable = false;
       theme = "simple-sddm-2";
       extraPackages = with pkgs.kdePackages; [
@@ -29,9 +30,33 @@ lib.mkMerge [
   }
 
   {
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
     environment.systemPackages = with pkgs; [
+      xwayland-satellite
       brightnessctl
     ];
+  }
+
+  {
+    programs.sway = {
+      enable = true;
+      package = pkgs.swayfx;
+      wrapperFeatures.gtk = true;
+      extraOptions = [ "--unsupported-gpu" ];
+
+      extraSessionCommands = ''
+        export WLR_NO_HARDWARE_CURSORS=1
+        export LIBVA_DRIVER_NAME=nvidia
+        export GBM_BACKEND=nvidia-drm
+        export __GLX_VENDOR_LIBRARY_NAME=nvidia
+        export NVD_BACKEND=direct
+
+        export XDG_CURRENT_DESKTOP=sway
+        export XDG_SESSION_DESKTOP=sway
+        export XDG_SESSION_TYPE=wayland
+      '';
+    };
   }
 
   {
@@ -51,12 +76,29 @@ lib.mkMerge [
   }
 
   {
-    # GTK обслуживает общие диалоги в X11-сессии i3.
     xdg.portal = {
       enable = true;
-      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+      extraPortals = with pkgs; [
+        xdg-desktop-portal-gtk
+        xdg-desktop-portal-wlr
+      ];
 
       config.common.default = [ "gtk" ];
+
+      config.sway = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+      };
+
+      wlr = {
+        enable = true;
+        settings.screencast = {
+          max_fps = 60;
+          chooser_type = "dmenu";
+          chooser_cmd = "${pkgs.wmenu}/bin/wmenu -p 'Select a screen to share:' -l 10";
+        };
+      };
     };
   }
 
