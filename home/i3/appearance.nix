@@ -96,6 +96,19 @@ in
     };
   };
 
+  services.picom = {
+    enable = true;
+    settings = {
+      backend = "glx";
+      vsync = true;
+      glx-no-stencil = true;
+      glx-no-rebind-pixmap = true;
+      xrender-sync-fence = true;
+      unredir-if-possible = false;
+      use-damage = true;
+    };
+  };
+
   services.dunst = {
     enable = true;
     settings = {
@@ -105,12 +118,20 @@ in
         origin = "top-right";
         offset = "12x32";
         font = "Monospace 12";
-        format = "<b>%s</b>\\n%b";
+        # Заголовок 13px bold, текст 12px — как .summary/.body в swaync style.css.
+        format = "<span font='Monospace Bold 13'>%s</span>\\n%b";
         alignment = "left";
         frame_width = 1;
         frame_color = "#d7c4a9";
         separator_color = "#4c463d";
         corner_radius = 0;
+        # Отступы и зазор как в swaync (.notification-background 2px 4px,
+        # spacing ~8px между уведомлениями, без линии-сепаратора).
+        horizontal_padding = 6;
+        vertical_padding = 6;
+        text_icon_padding = 8;
+        gap_size = 8;
+        separator_width = 0;
         show_age_threshold = 60;
         icon_position = "left";
         max_icon_size = 100;
@@ -137,5 +158,9 @@ in
   };
 
   # Модуль dunst в Home Manager не задаёт WantedBy — стартуем вместе с графической сессией.
+  # DISPLAY импортируется в systemd только в X11-сессиях (xsession), а в sway его нет,
+  # поэтому dunst не стартует и не перехватывает уведомления у swaync.
   systemd.user.services.dunst.Install.WantedBy = [ "graphical-session.target" ];
+  systemd.user.services.dunst.Service.ConditionEnvironment = [ "DISPLAY" ];
+  systemd.user.services.picom.Service.ConditionEnvironment = [ "DISPLAY" ];
 }

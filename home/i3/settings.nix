@@ -77,4 +77,8 @@
     enable = true;
     launcher = "rofi";
   };
+
+  # clipmenud стартует на graphical-session.target, который есть и в sway.
+  # Ограничиваем X11-сессиями: DISPLAY импортируется в systemd только там.
+  systemd.user.services.clipmenu.Service.ConditionEnvironment = [ "DISPLAY" ];
 }
