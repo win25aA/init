@@ -20,10 +20,8 @@ let
   '';
 in
 {
-  # Панель i3bar задаётся обычным синтаксисом i3 — так понятнее.
-  xsession.windowManager.i3.extraConfig = ''
-    include ~/.config/i3/matugen-colors.conf
-
+  # Панель i3bar в отдельном файле: так ей доступны цвета из matugen-colors.conf.
+  xdg.configFile."i3/bar.conf".text = ''
     bar {
       status_command ${pkgs.i3status}/bin/i3status
       position top
@@ -44,6 +42,12 @@ in
         binding_mode $bar_error $bar_error $bar_on_error
       }
     }
+  '';
+
+  xsession.windowManager.i3.extraConfig = ''
+    # Сначала цвета и переменные из Matugen, затем панель.
+    include ~/.config/i3/matugen-colors.conf
+    include ~/.config/i3/bar.conf
   '';
 
   home.activation.i3ThemeFallback = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
