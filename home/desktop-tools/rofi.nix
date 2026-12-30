@@ -21,11 +21,9 @@
     @theme "base"
   '';
 
-  # Базовая тема: подключает цвета Matugen и повторяет геометрию Wofi.
   xdg.configFile."rofi/base.rasi".text = ''
     @import "matugen"
 
-    // Окно 460x440, поле ввода 52px, строка 44px.
     window {
       width: 460px;
       location: center;
