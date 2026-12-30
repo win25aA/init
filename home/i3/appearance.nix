@@ -111,26 +111,39 @@ in
     enable = true;
     settings = {
       global = {
-        width = 360;
-        height = 260;
+        width = 400;
+        # Динамическая высота по контенту, максимум 220px (новый синтаксис dunst 1.12+).
+        height = "(0, 220)";
         origin = "top-right";
-        offset = "12x32";
-        font = "Monospace 12";
-        # Заголовок 13px bold, текст 12px — как .summary/.body в swaync style.css.
-        format = "<span font='Monospace Bold 13'>%s</span>\\n%b";
-        alignment = "left";
+        offset = "(12, 32)";
+        # Плоский стиль без скруглений — под i3.
         frame_width = 1;
         frame_color = "#d7c4a9";
         separator_color = "#4c463d";
-        corner_radius = 0;
-        horizontal_padding = 6;
-        vertical_padding = 6;
-        text_icon_padding = 8;
-        gap_size = 8;
-        separator_width = 0;
+        # Иерархия: мелкое приглушённое приложение, жирный заголовок, обычный текст.
+        font = "Liberation Sans 10";
+        format = "<span font='Liberation Sans 8' alpha='65%%'>%a</span>\\n<span font='Liberation Sans Bold 11'>%s</span>\\n<span font='Liberation Sans 10'>%b</span>";
+        markup = "full";
+        alignment = "left";
+        vertical_alignment = "center";
+        line_height = 2;
+        padding = 12;
+        horizontal_padding = 16;
+        text_icon_padding = 14;
+        gap_size = 10;
         show_age_threshold = 60;
+        # Крупная иконка слева из Papirus-Dark (рекурсивный поиск).
         icon_position = "left";
-        max_icon_size = 32;
+        max_icon_size = 44;
+        enable_recursive_icon_lookup = true;
+        icon_theme = "Papirus-Dark, hicolor";
+        # Тонкий прогресс-бар для уведомлений с value=.
+        progress_bar = true;
+        progress_bar_height = 3;
+        progress_bar_frame_width = 0;
+        progress_bar_horizontal_alignment = "left";
+        progress_bar_min_width = 120;
+        progress_bar_max_width = 320;
       };
       urgency_low = {
         background = "#151311";
