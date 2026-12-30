@@ -95,8 +95,6 @@ lib.mkMerge [
 
     services.usbmuxd.enable = true;
 
-    programs.ns-usbloader.enable = true;
-
     services.udev.extraRules = ''
       SUBSYSTEM=="usb", ATTR{idVendor}=="0e8d", MODE="0666", GROUP="users"
     '';

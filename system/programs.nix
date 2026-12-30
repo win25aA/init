@@ -46,7 +46,6 @@
     ayugram-desktop
     spotify-session
     vlc
-    codex
     musikcube
     amberol
     pinta
@@ -56,7 +55,6 @@
     mpv
     loupe
     yt-dlp
-    mpvpaper
     sway-contrib.grimshot
     swaynotificationcenter
     wofi
@@ -81,17 +79,10 @@
     thunar
     tumbler
     ffmpegthumbnailer
-    (symlinkJoin {
-      name = "peazip-themed";
-      paths = [ peazip ];
-      nativeBuildInputs = [ makeWrapper ];
-      postBuild = ''wrapProgram "$out/bin/peazip" --set QT_QPA_PLATFORMTHEME qt6ct'';
-    })
     file-roller
     zip
     unzip
     micro
-    mousepad
     eza
     starship
     wget
