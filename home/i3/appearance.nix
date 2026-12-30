@@ -1,8 +1,6 @@
-# Оформление i3: панель, статус, уведомления и цвета.
 { config, lib, pkgs, ... }:
 
 let
-  # Запасная палитра, пока Matugen не запускался.
   fallbackI3Theme = pkgs.writeText "i3-matugen-colors.conf" ''
     client.focused #d7c4a9 #151311 #e7e1de #d0c5b8 #d7c4a9
     client.focused_inactive #988f85 #151311 #e7e1de #988f85 #988f85
@@ -20,7 +18,6 @@ let
   '';
 in
 {
-  # Панель i3bar в отдельном файле: так ей доступны цвета из matugen-colors.conf.
   xdg.configFile."i3/bar.conf".text = ''
     bar {
       status_command ${pkgs.i3status}/bin/i3status
@@ -45,7 +42,6 @@ in
   '';
 
   xsession.windowManager.i3.extraConfig = ''
-    # Сначала цвета и переменные из Matugen, затем панель.
     include ~/.config/i3/matugen-colors.conf
     include ~/.config/i3/bar.conf
   '';
@@ -116,8 +112,6 @@ in
     };
   };
 
-  # Пакет picom создаёт свой автозапуск в /etc/xdg/autostart.
-  # Скрываем его, чтобы не запускались два экземпляра.
   xdg.configFile."autostart/picom.desktop".text = ''
     [Desktop Entry]
     Type=Application

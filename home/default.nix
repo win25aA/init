@@ -3,7 +3,7 @@
 
 {
   imports = [
-    ./sway
+    # ./sway
     ./i3
     ./desktop-tools
     ./terminal.nix

@@ -40,7 +40,7 @@ lib.mkMerge [
 
   {
     programs.sway = {
-      enable = true;
+      enable = false;
       package = pkgs.swayfx;
       wrapperFeatures.gtk = true;
       extraOptions = [ "--unsupported-gpu" ];
