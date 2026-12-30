@@ -52,66 +52,67 @@ lib.mkMerge [
 
   {
     #fastfetch
-    programs.fastfetch.enable = true;
-
-    # three box "columns" merged side by side by the fastfetch fish function
-    xdg.configFile."fastfetch/columns/system.jsonc".text = ''
-      {
-        "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-        "logo": { "type": "none" },
-        "display": { "separator": " ", "color": { "keys": "@A@", "output": "default" } },
-        "modules": [
-          { "type": "custom", "format": "╭─ system ───────────────────────", "outputColor": "@A@" },
-          { "type": "os", "key": "│ 󰍹 OS       ", "format": "{name} {version-id} {arch}" },
-          { "type": "kernel", "key": "│ 󰒋 Kernel   " },
-          { "type": "wm", "key": "│ 󱂬 WM       " },
-          { "type": "shell", "key": "│ 󰆍 Shell    " },
-          { "type": "packages", "key": "│ 󰏖 Packages ", "format": "{nix-system} + {nix-user} pkgs" },
-          { "type": "custom", "format": "╰────────────────────────────────", "outputColor": "@A@" }
-        ]
-      }
-    '';
-
-    xdg.configFile."fastfetch/columns/hardware.jsonc".text = ''
-      {
-        "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-        "logo": { "type": "none" },
-        "display": {
-          "separator": " ",
-          "color": { "keys": "@A@", "output": "default" },
-          "percent": { "type": ["bar"] },
-          "bar": {
-            "width": 6,
-            "border": null,
-            "char": { "elapsed": "█", "total": "─" },
-            "color": { "elapsed": "@A@", "total": "2;@A@" }
+    programs.fastfetch = {
+      enable = true;
+      settings = {
+        "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
+        display = {
+          separator = "  ";
+          color = {
+            keys = "green";
+            title = "green";
+            output = "green";
+          };
+        };
+        modules = [
+          "title"
+          {
+            type = "custom";
+            format = "--------------------------";
           }
-        },
-        "modules": [
-          { "type": "custom", "format": "╭─ hardware ───────────────────────", "outputColor": "@A@" },
-          { "type": "cpu", "key": "│ 󰻠 CPU      ", "format": "{name}" },
-          { "type": "gpu", "key": "│ 󰢮 GPU      ", "format": "{name}" },
-          { "type": "memory", "key": "│ 󰑭 RAM      ", "format": "{percentage-bar} {used:3}/{total:4} GiB" },
-          { "type": "disk", "key": "│ 󰋊 Disk     ", "folders": "/", "format": "{size-percentage-bar} {size-used:3}/{size-total:3} GiB" },
-          { "type": "custom", "format": "╰──────────────────────────────────", "outputColor": "@A@" }
-        ]
-      }
-    '';
-
-    xdg.configFile."fastfetch/columns/time.jsonc".text = ''
-      {
-        "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-        "logo": { "type": "none" },
-        "display": { "separator": " ", "color": { "keys": "@A@", "output": "default" } },
-        "modules": [
-          { "type": "custom", "format": "╭─ time ─────────", "outputColor": "@A@" },
-          { "type": "uptime", "key": "│ 󰅐 Up    ", "format": "{hours}h {minutes}m" },
-          { "type": "uptime", "key": "│ 󰃰 Age   ", "format": "{days}d {hours}h" },
-          { "type": "custom", "key": "│ ", "format": "● ● ● ● ● ●", "outputColor": "@A@" },
-          { "type": "custom", "format": "╰────────────────", "outputColor": "@A@" }
-        ]
-      }
-    '';
+          {
+            type = "os";
+            key = "-";
+          }
+          {
+            type = "kernel";
+            key = "-";
+          }
+          {
+            type = "cpu";
+            key = "-";
+          }
+          {
+            type = "gpu";
+            key = "-";
+          }
+          {
+            type = "memory";
+            key = "-";
+          }
+          {
+            type = "shell";
+            key = "-";
+          }
+          {
+            type = "terminal";
+            key = "-";
+          }
+          {
+            type = "wm";
+            key = "-";
+          }
+          {
+            type = "uptime";
+            key = "-";
+          }
+          {
+            type = "disk";
+            key = "-";
+          }
+        ];
+      };
+    };
   }
 
   {
@@ -258,79 +259,15 @@ lib.mkMerge [
       functions = {
 
         fastfetch = ''
-          set -l dir ~/.config/fastfetch/columns
-          set -l accent '#dfc8ab'
-          set -l mcolors ~/.config/kitty/matugen-colors.conf
-          if test -r $mcolors
-            set -l hex (string match -r --groups-only '^color2[[:space:]]+(#[[:xdigit:]]{6})' < $mcolors)
-            if test -n "$hex"
-              set accent $hex
+          set -l colors ~/.config/kitty/matugen-colors.conf
+          if test -r $colors
+            set -l accent (string match -r --groups-only '^color2[[:space:]]+(#[[:xdigit:]]{6})' < $colors)
+            if test -n "$accent"
+              command fastfetch --color-keys "$accent" --color-title "$accent" --color-output "$accent" $argv
+              return $status
             end
           end
-          set -g r (printf '%d' 0x(string sub -s 2 -l 2 -- $accent))
-          set -g g (printf '%d' 0x(string sub -s 4 -l 2 -- $accent))
-          set -g b (printf '%d' 0x(string sub -s 6 -l 2 -- $accent))
-          set -l tmp (mktemp -d)
-          _ffprep < $dir/system.jsonc > $tmp/system.jsonc
-          _ffprep < $dir/hardware.jsonc > $tmp/hardware.jsonc
-          _ffprep < $dir/time.jsonc > $tmp/time.jsonc
-          set -l a (command fastfetch --pipe false -c $tmp/system.jsonc)
-          set -l b (command fastfetch --pipe false -c $tmp/hardware.jsonc)
-          set -l c (command fastfetch --pipe false -c $tmp/time.jsonc)
-          rm -rf $tmp
-          set -l na (count $a)
-          set -l nb (count $b)
-          set -l nc (count $c)
-          set -l n $na
-          test $nb -gt $n; and set n $nb
-          test $nc -gt $n; and set n $nc
-          for i in (seq $n)
-            set -l l1 ""
-            set -l l2 ""
-            set -l l3 ""
-            test $i -le $na; and set l1 "$a[$i]"
-            test $i -le $nb; and set l2 "$b[$i]"
-            test $i -le $nc; and set l3 "$c[$i]"
-            _ffcol "$l1" 34
-            printf '  '
-            _ffcol "$l2" 36
-            printf '  '
-            _ffcol "$l3" 18
-            printf '\n'
-          end
-        '';
-
-        # substitute @A@ (accent) in a fastfetch column template read from stdin
-        _ffprep = ''
-          read -z x
-          set -l x (string split -- \n "$x")
-          set -l A (string join "" $r ';' $g ';' $b)
-          string replace -ra '@A@' "$A" -- $x
-        '';
-
-        # pad one fastfetch "box" column to a fixed width and close its right border
-        _ffcol = ''
-          set -l ln "$argv[1]"
-          set -l w "$argv[2]"
-          set -l plain (string replace -ra '\x1b\[[0-9;]*m' "" -- "$ln")
-          if test -z "$plain"
-            set -l pad (string repeat -n $w ' ')
-            printf '%s' "$pad"
-            return
-          end
-          set -l vis (string length --visible -- "$ln")
-          if test $vis -lt (math $w - 1)
-            set -l pad (string repeat -n (math $w - 1 - $vis) ' ')
-            set ln "$ln""$pad"
-          end
-          set -l ch (string sub -s 1 -l 1 -- "$plain")
-          set -l corner '│'
-          if test "$ch" = '╭'
-            set corner '╮'
-          else if test "$ch" = '╰'
-            set corner '╯'
-          end
-          printf '%s\x1b[2;38;2;%d;%d;%dm%s\x1b[0m' "$ln" $r $g $b "$corner"
+          command fastfetch $argv
         '';
 
         fish_greeting = ''
