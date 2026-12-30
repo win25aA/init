@@ -1,4 +1,4 @@
-# Настройки i3: мониторы, рабочие столы, правила окон и автозапуск.
+# Настройки i3: окна, рабочие столы, автозапуск и правила.
 { pkgs, ... }:
 
 {
@@ -8,8 +8,6 @@
 
     config = {
       modifier = "Mod4";
-
-      # Панель подключается через include в extraConfig (bar.conf из appearance.nix).
       bars = [ ];
 
       window = {
@@ -41,15 +39,9 @@
       ];
 
       startup = [
-        {
-          # Сначала мониторы, затем курсор и обои — иначе feh успеет до xrandr.
-          command = "${pkgs.xrandr}/bin/xrandr --output DVI-D-0 --mode 1440x900 --rate 74.98 --pos 1024x0 --primary --output HDMI-0 --mode 1024x768 --rate 70.07 --pos 0x355 && ${pkgs.xsetroot}/bin/xsetroot -cursor_name left_ptr && ${pkgs.feh}/bin/feh --bg-fill /etc/nixos/wallpapers/wallpapers.jpg";
-          notification = false;
-        }
-        {
-          command = "${pkgs.flameshot}/bin/flameshot";
-          notification = false;
-        }
+        { command = "xset s off -dpms"; notification = false; }
+        { command = "xrandr --output DVI-D-0 --mode 1440x900 --rate 74.98 --pos 1024x0 --primary --output HDMI-0 --mode 1024x768 --rate 70.07 --pos 0x355 && xsetroot -cursor_name left_ptr && feh --bg-fill /etc/nixos/wallpapers/wallpapers.jpg"; notification = false; }
+        { command = "flameshot"; notification = false; }
         { command = "gsr-ui"; notification = false; }
         { command = "AmneziaVPN"; notification = false; }
         { command = "vesktop"; notification = false; }
@@ -64,21 +56,5 @@
         { criteria.floating = true; command = "border pixel 2"; }
       ];
     };
-
-    extraConfig = ''
-      # Сначала цвета и переменные из Matugen, затем панель из appearance.nix.
-      include ~/.config/i3/matugen-colors.conf
-      include ~/.config/i3/bar.conf
-    '';
   };
-
-  # История буфера обмена X11 (clipmenu); выбор — на Mod4+Shift+v.
-  services.clipmenu = {
-    enable = true;
-    launcher = "rofi";
-  };
-
-  # clipmenud стартует на graphical-session.target, который есть и в sway.
-  # Ограничиваем X11-сессиями: DISPLAY импортируется в systemd только там.
-  systemd.user.services.clipmenu.Service.ConditionEnvironment = [ "DISPLAY" ];
 }

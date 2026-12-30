@@ -1,5 +1,5 @@
 # Горячие клавиши i3.
-{ pkgs, ... }:
+{ ... }:
 
 {
   xsession.windowManager.i3.config.keybindings = {
@@ -42,17 +42,15 @@
     "Mod4+t" = "exec AyuGram";
     "Mod4+s" = "exec steam";
 
-    # Лаунчер, история буфера обмена и последнее уведомление.
-    "Mod4+space" = "exec ${pkgs.rofi}/bin/rofi -show drun";
-    "Mod4+Shift+v" = "exec env CM_LAUNCHER=rofi ${pkgs.clipmenu}/bin/clipmenu";
-    "Mod4+z" = "exec ${pkgs.dunst}/bin/dunstctl history-pop";
+    "Mod4+space" = "exec rofi -show drun";
+    "Mod4+Shift+v" = "exec env CM_LAUNCHER=rofi clipmenu";
+    "Mod4+z" = "exec dunstctl history-pop";
 
     "Mod4+d" = ''[class="^([Vv]esktop)$"] scratchpad show'';
     "Mod4+c" = ''[class="^([Ss]potify)$"] scratchpad show'';
 
-    # Скриншоты: Shift+s — экран с курсором, Ctrl+s — область; файл и буфер обмена.
-    "Mod4+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.flameshot}/bin/flameshot screen -c -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && ${pkgs.xsetroot}/bin/xsetroot -cursor_name left_ptr'';
-    "Mod4+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && ${pkgs.flameshot}/bin/flameshot gui -c -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && ${pkgs.xsetroot}/bin/xsetroot -cursor_name left_ptr'';
+    "Mod4+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && flameshot screen -c -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && xsetroot -cursor_name left_ptr'';
+    "Mod4+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && flameshot gui -c -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && xsetroot -cursor_name left_ptr'';
 
     "--whole-window Mod4+button4" = "workspace next_on_output";
     "--whole-window Mod4+button5" = "workspace prev_on_output";

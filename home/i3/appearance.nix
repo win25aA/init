@@ -1,4 +1,4 @@
-# Оформление i3: панель i3bar, статусная строка i3status и уведомления dunst.
+# Оформление i3: панель, статус, уведомления и цвета.
 { config, lib, pkgs, ... }:
 
 let
@@ -20,14 +20,10 @@ let
   '';
 in
 {
-  home.activation.i3ThemeFallback = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if ! grep -qF 'set $bar_bg' "${config.xdg.configHome}/i3/matugen-colors.conf" 2>/dev/null; then
-      run install -Dm644 ${fallbackI3Theme} "${config.xdg.configHome}/i3/matugen-colors.conf"
-    fi
-  '';
+  # Панель i3bar задаётся обычным синтаксисом i3 — так понятнее.
+  xsession.windowManager.i3.extraConfig = ''
+    include ~/.config/i3/matugen-colors.conf
 
-  # Панель i3bar
-  xdg.configFile."i3/bar.conf".text = ''
     bar {
       status_command ${pkgs.i3status}/bin/i3status
       position top
@@ -48,6 +44,12 @@ in
         binding_mode $bar_error $bar_error $bar_on_error
       }
     }
+  '';
+
+  home.activation.i3ThemeFallback = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if ! grep -qF 'set $bar_bg' "${config.xdg.configHome}/i3/matugen-colors.conf" 2>/dev/null; then
+      run install -Dm644 ${fallbackI3Theme} "${config.xdg.configHome}/i3/matugen-colors.conf"
+    fi
   '';
 
   programs.i3status = {
@@ -94,35 +96,44 @@ in
     };
   };
 
+  services.clipmenu = {
+    enable = true;
+    launcher = "rofi";
+  };
+
   services.picom = {
     enable = true;
     settings = {
       backend = "glx";
       vsync = true;
-      glx-no-stencil = true;
-      glx-no-rebind-pixmap = true;
       xrender-sync-fence = true;
       unredir-if-possible = false;
       use-damage = true;
     };
   };
 
+  # Пакет picom создаёт свой автозапуск в /etc/xdg/autostart.
+  # Скрываем его, чтобы не запускались два экземпляра.
+  xdg.configFile."autostart/picom.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=picom
+    Hidden=true
+  '';
+
   services.dunst = {
     enable = true;
     settings = {
       global = {
         width = 400;
-        # Динамическая высота по контенту, максимум 220px (новый синтаксис dunst 1.12+).
         height = "(0, 220)";
         origin = "top-right";
         offset = "(12, 32)";
-        # Плоский стиль без скруглений — под i3.
         frame_width = 1;
         frame_color = "#d7c4a9";
         separator_color = "#4c463d";
-        # Иерархия: мелкое приглушённое приложение, жирный заголовок, обычный текст.
-        font = "Liberation Sans 10";
-        format = "<span font='Liberation Sans 8' alpha='65%%'>%a</span>\\n<span font='Liberation Sans Bold 11'>%s</span>\\n<span font='Liberation Sans 10'>%b</span>";
+        font = "FreeMono 11";
+        format = "<span font='FreeMono 8' alpha='65%%'>%a</span>\\n<span font='FreeMono Bold 12'>%s</span>\\n<span font='FreeMono 11'>%b</span>";
         markup = "full";
         alignment = "left";
         vertical_alignment = "center";
@@ -132,12 +143,10 @@ in
         text_icon_padding = 14;
         gap_size = 10;
         show_age_threshold = 60;
-        # Крупная иконка слева из Papirus-Dark (рекурсивный поиск).
         icon_position = "left";
         max_icon_size = 44;
         enable_recursive_icon_lookup = true;
         icon_theme = "Papirus-Dark, hicolor";
-        # Тонкий прогресс-бар для уведомлений с value=.
         progress_bar = true;
         progress_bar_height = 3;
         progress_bar_frame_width = 0;
@@ -166,7 +175,8 @@ in
     };
   };
 
+  systemd.user.services.clipmenu.Unit.ConditionEnvironment = [ "DISPLAY" ];
+  systemd.user.services.picom.Unit.ConditionEnvironment = [ "DISPLAY" ];
   systemd.user.services.dunst.Install.WantedBy = [ "graphical-session.target" ];
-  systemd.user.services.dunst.Service.ConditionEnvironment = [ "DISPLAY" ];
-  systemd.user.services.picom.Service.ConditionEnvironment = [ "DISPLAY" ];
+  systemd.user.services.dunst.Unit.ConditionEnvironment = [ "DISPLAY" ];
 }

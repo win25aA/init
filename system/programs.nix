@@ -57,13 +57,11 @@
     mpv
     loupe
     yt-dlp
-    # Инструменты sway: обои, скриншоты, уведомления, лаунчер, запись.
     mpvpaper
     sway-contrib.grimshot
     swaynotificationcenter
     wofi
     swaybg
-    # Инструменты i3: уведомления, обои, скриншоты, лаунчер.
     dunst
     feh
     flameshot
