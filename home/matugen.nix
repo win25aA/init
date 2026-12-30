@@ -1,5 +1,9 @@
-
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.xdg.configHome;
@@ -9,77 +13,78 @@ in
 lib.mkMerge [
 
   {
-  #центральный файл: шаблоны matugen -> куда рендерятся цвета с обоев.
-  xdg.configFile."matugen/config.toml".source =
-      (pkgs.formats.toml { }).generate "matugen-config.toml" {
-        config = {
-          image_mode = "dark";
-          source_color_index = 0;
-        };
-        templates = {
-          qtct = {
-            input_path = "${cfg}/matugen/qtct-colors.conf";
-            output_path = "${cfg}/qt6ct/colors/matugen.conf";
+    #центральный файл: шаблоны matugen -> куда рендерятся цвета с обоев.
+    xdg.configFile."matugen/config.toml".source =
+      (pkgs.formats.toml { }).generate "matugen-config.toml"
+        {
+          config = {
+            image_mode = "dark";
+            source_color_index = 0;
           };
-          sddm = {
-            input_path = "${cfg}/matugen/sddm-colors.conf";
-            output_path = "~/.cache/matugen/sddm-colors.conf";
-          };
-          kitty = {
-            input_path = "${cfg}/matugen/kitty.conf";
-            output_path = "${cfg}/kitty/matugen-colors.conf";
-          };
-          sway = {
-            input_path = "${cfg}/matugen/sway-colors.conf";
-            output_path = "${cfg}/sway/matugen-colors.conf";
-          };
-          i3 = {
-            input_path = "${cfg}/matugen/i3-colors.conf";
-            output_path = "${cfg}/i3/matugen-colors.conf";
-          };
-          waybar = {
-            input_path = "${cfg}/matugen/waybar.css";
-            output_path = "${cfg}/waybar/matugen.css";
-          };
-          rofi = {
-            input_path = "${cfg}/matugen/rofi.rasi";
-            output_path = "${cfg}/rofi/matugen.rasi";
-          };
-          swaync = {
-            input_path = "${cfg}/matugen/swaync.css";
-            output_path = "${cfg}/swaync/matugen.css";
-          };
-          wofi = {
-            input_path = "${cfg}/matugen/wofi.css";
-            output_path = "${cfg}/wofi/matugen.css";
-          };
-          dunst = {
-            input_path = "${cfg}/matugen/dunst-colors.conf";
-            output_path = "${cfg}/dunst/dunstrc.d/matugen-colors.conf";
-          };
-          btop = {
-            input_path = "${cfg}/matugen/btop-colors.theme";
-            output_path = "${cfg}/btop/themes/matugen.theme";
-          };
-          fish = {
-            input_path = "${cfg}/matugen/fish-colors.fish";
-            output_path = "${cfg}/fish/matugen-colors.fish";
-          };
-          gtk3 = {
-            input_path = "${cfg}/matugen/gtk-colors.css";
-            output_path = "${cfg}/gtk-3.0/matugen-colors.css";
-          };
-          gtk4 = {
-            input_path = "${cfg}/matugen/gtk-colors.css";
-            output_path = "${cfg}/gtk-4.0/matugen-colors.css";
-          };
-          yazi = {
-            input_path = "${cfg}/matugen/yazi.toml";
-            output_path = "${cfg}/yazi/theme.toml";
-          };
+          templates = {
+            qtct = {
+              input_path = "${cfg}/matugen/qtct-colors.conf";
+              output_path = "${cfg}/qt6ct/colors/matugen.conf";
+            };
+            sddm = {
+              input_path = "${cfg}/matugen/sddm-colors.conf";
+              output_path = "~/.cache/matugen/sddm-colors.conf";
+            };
+            kitty = {
+              input_path = "${cfg}/matugen/kitty.conf";
+              output_path = "${cfg}/kitty/matugen-colors.conf";
+            };
+            sway = {
+              input_path = "${cfg}/matugen/sway-colors.conf";
+              output_path = "${cfg}/sway/matugen-colors.conf";
+            };
+            i3 = {
+              input_path = "${cfg}/matugen/i3-colors.conf";
+              output_path = "${cfg}/i3/matugen-colors.conf";
+            };
+            waybar = {
+              input_path = "${cfg}/matugen/waybar.css";
+              output_path = "${cfg}/waybar/matugen.css";
+            };
+            rofi = {
+              input_path = "${cfg}/matugen/rofi.rasi";
+              output_path = "${cfg}/rofi/matugen.rasi";
+            };
+            swaync = {
+              input_path = "${cfg}/matugen/swaync.css";
+              output_path = "${cfg}/swaync/matugen.css";
+            };
+            wofi = {
+              input_path = "${cfg}/matugen/wofi.css";
+              output_path = "${cfg}/wofi/matugen.css";
+            };
+            dunst = {
+              input_path = "${cfg}/matugen/dunst-colors.conf";
+              output_path = "${cfg}/dunst/dunstrc.d/matugen-colors.conf";
+            };
+            btop = {
+              input_path = "${cfg}/matugen/btop-colors.theme";
+              output_path = "${cfg}/btop/themes/matugen.theme";
+            };
+            fish = {
+              input_path = "${cfg}/matugen/fish-colors.fish";
+              output_path = "${cfg}/fish/matugen-colors.fish";
+            };
+            gtk3 = {
+              input_path = "${cfg}/matugen/gtk-colors.css";
+              output_path = "${cfg}/gtk-3.0/matugen-colors.css";
+            };
+            gtk4 = {
+              input_path = "${cfg}/matugen/gtk-colors.css";
+              output_path = "${cfg}/gtk-4.0/matugen-colors.css";
+            };
+            yazi = {
+              input_path = "${cfg}/matugen/yazi.toml";
+              output_path = "${cfg}/yazi/theme.toml";
+            };
 
+          };
         };
-      };
   }
 
   {

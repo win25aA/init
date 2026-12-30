@@ -1,4 +1,3 @@
-
 { ... }:
 
 {
@@ -8,8 +7,8 @@
     ./desktop-tools
     ./terminal.nix
     ./fish-commands.nix
-    ./theming.nix 
-    ./matugen.nix 
+    ./theming.nix
+    ./matugen.nix
   ];
 
   home.stateVersion = "26.11";

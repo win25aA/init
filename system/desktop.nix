@@ -1,4 +1,3 @@
-
 { lib, pkgs, ... }:
 
 lib.mkMerge [
@@ -107,10 +106,19 @@ lib.mkMerge [
     fonts.enableDefaultPackages = false;
 
     fonts.fontconfig.defaultFonts = {
-      sansSerif = [ "DejaVu Sans" "Liberation Sans" ];
-      serif     = [ "DejaVu Serif" "Liberation Serif" ];
-      monospace = [ "DejaVu Sans Mono" "Liberation Mono" ];
-      emoji     = [ "Noto Color Emoji" ];
+      sansSerif = [
+        "DejaVu Sans"
+        "Liberation Sans"
+      ];
+      serif = [
+        "DejaVu Serif"
+        "Liberation Serif"
+      ];
+      monospace = [
+        "DejaVu Sans Mono"
+        "Liberation Mono"
+      ];
+      emoji = [ "Noto Color Emoji" ];
     };
 
     fonts.packages = with pkgs; [

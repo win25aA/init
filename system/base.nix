@@ -1,5 +1,9 @@
-
-{ lib, pkgs, inputs, ... }:
+{
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 lib.mkMerge [
 
@@ -7,7 +11,10 @@ lib.mkMerge [
   {
     nixpkgs.config.allowUnfree = true;
 
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
 
     nix.gc = {
       automatic = true;
@@ -24,7 +31,7 @@ lib.mkMerge [
     ];
   }
 
-  #grub 
+  #grub
   {
     boot.loader.grub = {
       enable = true;
@@ -68,7 +75,12 @@ lib.mkMerge [
       isNormalUser = true;
       description = "winarowk";
 
-      extraGroups = [ "networkmanager" "wheel" "adbusers" "libvirtd" ];
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+        "adbusers"
+        "libvirtd"
+      ];
     };
   }
 

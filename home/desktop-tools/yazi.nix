@@ -1,4 +1,3 @@
-
 { ... }:
 
 {
@@ -17,17 +16,26 @@
 
     keymap.mgr.prepend_keymap = [
       {
-        on = [ "g" "h" ];
+        on = [
+          "g"
+          "h"
+        ];
         run = "cd ~";
         desc = "Домашняя директория";
       }
       {
-        on = [ "g" "d" ];
+        on = [
+          "g"
+          "d"
+        ];
         run = "cd ~/Downloads";
         desc = "Загрузки";
       }
       {
-        on = [ "g" "p" ];
+        on = [
+          "g"
+          "p"
+        ];
         run = "cd ~/Pictures";
         desc = "Изображения";
       }

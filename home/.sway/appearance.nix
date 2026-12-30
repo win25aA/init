@@ -1,4 +1,3 @@
-
 { pkgs, ... }:
 
 {
@@ -121,7 +120,13 @@
       spacing = 4;
       output = "DVI-D-1";
       modules-left = [ "sway/workspaces" ];
-      modules-right = [ "cpu" "memory" "disk" "clock" "tray" ];
+      modules-right = [
+        "cpu"
+        "memory"
+        "disk"
+        "clock"
+        "tray"
+      ];
 
       "sway/workspaces" = {
         all-outputs = false;
@@ -169,7 +174,12 @@
       spacing = 4;
       output = "HDMI-A-1";
       modules-left = [ "sway/workspaces" ];
-      modules-right = [ "cpu" "memory" "disk" "clock" ];
+      modules-right = [
+        "cpu"
+        "memory"
+        "disk"
+        "clock"
+      ];
 
       "sway/workspaces" = {
         all-outputs = false;

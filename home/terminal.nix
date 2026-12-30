@@ -1,5 +1,10 @@
-
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 lib.mkMerge [
 
@@ -53,21 +58,58 @@ lib.mkMerge [
         "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
         display = {
           separator = "  ";
-          color = { keys = "green"; title = "green"; output = "green"; };
+          color = {
+            keys = "green";
+            title = "green";
+            output = "green";
+          };
         };
         modules = [
           "title"
-          { type = "custom"; format = "--------------------------"; }
-          { type = "os"; key = "-"; }
-          { type = "kernel"; key = "-"; }
-          { type = "cpu"; key = "-"; }
-          { type = "gpu"; key = "-"; }
-          { type = "memory"; key = "-"; }
-          { type = "shell"; key = "-"; }
-          { type = "terminal"; key = "-"; }
-          { type = "wm"; key = "-"; }
-          { type = "uptime"; key = "-"; }
-          { type = "disk"; key = "-"; }
+          {
+            type = "custom";
+            format = "--------------------------";
+          }
+          {
+            type = "os";
+            key = "-";
+          }
+          {
+            type = "kernel";
+            key = "-";
+          }
+          {
+            type = "cpu";
+            key = "-";
+          }
+          {
+            type = "gpu";
+            key = "-";
+          }
+          {
+            type = "memory";
+            key = "-";
+          }
+          {
+            type = "shell";
+            key = "-";
+          }
+          {
+            type = "terminal";
+            key = "-";
+          }
+          {
+            type = "wm";
+            key = "-";
+          }
+          {
+            type = "uptime";
+            key = "-";
+          }
+          {
+            type = "disk";
+            key = "-";
+          }
         ];
       };
     };

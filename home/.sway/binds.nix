@@ -1,12 +1,15 @@
-
 { pkgs, ... }:
 
 let
-  mod = "Mod4"; 
+  mod = "Mod4";
 
   screenshot = pkgs.writeShellApplication {
     name = "screenshot";
-    runtimeInputs = [ pkgs.coreutils pkgs.sway-contrib.grimshot pkgs.wayfreeze ];
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.sway-contrib.grimshot
+      pkgs.wayfreeze
+    ];
     text = ''
       mkdir -p "$HOME/Pictures"
       FILE="$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png"
@@ -78,7 +81,9 @@ in
     "--to-code ${mod}+t" = "exec AyuGram";
     "--to-code ${mod}+s" = "exec steam";
 
-    "--to-code ${mod}+d" = ''[app_id="^([Vv]esktop)$"] scratchpad show; [class="^([Vv]esktop)$"] scratchpad show'';
-    "--to-code ${mod}+c" = ''[app_id="^([Ss]potify)$"] scratchpad show; [class="^([Ss]potify)$"] scratchpad show'';
+    "--to-code ${mod}+d" =
+      ''[app_id="^([Vv]esktop)$"] scratchpad show; [class="^([Vv]esktop)$"] scratchpad show'';
+    "--to-code ${mod}+c" =
+      ''[app_id="^([Ss]potify)$"] scratchpad show; [class="^([Ss]potify)$"] scratchpad show'';
   };
 }

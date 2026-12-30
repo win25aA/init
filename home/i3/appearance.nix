@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   fallbackI3Theme = pkgs.writeText "i3-matugen-colors.conf" ''

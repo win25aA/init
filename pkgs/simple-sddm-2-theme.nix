@@ -1,4 +1,3 @@
-
 { runCommand }:
 
 runCommand "simple-sddm-2-theme" { } ''

@@ -18,8 +18,33 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, ... }:
+  outputs =
+    inputs@{ nixpkgs, home-manager, ... }:
     {
+      formatter.x86_64-linux =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in
+        pkgs.writeShellApplication {
+          name = "nixfmt";
+          runtimeInputs = [ pkgs.nixfmt ];
+          text = ''
+            flags=()
+            files=()
+            for arg in "$@"; do
+              case "$arg" in
+                -*) flags+=("$arg") ;;
+                *) files+=("$arg") ;;
+              esac
+            done
+            if [ "''${#files[@]}" -eq 0 ]; then
+              while IFS= read -r -d "" file; do
+                files+=("$file")
+              done < <(find . -path ./.git -prune -o -name '*.nix' -print0)
+            fi
+            exec nixfmt "''${flags[@]}" "''${files[@]}"
+          '';
+        };
 
       nixosConfigurations.winarowk = nixpkgs.lib.nixosSystem {
 

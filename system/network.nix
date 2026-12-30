@@ -1,4 +1,3 @@
-
 { lib, ... }:
 
 lib.mkMerge [
@@ -9,11 +8,14 @@ lib.mkMerge [
 
   #dns
   {
-    networking.nameservers = [ "1.1.1.1" "1.0.0.1" ];
+    networking.nameservers = [
+      "1.1.1.1"
+      "1.0.0.1"
+    ];
 
     services.resolved = {
       enable = true;
-      dnsovertls = "true";
+      settings.Resolve.DNSOverTLS = true;
     };
   }
 
@@ -37,9 +39,18 @@ lib.mkMerge [
       udpPorts = [ "50000:50100" ];
       configureFirewall = true;
       whitelist = [
-        "youtube.com" "googlevideo.com" "ytimg.com" "ggpht.com" "youtu.be"
-        "discord.com" "discordapp.com" "discord.gg" "discordapp.net"
-        "instagram.com" "cdninstagram.com" "fbcdn.net"
+        "youtube.com"
+        "googlevideo.com"
+        "ytimg.com"
+        "ggpht.com"
+        "youtu.be"
+        "discord.com"
+        "discordapp.com"
+        "discord.gg"
+        "discordapp.net"
+        "instagram.com"
+        "cdninstagram.com"
+        "fbcdn.net"
         "rutracker.org"
       ];
     };
@@ -52,7 +63,14 @@ lib.mkMerge [
       firewall = {
 
         interfaces = [ "enp2s0" ];
-        tcpPorts = [ 443 2053 2083 2087 2096 8443 ];
+        tcpPorts = [
+          443
+          2053
+          2083
+          2087
+          2096
+          8443
+        ];
         udpPorts = null;
       };
 

@@ -1,4 +1,3 @@
-
 { pkgs, ... }:
 
 {
@@ -45,7 +44,7 @@
     qbittorrent
     vesktop
     ayugram-desktop
-    spotify-session 
+    spotify-session
     vlc
     codex
     musikcube
@@ -83,7 +82,8 @@
     tumbler
     ffmpegthumbnailer
     (symlinkJoin {
-      name = "peazip-themed"; paths = [ peazip ];
+      name = "peazip-themed";
+      paths = [ peazip ];
       nativeBuildInputs = [ makeWrapper ];
       postBuild = ''wrapProgram "$out/bin/peazip" --set QT_QPA_PLATFORMTHEME qt6ct'';
     })

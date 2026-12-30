@@ -48,8 +48,10 @@
     "Mod4+d" = ''[class="^([Vv]esktop)$"] scratchpad show'';
     "Mod4+c" = ''[class="^([Ss]potify)$"] scratchpad show'';
 
-    "Mod4+Shift+s" = ''exec mkdir -p "$HOME/Pictures" && flameshot screen -c -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && xsetroot -cursor_name left_ptr'';
-    "Mod4+Ctrl+s" = ''exec mkdir -p "$HOME/Pictures" && flameshot gui -c -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && xsetroot -cursor_name left_ptr'';
+    "Mod4+Shift+s" =
+      ''exec mkdir -p "$HOME/Pictures" && flameshot screen -c -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && xsetroot -cursor_name left_ptr'';
+    "Mod4+Ctrl+s" =
+      ''exec mkdir -p "$HOME/Pictures" && flameshot gui -c -p "$HOME/Pictures/$(date +%Y%m%d-%H%M%S).png" && xsetroot -cursor_name left_ptr'';
 
     "--whole-window Mod4+button4" = "workspace next_on_output";
     "--whole-window Mod4+button5" = "workspace prev_on_output";

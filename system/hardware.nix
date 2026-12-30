@@ -1,5 +1,9 @@
-
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 lib.mkMerge [
 
@@ -9,7 +13,12 @@ lib.mkMerge [
       enable32Bit = true;
     };
 
-    boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+    boot.initrd.kernelModules = [
+      "nvidia"
+      "nvidia_modeset"
+      "nvidia_uvm"
+      "nvidia_drm"
+    ];
     services.xserver.videoDrivers = [ "nvidia" ];
 
     hardware.nvidia = {
@@ -23,10 +32,10 @@ lib.mkMerge [
       package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
     };
 
-    environment.systemPackages = [ pkgs.nvtopPackages.nvidia ];
+    environment.systemPackages = [ pkgs.nvtop ];
   }
 
-  #pipewire 
+  #pipewire
   {
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
@@ -60,7 +69,12 @@ lib.mkMerge [
       fsType = "ext4";
 
       # nofail: диски не всегда воткнуты, чтобы не ловить emergency shell при загрузке
-      options = [ "users" "nofail" "x-systemd.automount" "exec" ];
+      options = [
+        "users"
+        "nofail"
+        "x-systemd.automount"
+        "exec"
+      ];
     };
 
     fileSystems."/mnt/harddisk" = {

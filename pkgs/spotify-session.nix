@@ -1,5 +1,8 @@
-
-{ symlinkJoin, makeWrapper, spotify-spotx }:
+{
+  symlinkJoin,
+  makeWrapper,
+  spotify-spotx,
+}:
 
 symlinkJoin {
   name = "spotify-session";
