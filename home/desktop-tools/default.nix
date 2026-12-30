@@ -7,6 +7,11 @@
     ./yazi.nix
   ];
 
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "kitty.desktop" ];
+  };
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
