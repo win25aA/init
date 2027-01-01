@@ -110,10 +110,10 @@ in
     enable = true;
     settings = {
       backend = "glx";
-      vsync = true;
-      xrender-sync-fence = true;
-      unredir-if-possible = false;
-      use-damage = true;
+      vsync = false;
+      xrender-sync-fence = false;
+      unredir-if-possible = true;
+      use-damage = false;
     };
   };
 
