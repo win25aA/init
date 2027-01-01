@@ -93,6 +93,10 @@
 
       window.commands = [
         {
+          criteria.class = "kitty";
+          command = "floating enable";
+        }
+        {
           criteria.class = "^([Vv]esktop)$";
           command = "move scratchpad";
         }
