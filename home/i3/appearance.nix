@@ -31,7 +31,7 @@ in
       hidden_state hide
       font pango:monospace 10px
       height 19
-      tray_output primary
+      tray_output DVI-D-0
       tray_padding 3
       colors {
         background $bar_bg

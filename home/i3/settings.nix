@@ -73,8 +73,7 @@
           notification = false;
         }
         {
-          # Настройка мониторов, курсора и обоев — см. home/i3/display-setup.nix
-          command = "~/.config/i3/display-setup.sh";
+          command = "xrandr --output DVI-D-0 --mode 1440x900 --rate 74.98 --pos 1024x0 --primary --output HDMI-0 --mode 1024x768 --rate 70.07 --pos 0x355 && xsetroot -cursor_name left_ptr && feh --bg-fill /etc/nixos/wallpapers/wallpapers-2.jpg";
           notification = false;
         }
         {
@@ -87,10 +86,6 @@
         }
         {
           command = "AmneziaVPN";
-          notification = false;
-        }
-        {
-          command = "${pkgs.xidlehook}/bin/xidlehook --not-when-audio --not-when-fullscreen --timer 1200 ~/.config/i3/lock.sh ''";
           notification = false;
         }
       ];

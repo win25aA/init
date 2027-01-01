@@ -38,10 +38,6 @@ lib.mkMerge [
               input_path = "${cfg}/matugen/i3-colors.conf";
               output_path = "${cfg}/i3/matugen-colors.conf";
             };
-            i3lock = {
-              input_path = "${cfg}/matugen/i3lock-colors.conf";
-              output_path = "${cfg}/i3/lock-colors.conf";
-            };
             rofi = {
               input_path = "${cfg}/matugen/rofi.rasi";
               output_path = "${cfg}/rofi/matugen.rasi";
@@ -166,19 +162,6 @@ lib.mkMerge [
       set $bar_on_primary {{colors.on_primary.default.hex}}
       set $bar_error {{colors.error.default.hex}}
       set $bar_on_error {{colors.on_error.default.hex}}
-    '';
-  }
-
-  # i3lock: цвета для ~/.config/i3/lock.sh (8 hex-цифр: rrggbbaa).
-  {
-    xdg.configFile."matugen/i3lock-colors.conf".text = ''
-      # Генерируется matugen, используется в home/i3/lock.nix.
-      lock_background="{{colors.background.default.hex_stripped}}ff"
-      lock_surface="{{colors.surface.default.hex_stripped}}e6"
-      lock_outline="{{colors.outline_variant.default.hex_stripped}}ff"
-      lock_primary="{{colors.primary.default.hex_stripped}}ff"
-      lock_error="{{colors.error.default.hex_stripped}}ff"
-      lock_foreground="{{colors.on_surface.default.hex_stripped}}ff"
     '';
   }
 
