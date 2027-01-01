@@ -40,6 +40,7 @@ lib.mkMerge [
       device = "/dev/disk/by-id/ata-Apacer_AS340_480GB_AFLJ1451210075";
       efiSupport = false;
       memtest86.enable = true;
+      configurationLimit = 10;
     };
 
     networking.hostName = "winarowk";

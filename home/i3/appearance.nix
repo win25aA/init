@@ -31,7 +31,7 @@ in
       hidden_state hide
       font pango:monospace 10px
       height 19
-      tray_output DVI-D-0
+      tray_output primary
       tray_padding 3
       colors {
         background $bar_bg
@@ -105,7 +105,7 @@ in
       vsync = true;
       xrender-sync-fence = false;
       unredir-if-possible = true;
-      use-damage = false;
+      use-damage = true;
     };
   };
 

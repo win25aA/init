@@ -26,6 +26,7 @@
 
     "Mod4+f" = "fullscreen toggle";
     "Mod4+q" = "kill";
+    "Mod4+Shift+l" = "exec ~/.config/i3/lock.sh";
     "Mod4+v" = "floating toggle";
     "Mod4+m" = "exit";
     "Mod4+Shift+c" = "reload";
