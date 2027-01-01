@@ -102,7 +102,7 @@ in
     enable = true;
     settings = {
       backend = "glx";
-      vsync = false;
+      vsync = true;
       xrender-sync-fence = false;
       unredir-if-possible = true;
       use-damage = false;
