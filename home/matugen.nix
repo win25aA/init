@@ -50,6 +50,10 @@ lib.mkMerge [
               input_path = "${cfg}/matugen/btop-colors.theme";
               output_path = "${cfg}/btop/themes/matugen.theme";
             };
+            fastfetch = {
+              input_path = "${cfg}/matugen/fastfetch.jsonc";
+              output_path = "${cfg}/fastfetch/config.jsonc";
+            };
             fish = {
               input_path = "${cfg}/matugen/fish-colors.fish";
               output_path = "${cfg}/fish/matugen-colors.fish";
