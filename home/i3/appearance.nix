@@ -128,7 +128,7 @@ in
         frame_color = "#d7c4a9";
         separator_color = "#4c463d";
         font = "FreeMono 11";
-        format = "<span font='FreeMono 8' alpha='65%%'>%a</span>\\n<span font='FreeMono Bold 12'>%s</span>\\n<span font='FreeMono 11'>%b</span>";
+        format = "<span font='FreeMono 11' alpha='65%%'>%a</span>\\n<span font='FreeMono Bold 12'>%s</span>\\n<span font='FreeMono 11'>%b</span>";
         markup = "full";
         alignment = "left";
         vertical_alignment = "center";
