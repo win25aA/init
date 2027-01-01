@@ -1,8 +1,6 @@
 { pkgs, ... }:
 
 {
-  # i3lock-color: цвета берутся из ~/.config/i3/lock-colors.conf,
-  # который генерирует matugen (шаблон в home/matugen.nix).
   home.packages = [ pkgs.i3lock-color ];
 
   xdg.configFile."i3/lock.sh" = {

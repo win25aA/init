@@ -89,6 +89,10 @@
           command = "AmneziaVPN";
           notification = false;
         }
+        {
+          command = "${pkgs.xidlehook}/bin/xidlehook --not-when-audio --not-when-fullscreen --timer 1200 ~/.config/i3/lock.sh ''";
+          notification = false;
+        }
       ];
 
       window.commands = [
