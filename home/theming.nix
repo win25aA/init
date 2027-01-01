@@ -28,6 +28,10 @@ lib.mkMerge [
         name = "Papirus";
         package = pkgs.papirus-icon-theme;
       };
+      font = {
+        name = "Inter";
+        size = 11;
+      };
 
       gtk3.extraCss = ''@import url("matugen-colors.css");'';
       gtk4.extraCss = ''@import url("matugen-colors.css");'';

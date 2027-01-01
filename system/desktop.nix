@@ -66,14 +66,16 @@ lib.mkMerge [
 
     fonts.fontconfig.defaultFonts = {
       sansSerif = [
+        "Inter"
         "DejaVu Sans"
         "Liberation Sans"
       ];
       serif = [
-        "DejaVu Serif"
         "Liberation Serif"
+        "DejaVu Serif"
       ];
       monospace = [
+        "JetBrainsMono Nerd Font Mono"
         "DejaVu Sans Mono"
         "Liberation Mono"
       ];
@@ -81,6 +83,7 @@ lib.mkMerge [
     };
 
     fonts.packages = with pkgs; [
+      inter
       dejavu_fonts
       freefont_ttf
       nerd-fonts.jetbrains-mono
