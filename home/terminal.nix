@@ -135,11 +135,6 @@ lib.mkMerge [
           set_color normal
           hyfetch
         '';
-
-        mark_prompt_start = {
-          body = ''echo -en "\e]133;A\e\\"'';
-          onEvent = "fish_prompt";
-        };
       };
 
       shellInit = ''

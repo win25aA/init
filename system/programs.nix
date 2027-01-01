@@ -97,7 +97,6 @@
     ifuse
     android-tools
     appimage-run
-
     slurp
     pamixer
     libnotify
