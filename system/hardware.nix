@@ -27,8 +27,6 @@ lib.mkMerge [
       powerManagement.enable = false;
       powerManagement.finegrained = false;
       nvidiaSettings = true;
-
-      # legacy-ветка, новая с драйвером не заводится
       package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
     };
 

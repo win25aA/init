@@ -28,7 +28,7 @@
 
   services.gvfs.enable = true;
 
-  #virt-manager + swtpm для uefi-гостей
+  #virt-manager 
   programs.virt-manager.enable = true;
   virtualisation.libvirtd = {
     enable = true;

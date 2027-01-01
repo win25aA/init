@@ -36,12 +36,9 @@ lib.mkMerge [
   {
     services.xserver = {
       enable = true;
-
-      # Фиксированный DPI 96: без него NVIDIA берёт размеры из EDID
-      # и шрифты получаются слишком мелкими.
       dpi = 96;
 
-      # i3 как сессия SDDM; конфиг генерирует Home Manager.
+      # i3
       windowManager.i3 = {
         enable = true;
         extraPackages = [ ];

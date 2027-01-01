@@ -25,7 +25,7 @@ in
 {
   xdg.configFile."i3/bar.conf".text = ''
     bar {
-      status_command ${pkgs.i3status}/bin/i3status
+      status_command ${pkgs.i3status-rust}/bin/i3status-rs config-default.toml
       position top
       mode dock
       hidden_state hide
@@ -57,47 +57,39 @@ in
     fi
   '';
 
-  programs.i3status = {
+  programs.i3status-rust = {
     enable = true;
-    enableDefault = false;
-    general = {
-      colors = false;
-      output_format = "i3bar";
-      interval = 5;
-    };
-    modules = {
-      cpu_usage = {
-        position = 1;
-        settings = {
-          format = "CPU %usage";
-          separator = false;
-          separator_block_width = 7;
-        };
-      };
-      memory = {
-        position = 2;
-        settings = {
-          format = "RAM %used";
-          separator = false;
-          separator_block_width = 10;
-        };
-      };
-      "disk /" = {
-        position = 3;
-        settings = {
-          format = "DISK %avail";
-          separator = false;
-          separator_block_width = 10;
-        };
-      };
-      "tztime local" = {
-        position = 4;
-        settings = {
-          format = "%a %d %b %H:%M";
-          separator = false;
-          separator_block_width = 0;
-        };
-      };
+    bars.default = {
+      theme = "native";
+      icons = "emoji";
+      blocks = [
+        {
+          block = "music";
+          format = " $icon {$combo_reversed.str(max_w:30,rot_interval:0.5) $prev $play $next |} ";
+        }
+        {
+          block = "cpu";
+          interval = 5;
+          format = "CPU $utilization";
+        }
+        {
+          block = "memory";
+          interval = 5;
+          format = "RAM $mem_total_used.eng(prefix:Gi)";
+        }
+        {
+          block = "disk_space";
+          path = "/";
+          info_type = "available";
+          interval = 5;
+          format = "DISK $available.eng(prefix:Gi)";
+        }
+        {
+          block = "time";
+          interval = 5;
+          format = "$timestamp.datetime(f:'%a %d %b %H:%M')";
+        }
+      ];
     };
   };
 

@@ -90,8 +90,6 @@ lib.mkMerge [
       useGlobalPkgs = true;
       useUserPackages = true;
       extraSpecialArgs = { inherit inputs; };
-
-      # старые конфиги не затираются, а переименовываются
       backupFileExtension = "hm-backup";
 
       users.winarowk = import ../home;
