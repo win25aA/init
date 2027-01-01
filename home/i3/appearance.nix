@@ -65,7 +65,7 @@ in
       blocks = [
         {
           block = "music";
-          format = " $icon {$combo_reversed.str(max_w:30,rot_interval:0.5) $prev $play $next |} ";
+          format = " {$combo_reversed.str(max_w:30,rot_interval:0.5) |} ";
         }
         {
           block = "cpu";
