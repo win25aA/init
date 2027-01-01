@@ -51,69 +51,61 @@ lib.mkMerge [
   }
 
   {
-    #fastfetch: конфиг-шаблон, цвета в него подставляет matugen
-    xdg.configFile."matugen/fastfetch.jsonc".text = ''
-      {
-        "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-        "display": {
-          "separator": "  ",
-          "color": {
-            "keys": "{{colors.primary.default.hex}}",
-            "title": "{{colors.primary.default.hex}}",
-            "output": "{{colors.on_surface.default.hex}}"
+    #fastfetch
+    programs.fastfetch = {
+      enable = true;
+      settings = {
+        "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
+        display.separator = "  ";
+        modules = [
+          "title"
+          {
+            type = "custom";
+            format = "--------------------------";
           }
-        },
-        "modules": [
-          "title",
           {
-            "type": "custom",
-            "format": "--------------------------"
-          },
-          {
-            "type": "os",
-            "key": "-"
-          },
-          {
-            "type": "kernel",
-            "key": "-"
-          },
-          {
-            "type": "cpu",
-            "key": "-"
-          },
-          {
-            "type": "gpu",
-            "key": "-"
-          },
-          {
-            "type": "memory",
-            "key": "-"
-          },
-          {
-            "type": "shell",
-            "key": "-"
-          },
-          {
-            "type": "terminal",
-            "key": "-"
-          },
-          {
-            "type": "wm",
-            "key": "-"
-          },
-          {
-            "type": "uptime",
-            "key": "-"
-          },
-          {
-            "type": "disk",
-            "key": "-"
+            type = "os";
+            key = "-";
           }
-        ]
-      }
-    '';
-
-    programs.fastfetch.enable = true;
+          {
+            type = "kernel";
+            key = "-";
+          }
+          {
+            type = "cpu";
+            key = "-";
+          }
+          {
+            type = "gpu";
+            key = "-";
+          }
+          {
+            type = "memory";
+            key = "-";
+          }
+          {
+            type = "shell";
+            key = "-";
+          }
+          {
+            type = "terminal";
+            key = "-";
+          }
+          {
+            type = "wm";
+            key = "-";
+          }
+          {
+            type = "uptime";
+            key = "-";
+          }
+          {
+            type = "disk";
+            key = "-";
+          }
+        ];
+      };
+    };
   }
 
   {
