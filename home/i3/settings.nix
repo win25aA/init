@@ -88,18 +88,6 @@
           command = "AmneziaVPN";
           notification = false;
         }
-        {
-          command = "vesktop";
-          notification = false;
-        }
-        {
-          command = "steam -silent";
-          notification = false;
-        }
-        {
-          command = "spotify";
-          notification = false;
-        }
       ];
 
       window.commands = [

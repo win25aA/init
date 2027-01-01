@@ -75,7 +75,7 @@ in
         {
           block = "memory";
           interval = 5;
-          format = "RAM $mem_total_used.eng(prefix:Gi)";
+          format = "RAM $mem_used.eng(w:3,p:Gi)";
         }
         {
           block = "disk_space";
